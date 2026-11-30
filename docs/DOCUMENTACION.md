@@ -333,6 +333,15 @@ del SUBMODE del log si lo tiene (FT4, no MFSK) y se nombra como en las filas de 
 no dice su modo va por su grupo, igual que en el filtro. Los diplomas (DXCC, WAZ, WAS) siguen
 contando por grupo, como piden sus reglas, y también las estadísticas, el Marathon y Ventanas.
 
+Con la casilla prendida, la grilla de la pestaña Estación se desglosa igual (#243). Debajo de
+**FONÍA** aparece una fila **SSB** y debajo de **DIGI**, una por **FT8**, **FT4** y **RTTY**, más
+una por cualquier otro modo que ese país tenga trabajado (PSK, JS8, MSK144...). Un país que en
+15 m solo trabajaste en FT8 muestra FT8 trabajado y RTTY vacío en 15 m, que es lo mismo que dice
+la alerta. La fila del grupo queda arriba con el casillero del DXCC (para la ARRL, FT8 y RTTY son
+un solo Digital), y cada fila de modo va sangrada debajo, con los QSOs de ese modo y nada más,
+también en la tarjeta de la celda. Con la casilla apagada la grilla es la de siempre: CW, fonía y
+digital.
+
 Cada opción dice cuántas estaciones mostraría con los demás filtros como están. Con 20 m
 elegido, los modos dicen cuántas hay en 20 m; una estación en varias bandas cuenta como una.
 Sin ningún botón seleccionado se muestra todo.
@@ -445,7 +454,10 @@ Al hacer clic en una alerta, o al escribir un indicativo en el cuadro, aparece l
 anillo marca las bandas y modos donde la spotearon en los últimos 15 minutos, con un
 punto sobre la banda, y parpadea el más reciente. El color del anillo es la chance de VOACAP a
 esta hora en esa banda y modo: verde desde 50 %, amarillo desde 10 % y gris por debajo (ver
-**La predicción: VOACAP**).
+**La predicción: VOACAP**). Con **Cada modo cuenta por separado** prendida en Configuración,
+debajo de las filas de fonía y digital va una por modo, sangrada: SSB, FT8, FT4 y RTTY, y las que
+hagan falta para los otros modos que ese país tenga trabajados. La fila del grupo sigue siendo la
+del DXCC.
 
 Debajo está dónde trabajaste ese indicativo exacto, una fila por modo como lo registraste
 (FT8, FT4, SSB…), en las mismas columnas: ✓ verde confirmado, ✓ ámbar trabajado y **NEW** para
@@ -467,7 +479,8 @@ grilla banda × modo. El navegador recuerda si está plegado.
 **¿Qué estación fue?** Al pasar el mouse sobre una celda **C** o **W** de la grilla, una
 tarjeta lista los QSOs que la hicieron: indicativo, fecha, modo y un **✓** si está confirmado,
 del más nuevo al más viejo, hasta ocho (después, «+N más»). Es la forma más rápida de saber si
-el QSO de 20 m con Santo Tomé fue la expedición actual u otra estación de hace años. La celda
+el QSO de 20 m con Santo Tomé fue la expedición actual u otra estación de hace años. En una celda
+de una fila por modo, la tarjeta lista solo los QSOs de ese modo. La celda
 sigue mostrando eso y, si la estación está en el aire, su último spot.
 
 **En el aire.** La grilla también muestra dónde está transmitiendo la estación ahora:
@@ -1354,8 +1367,8 @@ vista. Las zonas ITU vienen del mapa de GridTracker y se bajan una vez a `data/i
 
 #### El mapa azimutal (tu QTH en el centro)
 
-El primer menú de la barra del mapa elige cómo muestra el mundo: **Rectangular** (el de siempre) o
-**Azimutal**: azimutal equidistante, centrado en tu grid locator (Configuración → Grid locator, o el
+El primer menú de la barra del mapa elige cómo muestra el mundo: **Rectangular** (el de siempre),
+**Globo** (más abajo) o **Azimutal**: azimutal equidistante, centrado en tu grid locator (Configuración → Grid locator, o el
 MY_GRIDSQUARE de tu log; sin uno la opción aparece desactivada). El camino corto a cualquier
 estación es una línea recta desde el centro: su **rumbo** es el ángulo, con el norte arriba, y su
 **distancia** el radio, con círculos cada 2.500 km (rotulados cada 5.000) y los rumbos cada 30°
@@ -1376,6 +1389,22 @@ navegador recuerda la elección.
 
 Se dibuja con d3-geo (https://d3js.org, licencia ISC), que viene dentro de DX Agent
 (`dxagent/static/vendor/`, con su licencia): no se baja nada para esto.
+
+#### El globo
+
+**Globo**, en el mismo menú, muestra la Tierra como una esfera centrada en tu QTH: se ve solo el
+hemisferio que tenés de frente, y lo que queda del lado de atrás no se dibuja. Necesita tu grid
+locator, igual que el azimutal, y tiene sus mismas capas y menús: DXCC, WAZ, WITUZ y Grillas, las
+zonas, Referencias, APRS, los prefijos, la noche (con la línea gris cruzando la esfera), las alertas,
+las DXpediciones y la estación elegida, con su camino (un círculo máximo), rumbo y distancia.
+
+**Arrastrá** para girarlo. La rueda y **+ / −** acercan y alejan alrededor de su centro, y **⟲** lo
+vuelve a centrar en tu QTH. En lugar de los círculos de distancia lleva una grilla cada 30°; bajo el
+mouse, la línea punteada desde tu QTH sigue diciendo el rumbo y la distancia a ese punto.
+
+Mientras lo girás se redibujan solo la tierra (con menos detalle), las fronteras, la noche y las
+marcas. El relleno de DXCC y de las zonas, los casilleros, los prefijos, APRS y las referencias
+desaparecen un momento y vuelven al soltar. El navegador recuerda la elección.
 
 #### Tus grids en el mapa (como GridTracker)
 
@@ -2171,6 +2200,18 @@ Dónde se ve:
   los pocos segundos. VOACAP llega hasta 30 MHz: nada en 6 m y arriba. La SNR de VOACAP es en 1 Hz;
   en FT8 y FT4 el tooltip también la da como la reporta WSJT-X, en 2.500 Hz, 34 dB menos (27 dB en
   1 Hz son unos -7 dB en WSJT-X).
+
+  **Sin número (un guion).** En 160, 80 y 60 m a 7.000 km o más, y en 40 m a 12.000 km o más,
+  VOACAP no da chance: la lista, la pestaña Estación (la línea de ahora, las horas, los rumbos y
+  los anillos de la grilla), Ventanas y el teléfono muestran un guion, o dejan la banda afuera, y
+  el tooltip dice por qué. Del 20 al 30 de noviembre, en esas bandas y distancias, VOACAP daba por
+  cerrado lo que se escuchaba el 98 al 100 % de las veces (en 40 m a 12.000 km o más, el 97 %), con
+  señales de 30 a 80 dB por encima de su predicción, y la diferencia crece con la distancia. No es
+  un error del motor: da lo mismo que el VOACAP original (`tools/voacapl_reference.py`), y en esas
+  bandas y a esas distancias lo que predice no sirve. A menos distancia sí acierta (en 80 m a menos
+  de 3.000 km, 218 de 235 horas oídas), y en 40 m entre 7.000 y 12.000 km sigue dando su cifra. El
+  número queda guardado para la tabla de más abajo (VOACAP contra el aire); solo no se muestra. La
+  distancia que cuenta es la del camino que VOACAP eligió para esa banda (#258).
 
   Al lado del porcentaje puede aparecer **● aire**, en verde: en la última media hora, receptores
   cerca tuyo escucharon esa zona en esa banda, o una estación a menos de 1.000 km de ella (un tercio
@@ -3036,7 +3077,8 @@ necesitan archivo: cada uno tiene su logbook.
   indicativo tipeado a mano y sin guardar, el navegador pregunta antes de cerrar o recargar la
   página.
 - **La vista Log**, al lado de Lista y Mapa: tu log, con la consola debajo como debajo de la lista,
-  lo más nuevo primero, de a 100, con búsqueda por indicativo; con Todos, la de cada indicativo.
+  lo más nuevo primero, de a 100, con búsqueda por indicativo (con texto en el cuadro aparece una
+  **×** adentro: un clic lo vacía y vuelve el log entero, sin Enter); con Todos, la de cada indicativo.
   Mientras se ve, el botón **Lista** cuenta los spots que toma la lista, en el color del más
   buscado, hasta que volvés.
 - Ahí no aparecen los filtros de las alertas: los del log están en el tab **Acciones** del costado,
@@ -3127,8 +3169,9 @@ necesitan archivo: cada uno tiene su logbook.
   `data/clublog.secret`. Un QSO va con realtime.php de Club Log, varios en un solo putlogs.php.
   Club Log le dio a DX Agent su clave de API con condiciones que DX Agent cumple:
 
-  - solo consulta cuando apretás el botón, un pedido a la vez y como mucho uno por minuto; un
-    segundo indicativo espera su minuto;
+  - solo manda cuando apretás el botón (o, si prendés la subida en vivo, de los QSOs que
+    guardás), un pedido a la vez y como mucho uno por minuto; un segundo indicativo espera su
+    minuto;
   - un QSO que Club Log rechaza queda marcado como rechazado (**✗** en la columna CL, con el motivo)
     y no se manda de nuevo hasta que lo edites;
   - un login que Club Log rechaza frena todas las subidas hasta que cambies el email o la
@@ -3138,6 +3181,18 @@ necesitan archivo: cada uno tiene su logbook.
   La clave nunca está en el código: los paquetes la llevan compilada. Si lo corrés desde el código,
   poné tu propia clave de aplicación en `data/clublog-app.key`. Club Log no
   tiene confirmaciones para bajar.
+
+  **Subida en vivo** (Configuración → Log → Club Log, casilla *Subir cada QSO nuevo al guardarlo*;
+  `[clublog] auto`, apagada por defecto, #257). Con la casilla prendida, cada QSO que guardás en el
+  logbook, tecleado en el panel o recibido por UDP de WSJT-X, N1MM o DXLog.net, sale solo a Club
+  Log y aparece en tu Live Stream, si lo activaste en Club Log. Respeta el pedido por minuto: el
+  QSO más nuevo va solo con realtime.php, y los que se juntaron mientras tanto van todos juntos en
+  el pedido siguiente con putlogs.php (realtime.php es para QSOs sueltos y putlogs.php para
+  lotes). Si Club Log rechaza un lote, lo manda de a uno hasta marcar el QSO culpable. Sin
+  conexión, los QSOs quedan pendientes (el botón los sube) y vuelve a intentar a los cinco minutos.
+  Solo suben así los QSOs guardados desde que arrancó el programa: lo que ya estaba pendiente y los
+  QSOs que editás se suben con el botón. Una contraseña rechazada frena la subida en vivo hasta que
+  la cambies. El resultado de cada envío aparece en la línea de estado del botón.
 - **Subir a QRZ** y **Bajar de QRZ**, con cuántos QSOs todavía no están en tu logbook de QRZ
   (`QRZCOM_QSO_UPLOAD_STATUS` no es `Y`).
 - QRZ usa una **API key por logbook** (QRZ → Logbook → API key, con la forma `ABCD-0A0B-1C1D-2E2F`;

@@ -431,8 +431,10 @@ y, con el logbook de DX Agent, tu log (sección 13). Con el logbook, debajo de l
   MODO NUEVO y BANDA+MODO se cuentan por modo (FT8, RTTY, SSB...) y no por grupo (CW, fonía,
   digital). Un país trabajado solo en FT8 en 15 m vuelve a avisar en RTTY en 15 m: MODO NUEVO si
   nunca lo trabajaste en RTTY, BANDA+MODO si lo trabajaste en otra banda. Un spot que no dice su
-  modo va por su grupo. Los diplomas, las estadísticas, la grilla de la pestaña Estación, el
-  Marathon y Ventanas siguen por grupo.
+  modo va por su grupo. Los diplomas, las estadísticas, el Marathon y Ventanas siguen por grupo.
+  La grilla de la pestaña Estación muestra una fila SSB debajo de FONÍA y una fila para FT8, FT4 y
+  RTTY (y para cualquier otro modo que el país tenga trabajado) debajo de DIGI, y cada una cuenta
+  solo sus QSOs; con la opción apagada sigue por grupo.
 - **Un tipo de alerta que apagás en Configuración también sale de la lista:** una alerta solo de
   ese tipo se va, y una que tiene otro motivo pasa a mostrarlo (BANDA NUEVA en vez de INDICATIVO
   NUEVO).
@@ -590,6 +592,10 @@ antena grande.
   dice que en la última media hora receptores cerca tuyo escucharon esa zona en esa banda, o una
   estación a menos de 1.000 km de ella: la banda está abierta hacia allá, diga lo que diga VOACAP.
   Que no aparezca no quiere decir cerrada: puede que nadie de ahí haya transmitido.
+  **Un guion en lugar del porcentaje** en 160, 80 y 60 m desde 7.000 km y en 40 m desde 12.000 km:
+  ahí VOACAP daba por cerrado lo que se escuchaba del 97 al 100 % de las veces, así que la lista no
+  da cifra (el tooltip dice por qué) y la pestaña Estación, Ventanas y el pronóstico del teléfono
+  dejan esa banda afuera para esas distancias.
 - **Propagación (VOACAP)** en la pestaña Estación: las próximas 24 horas por banda, con la hora
   actual marcada, para CW, SSB, FT8, FT4 o RTTY.
 - **Paso corto o paso largo:** calcula los dos caminos, el directo y el que da la vuelta al mundo
@@ -1000,6 +1006,13 @@ Clic en **Mapa** (al lado de **Lista**). Los filtros valen igual que en la lista
   cada 2.500 km. Bajo el mouse, una línea punteada dice el rumbo y la distancia a ese punto. Todo
   lo demás (DXCC, WAZ, WITUZ, Grillas, las alertas, la noche) funciona igual que en el rectangular.
   Necesita tu grid locator.
+- **Globo** (el mismo menú): la Tierra como una esfera centrada en tu grid locator, que girás
+  arrastrando; la rueda y **+ / −** acercan y alejan alrededor de su centro y **⟲** la vuelve a
+  centrar en vos. Dibuja solo el lado que tenés de frente, con una grilla cada 30° en lugar de los
+  círculos. Las capas y los menús son los del mapa azimutal (DXCC, WAZ, WITUZ, Grillas, APRS,
+  Referencias, las alertas, la estación elegida con su camino de círculo máximo y la línea gris
+  cruzando la esfera). Mientras gira, los rellenos, los casilleros, los prefijos, APRS y las
+  referencias se ocultan y vuelven al soltar. Necesita tu grid locator.
 - **DXCC** (arriba a la izquierda) pinta cada entidad según tu diploma: verde = confirmada,
   ámbar = trabajada, rojo = falta. Se puede elegir Mixto, Fonía, CW, Digital, una banda,
   Satélite o el Challenge.
@@ -1299,7 +1312,7 @@ ejemplo, si no tenés suscripción a QRZ.com.
 
 **La vista Log** (al lado de Lista y Mapa): tu log a toda la altura, con la consola debajo, lo más
 nuevo primero, 25 QSOs por página (o más), con búsqueda por
-indicativo, orden por cualquier columna (clic en su encabezado) y filtros en la pestaña
+indicativo (una **×** dentro del cuadro lo vacía y trae el log entero), orden por cualquier columna (clic en su encabezado) y filtros en la pestaña
 **Acciones** del panel lateral (que aparece solo en la vista Log), uno debajo del otro: **Banda**, **Modo** (CW, fonía, digitales, FT8, FT4, RTTY), **País**, **Fecha** (desde y
 hasta), **LoTW** (confirmados, la última bajada, subidos sin confirmar, sin subir), **Club Log**
 (subidos, a subir de nuevo, rechazados, sin subir), **QSL papel** (recibida, enviada sin recibir,
@@ -1375,7 +1388,10 @@ configurado:
   los QSOs que confirmó esa bajada. Necesita tu contraseña de LoTW (Configuración → LoTW).
 - **Subir a Club Log:** con tu email de Club Log y una **contraseña de aplicación** (Club Log →
   Settings → App Passwords; no tu contraseña de Club Log), en Configuración → Log. Un QSO que Club
-  Log rechaza queda marcado con **✗** y el motivo.
+  Log rechaza queda marcado con **✗** y el motivo. Con la casilla **Subida en vivo** de ahí tildada
+  (apagada de fábrica), cada QSO que guardás, tecleado en el panel o recibido de WSJT-X, N1MM o
+  DXLog.net, sale solo y aparece en tu Live Stream de Club Log; sin conexión espera y reintenta a
+  los cinco minutos. Lo que ya estaba pendiente y los QSOs editados siguen yendo con el botón.
 - **Subir a QRZ** y **Bajar de QRZ:** con la **clave de la API del logbook** de QRZ.com de cada
   indicativo (en QRZ.com → Logbook → la clave de la API, de la forma ABCD-0A0B-1C1D-2E2F), en
   Configuración → Log; **Probar** dice si QRZ la acepta. La API del logbook de QRZ necesita una

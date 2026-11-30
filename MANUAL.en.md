@@ -404,7 +404,9 @@ with your radio and the WinKey, sits under all three (section 13).
   NEW SLOT count by mode (FT8, RTTY, SSB...) and not by group (CW, phone, digital). A country
   worked only in FT8 on 15 m alerts again on RTTY on 15 m: NEW MODE if you never worked it in
   RTTY, NEW SLOT if you did on another band. A spot that doesn't say its mode goes by its group.
-  Awards, statistics, the Station tab's grid, the Marathon and Ventanas still count by group.
+  Awards, statistics, the Marathon and Ventanas still count by group. The Station tab's grid shows
+  an SSB row under PHONE and a row for FT8, FT4 and RTTY (and any other mode the country has
+  worked) under DIGI, each counting only its own QSOs; with the option off it stays by group.
 - **An alert type turned off in Settings also leaves the list:** an alert only for it goes, and
   one with another reason shows that one (NEW BAND rather than NEW CALL).
 - An alert can be of several types: a NEW BAND that is a new grid square too shows under the
@@ -556,6 +558,10 @@ run your power with an isotropic antenna, as not everyone you call has a big one
   hour receivers near you heard that zone on that band, or a station within 1,000 km of it: the band
   is open towards there, whatever VOACAP says. Its absence doesn't mean closed: maybe nobody there
   was transmitting.
+  **A dash instead of a percentage** on 160, 80 and 60 m from 7,000 km and on 40 m from 12,000 km:
+  there VOACAP called closed what was heard 97 to 100 % of the time, so the list gives no figure
+  (the tooltip says why) and the Station tab, Windows and the phone's forecast leave that band out
+  for those distances.
 - **Propagation (VOACAP)** in the Station tab: the next 24 hours by band, this hour marked, for
   CW, SSB, FT8, FT4 or RTTY.
 - **Short path or long path:** it works out both, the direct one and the one the other way round
@@ -943,6 +949,13 @@ Click **Map** (next to **List**). The filters work the same as in the list.
   Under the mouse, a dashed line says the heading and distance to that point. Everything else
   (DXCC, WAZ, WITUZ, Grids, the alerts, the night) works as on the rectangular map. It needs your grid
   square.
+- **Globe** (the same menu): the Earth as a sphere centred on your grid square, which you turn by
+  dragging; the wheel and **+ / −** zoom around its centre and **⟲** centres it on you again. It
+  draws only the side facing you, with a graticule every 30° instead of the circles. The layers and
+  menus are the azimuthal map's (DXCC, WAZ, WITUZ, Grids, APRS, References, the alerts, the station
+  picked with its great-circle path, and the greyline across the sphere). While it turns, the fills,
+  squares, prefixes, APRS and references are left out and come back when you let go. It needs your
+  grid square.
 - **DXCC** (top left) paints each entity by your award standing: green = confirmed, amber =
   worked, red = missing. Pick Mixed, Phone, CW, Digital, one band, Satellite or the Challenge.
 - **WAZ** paints the 40 CQ zones the same way, with its variants (by mode, by band, 5BWAZ...).
@@ -1229,7 +1242,7 @@ account on each (Settings → Log). **Ask first** picks the one asked first: Ham
 no QRZ.com subscription.
 
 **The Log view** (next to List and Map): your log at full height, the console under it, newest
-first, 25 QSOs a page (or more), with a search by call, a sort by
+first, 25 QSOs a page (or more), with a search by call (a **×** inside the box empties it and brings the whole log back), a sort by
 any column (click its header), and filters in the side panel's **Actions** tab (shown only in the
 Log view), one under another: **Band**, **Mode** (CW, phone,
 digital, FT8, FT4, RTTY), **Country**, **Date** (from and to), **LoTW** (confirmed, the last
@@ -1302,7 +1315,10 @@ on it); a red one stays until you close it. Each button shows only once its serv
   (Settings → LoTW).
 - **Upload to Club Log:** with your Club Log email and an **application password** (Club Log →
   Settings → App Passwords; not your Club Log password), in Settings → Log. A QSO Club Log rejects
-  is marked **✗** with its reason.
+  is marked **✗** with its reason. With **Live upload** ticked there (off by default), each QSO you
+  save, typed in the panel or received from WSJT-X, N1MM or DXLog.net, goes by itself and shows in
+  your Club Log Live Stream; with no connection it waits and tries again five minutes later. What
+  was already pending and edited QSOs still go with the button.
 - **Upload to QRZ** and **Download from QRZ:** with each callsign's QRZ.com **Logbook API key**
   (on QRZ.com → Logbook → its API key, in the form ABCD-0A0B-1C1D-2E2F), in Settings → Log;
   **Test** says whether QRZ takes it. QRZ's Logbook API needs an active subscription on that
