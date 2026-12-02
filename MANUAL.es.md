@@ -1417,7 +1417,9 @@ confirmación) reinicia DX Agent con la versión nueva, así una actualización 
 un concurso; la pestaña que tenés se recarga sola con ella (desde la 0.4.34 no se abre otra). La ✕
 oculta la pastilla hasta que recargás la página. Con **Instalar sin preguntar**
 encendido (apagado de fábrica), la instala apenas está lista. Tus ajustes y tus datos no se tocan, y
-si algo sale mal vuelve atrás y sigue andando con la versión anterior. (De la 0.4.30 a la 0.4.32 se
+si algo sale mal vuelve atrás y sigue andando con la versión anterior. En Windows también quedan la configuración y el log del
+keyer (en `keyer/`), en las actualizaciones que instala la 0.4.51 o una posterior; las anteriores
+los borraban, incluida la que pasa a la 0.4.51. (De la 0.4.30 a la 0.4.32 se
 instalaba sin preguntar.) Al volver, el panel muestra una vez las **novedades** de la versión
 nueva, en su idioma, y el botón **Acerca** las vuelve a abrir (desde la actualización que sigue a
 la 0.4.39). Queda un respaldo de la versión anterior en `data/update`, solo el último y durante una

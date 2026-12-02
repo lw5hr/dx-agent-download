@@ -1342,7 +1342,9 @@ version, so an update never cuts a QSO or a contest; the tab you have reloads it
 other one opens, from 0.4.34 on). The ✕ hides the pill until you reload the page.
 With **Install without asking** on (off out of the box), it installs as soon as it is ready. Your
 settings and your data are never touched, and if something goes wrong it goes back and keeps
-running the old one. (0.4.30 to 0.4.32 installed without asking.) When it comes back, the
+running the old one. On Windows the keyer's settings and log (in `keyer/`) are kept too, in the
+updates that 0.4.51 or a later version installs; earlier ones deleted them, the update to 0.4.51
+included. (0.4.30 to 0.4.32 installed without asking.) When it comes back, the
 dashboard shows the new version's **What's new** once, in its language, and **About** opens it
 again (from the update after 0.4.39 on). A backup of the previous version stays in `data/update`:
 the latest one only, for a week.
