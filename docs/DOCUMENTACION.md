@@ -129,7 +129,8 @@ en **Configuración**.
 
 Para usar otro `config.toml`, indicar su ruta: `python -m dxagent -c ruta/config.toml run`
 (sus datos van en `data`, al lado), o apuntar la variable de entorno `DXAGENT_HOME` a otra
-carpeta.
+carpeta. Para dos indicativos en países distintos, ver **Dos estaciones en países distintos**:
+el segundo arranca con `--profile NOMBRE`.
 
 Para actualizar alcanza con descomprimir la versión nueva donde se quiera y abrirla; la
 carpeta vieja se puede borrar. Un paquete instalado también se actualiza solo: cuando el
@@ -275,6 +276,22 @@ escala G, R y S.
 botones a todo el ancho. El chevron que las sigue las pliega a sus puntos de estado, en una
 sola pastilla resaltada al lado del indicativo; un clic la vuelve a abrir. El navegador
 recuerda si está plegada.
+
+**Temas.** El botón **Tema** abre un menú con una muestra de los colores de cada uno: **Auto**
+(sigue el modo claro u oscuro de Windows), **Claro**, **Oscuro**, **Alto contraste** (blanco
+sobre negro) y **Alto contraste claro** (negro sobre blanco), **Solarized oscuro** y **claro**,
+**Nord**, **Dracula**, **Sepia** (tonos de papel cálido), **Flexoki papel** y **Flexoki tinta**
+(tinta sobre papel cálido, de [Flexoki](https://stephango.com/flexoki)) y **Noche** (azul marino
+con un solo acento cian, el aire de instrumento de los programas de SDR). Un clic lo cambia y el
+menú queda abierto para probar otro; un clic afuera o Esc lo cierra. Los temas cambian el fondo,
+los paneles, el texto, el acento y el mar y la tierra del mapa. Los colores de bandas y modos
+siguen siendo los del tema claro u oscuro, elegidos para que se distingan también con
+daltonismo. Dracula trae además sus propios colores de alertas, estados y grilla (de la
+[especificación de Dracula](https://draculatheme.com/spec)), con los grises aclarados donde los
+de la especificación no llegarían a un contraste legible, y el par Flexoki trae sus acentos: los
+valores 600 sobre el papel y los 400 sobre el negro. El navegador recuerda la elección, y un
+enlace puede forzar uno: `http://localhost:8073/?theme=light` (o `dark`, `hc`, `hcl`,
+`sol-dark`, `sol-light`, `nord`, `dracula`, `sepia`, `flexoki-paper`, `flexoki-ink`, `noche`).
 
 #### Filtros
 
@@ -1843,6 +1860,10 @@ Todos los comandos se ejecutan desde la carpeta del proyecto como
 | `check INDICATIVO`      | Muestra la grilla trabajado/confirmado del país de ese indicativo, por banda y modo |
 | `stats`                 | Cuenta los países trabajados y confirmados por banda y por modo                   |
 
+`--profile NOMBRE` usa otro `config.toml` y otra carpeta `data`, para una segunda estación
+(ver **Dos estaciones en países distintos**). Va antes del comando, o después de `run`:
+`python -m dxagent --profile w1ajt stats` o `python -m dxagent run --profile w1ajt`.
+
 Para ejecutar las pruebas:
 
 ```powershell
@@ -2882,6 +2903,68 @@ directamente la base de datos de Log4OM (`.SQLite`, por ejemplo
   elegido, sigue a la cabecera. **Exportar ADIF** exporta lo que ves. La solapa **Últimos QSOs** de la
   consola muestra el log de la **Estación** del formulario, el que estás cargando.
 
+### Dos estaciones en países distintos
+
+**Varios indicativos** es para indicativos operados desde la misma ubicación: el grid, las
+predicciones, las aperturas y el mapa son uno solo. Si uno de tus indicativos lo operás desde
+otro país, cada estación necesita su propia configuración y sus propios datos. No hace falta
+instalar el programa dos veces: cada estación arranca con un **perfil** distinto.
+
+Un perfil es una carpeta con su `config.toml` y su `data/`, dentro de la carpeta de DX Agent:
+`%APPDATA%\DX Agent\profiles\<nombre>` en Windows,
+`~/Library/Application Support/DX Agent/profiles/<nombre>` en Mac y
+`~/.config/dx-agent/profiles/<nombre>` en Linux. El perfil sin nombre, el de siempre, sigue en
+la carpeta principal.
+
+Para la segunda estación, arrancá DX Agent con `--profile` y un nombre:
+
+```bat
+start-dx-agent.bat --profile w1ajt
+```
+
+o, desde una terminal, `python -m dxagent --profile w1ajt run` (también vale
+`python -m dxagent run --profile w1ajt`). La primera vez crea `config.toml` y `data/` en esa
+carpeta. En Configuración ponés el indicativo, su log, su grid y su cuenta de LoTW. Si al
+abrirlo aparece el indicativo de la otra estación, es porque encontró una instalación vieja al
+lado de la carpeta del programa y copió su configuración: revisá que el indicativo y el log
+sean los de esta estación.
+
+Para no escribirlo cada vez, creá un acceso directo a `start-dx-agent.bat` y agregale
+`--profile w1ajt` al destino, o un `.bat` chico fuera de la carpeta del programa:
+
+```bat
+@echo off
+call "C:\ruta\a\dx-agent\start-dx-agent.bat" --profile w1ajt
+```
+
+No pongas ese `.bat` dentro de la carpeta del programa: la actualización reemplaza esa carpeta
+y borra los archivos que no vienen en el paquete. En Mac y Linux, el mismo `--profile` va con
+`./start-dx-agent.command --profile w1ajt` en Mac (desde la Terminal) o
+`./start-dx-agent.sh --profile w1ajt` en Linux.
+
+Cada estación tiene que leer solo los QSO de su indicativo. Con un solo indicativo configurado,
+DX Agent no filtra por `STATION_CALLSIGN`: si los dos están en el mismo ADIF o en la misma
+base de Log4OM y las dos estaciones apuntan ahí, cada una cuenta como trabajados los países del
+otro. Usá un ADIF por indicativo, o una base por indicativo. Lo mismo con LoTW: cada estación
+con la cuenta de su indicativo, porque una cuenta que tiene los certificados de los dos trae
+también las confirmaciones del otro.
+
+Si las dos estaciones pueden llegar a estar abiertas a la vez, dales un puerto de panel distinto
+en Configuración → **DXpediciones, log y panel** (por ejemplo 8073 y 8080; 8074 es del keyer) y
+separá también el puerto UDP del log, el del keyer y lo de la radio. Si no, alcanza con detener
+una antes de abrir la otra.
+
+**Actualizaciones.** La pastilla del encabezado actualiza el programa una sola vez para las dos
+estaciones (las dos usan la misma carpeta del programa): reemplaza esa carpeta y no toca
+`config.toml` ni `data\` de ninguna de las dos. Al terminar vuelve a arrancar la estación desde
+la que hiciste clic en **Instalar**, porque el perfil viaja en `DXAGENT_PROFILE` y el script lo
+hereda; la otra toma la versión nueva la próxima vez que la abrís. No actualices con las dos
+estaciones abiertas: el script espera a la que hizo la instalación, no a la otra.
+
+Si querés la carpeta del perfil en otro lado, `DXAGENT_HOME` sigue funcionando: apunta a una
+carpeta base y los perfiles van en `profiles\<nombre>` adentro. Sin perfil, `DXAGENT_HOME` es
+la carpeta de siempre.
+
 ### Un log nuevo (para empezar de cero)
 
 Si todavía no tenés log, elegí Configuración → Estación → **Tu log** → **Empezar de cero (log
@@ -3624,6 +3707,17 @@ Tu configuración y tus datos viven en una carpeta aparte (ver arriba), así que
 el programa. No se instala nada donde no sea seguro: un clon de git, o una copia arrancada con tu
 propio Python, no tiene archivos propios que reemplazar y solo recibe el aviso en el panel. Lo
 mismo pasa con un release sin `SHA256SUMS` y su firma.
+
+Con más de una estación (ver **Dos estaciones en países distintos**), la actualización reemplaza la
+carpeta del programa una sola vez y vuelve a arrancar la estación desde la que hiciste clic en
+**Instalar**; la otra toma la versión nueva la próxima vez que la abrís. Hacela con una sola
+estación abierta.
+
+Si el CW / Voice Keyer que trae DX Agent está abierto, la actualización lo cierra antes de
+reemplazar los archivos (al cerrarse guarda su configuración) y lo vuelve a abrir al terminar. Su
+configuración y su log (`keyer/cw_keyer_config.json` y `keyer/cw_keyer_log.adi`) no se tocan. Si
+los borró una actualización hecha desde una versión anterior a la 0.4.51, DX Agent los repone al
+arrancar desde el respaldo de esa actualización, mientras exista (siete días).
 
 Una versión que falló acá no se reintenta por seis horas, y `DXAGENT_NO_AUTO_UPDATE=1` en el
 entorno apaga la instalación, aunque el aviso queda. Lo que hace el script queda en

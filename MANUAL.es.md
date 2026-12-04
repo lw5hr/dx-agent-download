@@ -202,7 +202,7 @@ clic, un clic afuera o Escape); los totales de tu log: los QSOs en azul, los pa�
 en ámbar, los confirmados en verde; botones con íconos (al pasar el mouse dicen qué hace cada
 uno): **Acerca de** ⓘ, **Configuración** ⚙, **EN/ES/PT/FR/IT**, **Tema** (un menú con una vista previa de
 cada uno: Auto, Claro, Oscuro, Alto contraste oscuro y claro, Solarized oscuro y claro, Nord,
-Dracula, Sepia, Flexoki papel y Flexoki tinta), **Sonido** (un pitido para las alertas importantes, apagado de fábrica),
+Dracula, Sepia, Flexoki papel, Flexoki tinta y Noche), **Sonido** (un pitido para las alertas importantes, apagado de fábrica),
 **Pantalla completa** (cuatro esquinas; también la tecla **F**, se sale con F o Esc) y
 **Detener**, en rojo; el reloj UTC. **Acerca de** cuenta qué es DX Agent, quién lo hizo y sus
 colaboradores, y tiene los links para apoyarlo, al sitio, a este manual y para reportar un
@@ -1419,7 +1419,10 @@ oculta la pastilla hasta que recargás la página. Con **Instalar sin preguntar*
 encendido (apagado de fábrica), la instala apenas está lista. Tus ajustes y tus datos no se tocan, y
 si algo sale mal vuelve atrás y sigue andando con la versión anterior. En Windows también quedan la configuración y el log del
 keyer (en `keyer/`), en las actualizaciones que instala la 0.4.51 o una posterior; las anteriores
-los borraban, incluida la que pasa a la 0.4.51. (De la 0.4.30 a la 0.4.32 se
+los borraban, incluida la que pasa a la 0.4.51, y la 0.4.52 los repone desde el respaldo de esa
+actualización si tiene menos de una semana. Si el keyer está abierto, la actualización lo cierra y
+lo vuelve a abrir al terminar (en las actualizaciones que instala la 0.4.52 o una posterior: antes,
+cerrá el keyer antes de tocar **Instalar**, o la actualización vuelve a la versión anterior). (De la 0.4.30 a la 0.4.32 se
 instalaba sin preguntar.) Al volver, el panel muestra una vez las **novedades** de la versión
 nueva, en su idioma, y el botón **Acerca** las vuelve a abrir (desde la actualización que sigue a
 la 0.4.39). Queda un respaldo de la versión anterior en `data/update`, solo el último y durante una
@@ -1461,6 +1464,15 @@ sino en una carpeta tuya que usan todas las versiones:
 programa: la primera vez que abrís una versión más nueva, copia tu configuración y tus datos
 desde ahí (o desde la versión anterior que esté al lado) y lo avisa en el panel. La versión vieja
 queda como estaba.
+
+**Dos estaciones en países distintos** (desde la 0.4.52): si operás uno de tus indicativos desde
+otro país, esa estación necesita su propia configuración, su log y su grid. No hace falta instalar
+el programa dos veces: arrancá la segunda estación con `start-dx-agent.bat --profile w1ajt` (el
+nombre que quieras) y tiene su propio `config.toml` y su `data` en `profiles\w1ajt`, dentro de esa
+carpeta. Cada estación tiene que leer solo los QSOs de su indicativo y usar su propia cuenta de
+LoTW, y conviene no actualizar con las dos abiertas. El manual completo
+([DOCUMENTACION.md](docs/DOCUMENTACION.md), «Dos estaciones en países distintos») tiene el
+detalle: accesos directos, puertos, y macOS y Linux.
 
 ## 15. Problemas frecuentes
 

@@ -109,7 +109,9 @@ there, or from the older version next to it (for example `dx-agent-0.4.3-windows
 says so on the dashboard. The older version is left as it was. When there is none, the first
 start creates `config.toml` from `config.example.toml`; then set your callsign and log in
 **Settings**. To use another `config.toml`: `python -m dxagent -c path/config.toml run` (its data
-goes in `data`, next to it), or the `DXAGENT_HOME` environment variable with another folder.
+goes in `data`, next to it), or the `DXAGENT_HOME` environment variable with another folder. For
+two callsigns in different countries, see **Two stations in different countries**: the second one
+starts with `--profile NAME`.
 
 From a terminal instead:
 
@@ -269,7 +271,8 @@ English, as they come from their sources; the terminal and the alerts kept in
 light/dark mode), **Light**, **Dark**, **High contrast** (white on black) and **High contrast
 light** (black on white), **Solarized dark** and **light**, **Nord**, **Dracula**, **Sepia** (warm
 paper tones), and **Flexoki paper** and **Flexoki ink** (ink on warm paper, from
-[Flexoki](https://stephango.com/flexoki)). A click switches to it and the menu stays
+[Flexoki](https://stephango.com/flexoki)), and **Night** (navy with one cyan accent, the instrument
+look of SDR software). A click switches to it and the menu stays
 open to try another; a click outside it or Esc closes it. The skins change the background, panels,
 text and accent and the map's sea and land; the band and mode colours stay those of the light or
 dark theme, chosen to be told apart by colour-blind viewers too. The Dracula skin also brings its
@@ -278,7 +281,7 @@ its greys lightened where the spec's would fall under a readable contrast, and t
 brings its accents, the 600 values on the paper and the 400s on the black. Your choice is
 remembered in the browser. A link can force one:
 `http://localhost:8073/?theme=light` (or `dark`, `hc`, `hcl`, `sol-dark`, `sol-light`, `nord`,
-`dracula`, `sepia`, `flexoki-paper`, `flexoki-ink`).
+`dracula`, `sepia`, `flexoki-paper`, `flexoki-ink`, `noche`).
 
 **Browser sound** beeps in the browser tab for ATNO and priority-2 alerts. It is off
 by default; the agent itself makes no sound.
@@ -1268,6 +1271,10 @@ the default.
 | `dxpeditions --days 30` | Lists active DXpeditions and those starting in the next N days, with your status and LoTW for each |
 | `check CALL`            | Shows the worked/confirmed grid for that call's country, by band and mode       |
 | `stats`                 | Counts countries worked and confirmed per band and per mode                     |
+
+`--profile NAME` uses another `config.toml` and `data` folder, for a second station (see **Two
+stations in different countries**). Put it before the command, or after `run`:
+`python -m dxagent --profile w1ajt stats` or `python -m dxagent run --profile w1ajt`.
 
 Run the tests with:
 
@@ -2328,6 +2335,67 @@ Then:
   header. **Export ADIF** exports what you see. The console's **Latest QSOs** flap shows the log of the
   form's **Station**, the one you are logging into.
 
+### Two stations in different countries
+
+**Several callsigns** is for callsigns operated from the same location: the grid square, the
+predictions, the openings and the map are one. If one of your callsigns is operated from another
+country, each station needs its own settings and data. You don't need to install the program
+twice: each station starts with a different **profile**.
+
+A profile is a folder with its own `config.toml` and `data/`, inside DX Agent's folder:
+`%APPDATA%\DX Agent\profiles\<name>` on Windows,
+`~/Library/Application Support/DX Agent/profiles/<name>` on a Mac, and
+`~/.config/dx-agent/profiles/<name>` on Linux. The unnamed profile, the usual one, stays in the
+main folder.
+
+For the second station, start DX Agent with `--profile` and a name:
+
+```bat
+start-dx-agent.bat --profile w1ajt
+```
+
+or, from a terminal, `python -m dxagent --profile w1ajt run`, or
+`python -m dxagent run --profile w1ajt`. The first time it creates `config.toml` and `data/` in
+that folder. In Settings,
+set the callsign, its log, its grid and its LoTW account. If it starts with the other station's
+callsign, it found an older install next to the program's folder and copied its settings: check
+that the callsign and log are this station's.
+
+To avoid typing it every time, create a shortcut to `start-dx-agent.bat` and add `--profile w1ajt`
+to its target, or a small `.bat` outside the program's folder:
+
+```bat
+@echo off
+call "C:\path\to\dx-agent\start-dx-agent.bat" --profile w1ajt
+```
+
+Don't put that `.bat` inside the program's folder: an update replaces that folder and removes
+files that aren't part of the package. On macOS or Linux, the same `--profile` goes with
+`./start-dx-agent.command --profile w1ajt` on a Mac (from Terminal) or
+`./start-dx-agent.sh --profile w1ajt` on Linux.
+
+Each station must read only its callsign's QSOs. With a single callsign configured, DX Agent
+doesn't filter by `STATION_CALLSIGN`: if both calls are in the same ADIF file or Log4OM database
+and both stations point at it, each one counts the other's countries as worked. Use a per-call ADIF
+file, or a separate database per call. Same for LoTW: use each callsign's own account in its
+station, because an account that holds both certificates brings the other one's confirmations too.
+
+If the two stations might ever be open at the same time, give them different dashboard ports in
+Settings → **DXpeditions, log and dashboard** (8073 and 8080, say; 8074 belongs to the keyer) and
+separate the log's UDP port, the keyer port and the radio settings too. Otherwise, stopping one
+before opening the other is enough.
+
+**Updates.** The pill in the header updates the program once for both stations (both use the same
+program folder): it replaces that folder and never touches either station's `config.toml` or
+`data\`. When it finishes, it starts again the station that clicked **Install**, because the
+profile travels in `DXAGENT_PROFILE` and the script inherits it; the other station picks up the
+new version the next time you open it. Don't update with both stations open: the script waits for
+the one that installed, not for the other.
+
+If you want the profile's folder somewhere else, `DXAGENT_HOME` still works: point it at a base
+folder and profiles go in `profiles\<name>` inside it. With no profile, `DXAGENT_HOME` is the usual
+folder.
+
 ### A new log (starting from scratch)
 
 With no log yet, choose Settings → Station → **Your log** → **Start from scratch (a new log)**.
@@ -2962,10 +3030,22 @@ reloads; while this is the installed version, **About** opens it again.
 Your settings and data live in a folder of their own (see above), so only the program is replaced.
 Nothing is installed where that isn't safe: a git checkout or a copy started with your own Python
 (nothing of its own to replace) only gets the notice on the dashboard, and so does a release
-without `SHA256SUMS` and its signature. A version that failed here is not tried again for six
-hours, and `DXAGENT_NO_AUTO_UPDATE=1` in the environment turns the installation off (the notice
-stays). What the script does goes to `data/update/update.log`; if it ever leaves a program that
-won't start, the backup it made is one folder away.
+without `SHA256SUMS` and its signature.
+
+With more than one station (see **Two stations in different countries**), an update replaces the
+program's folder once and starts again the station that clicked **Install**; the other picks up
+the new version the next time you open it. Update with only one station open.
+
+If the CW / Voice Keyer that comes with DX Agent is open, the update closes it before replacing the
+files (it saves its settings as it closes) and opens it again when it is done. Its settings and
+its log (`keyer/cw_keyer_config.json` and `keyer/cw_keyer_log.adi`) are left alone. If an update
+made from a version before 0.4.51 deleted them, DX Agent puts them back at start from that
+update's backup, while it is there (seven days).
+
+A version that failed here is not tried again for six hours, and `DXAGENT_NO_AUTO_UPDATE=1` in the
+environment turns the installation off (the notice stays). What the script does goes to
+`data/update/update.log`; if it ever leaves a program that won't start, the backup it made is one
+folder away.
 
 ### Anonymous usage
 

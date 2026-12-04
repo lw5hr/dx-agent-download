@@ -193,7 +193,7 @@ pill pins the card —with a blue border— to read it or copy the numbers, and 
 elsewhere or Escape closes it); your log's totals: QSOs in blue, countries worked in amber, confirmed in green; icon buttons
 (hover one to see what it does): **About** ⓘ, **Settings** ⚙, **EN/ES/PT/FR/IT**, **Theme** (a menu with
 a preview of each: Auto, Light, Dark, High contrast dark and light, Solarized dark and light,
-Nord, Dracula, Sepia, Flexoki paper and Flexoki ink), **Sound** (a beep for the important alerts, off by default), **Full
+Nord, Dracula, Sepia, Flexoki paper, Flexoki ink and Night), **Sound** (a beep for the important alerts, off by default), **Full
 screen** (four corners; the **F** key too, F or Esc to leave) and **Stop**, in red; the UTC
 clock. **About** tells what DX Agent is, who made it and its collaborators, and has the links to
 support it, to the website, to this manual and to report a problem. On a narrower window the
@@ -1344,7 +1344,10 @@ With **Install without asking** on (off out of the box), it installs as soon as 
 settings and your data are never touched, and if something goes wrong it goes back and keeps
 running the old one. On Windows the keyer's settings and log (in `keyer/`) are kept too, in the
 updates that 0.4.51 or a later version installs; earlier ones deleted them, the update to 0.4.51
-included. (0.4.30 to 0.4.32 installed without asking.) When it comes back, the
+included, and 0.4.52 puts them back from that update's backup if it is less than a week old. If
+the keyer is open, the update closes it and opens it again when it is done (in the updates that
+0.4.52 or a later version installs: before that, close the keyer before clicking **Install**, or the
+update goes back to the old version). (0.4.30 to 0.4.32 installed without asking.) When it comes back, the
 dashboard shows the new version's **What's new** once, in its language, and **About** opens it
 again (from the update after 0.4.39 on). A backup of the previous version stays in `data/update`:
 the latest one only, for a week.
@@ -1384,6 +1387,14 @@ folder of your own that every version uses:
 **Settings** shows the exact path. Up to 0.4.4 they were kept in the program's folder: the first
 time you open a newer version, it copies your settings and data from there (or from the older
 version beside it) and says so on the dashboard. The old version stays as it was.
+
+**Two stations in different countries** (from 0.4.52): if one of your callsigns is operated from
+another country, it needs its own settings, log and grid square. You don't install the program
+twice: start the second station with `start-dx-agent.bat --profile w1ajt` (any name), and it gets
+its own `config.toml` and `data` in `profiles\w1ajt` inside that folder. Give each station only its
+own callsign's QSOs and its own LoTW account, and don't update with both open. The full manual
+([DOCUMENTATION.md](docs/DOCUMENTATION.md), "Two stations in different countries") has the
+details: shortcuts, ports, and macOS and Linux.
 
 ## 15. Common problems
 
