@@ -2032,10 +2032,12 @@ propio buscador de log u OQRS.
 DXpedición, el recuadro aparece igual y lleva una línea **EN VIVO**: la hora de su último QSO
 subido y hace cuánto fue. Con eso se lee distinto el aviso de arriba: si están subiendo ahora, un
 QSO tuyo que no está en su log es para revisar; si su log no se mueve desde hace horas, puede ser
-que todavía no lo hayan subido. Al guardar un QSO con una estación en vivo, DX Agent vuelve a
-consultar su log al minuto y otra vez a los cuatro, y avisa cuando el contacto aparece. Las
-estaciones en vivo se leen de Club Log cada 90 segundos (Configuración → DXpediciones,
-`livestreams`); apagado, no se hace ningún pedido.
+que todavía no lo hayan subido. Cuando se registra un QSO con una estación en vivo, DX Agent
+escucha su stream durante 15 minutos y avisa si aparece un registro nuevo con el mismo indicativo,
+banda, modo y frecuencia. También funciona con los QSOs que llegan por UDP desde WSJT-X y otros
+loggers. El stream no informa la fecha ni la hora de cada QSO, así que solo se comparan los
+registros que aparecen después de iniciar la escucha. Las estaciones en vivo se leen de Club Log
+cada 90 segundos (Configuración → DXpediciones, `livestreams`); apagado, no se hace ningún pedido.
 
 ### ¿Necesito esta DXpedición?
 

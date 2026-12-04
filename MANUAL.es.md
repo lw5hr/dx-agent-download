@@ -937,9 +937,11 @@ reunidas de NG3K, 425 DX News y Club Log.
   con la hora UTC de su último QSO y hace cuánto fue; un clic abre su livestream. La caja **Log en
   Club Log** de la pestaña Estación muestra la misma línea para cualquier estación en vivo, sea
   DXpedición o no. Si están subiendo ahora, un QSO tuyo que falta en su log es para revisar; si su
-  log no se mueve desde hace horas, puede ser que todavía no lo hayan subido. Después de loguear un
-  QSO con una estación en vivo, DX Agent vuelve a mirar su log a los 75 segundos y a los 4
-  minutos, y te avisa cuando aparece el contacto.
+  log no se mueve desde hace horas, puede ser que todavía no lo hayan subido. Cuando registrás un
+  QSO con una estación en vivo, DX Agent escucha su stream durante 15 minutos y te avisa si
+  aparece un registro nuevo con el mismo indicativo, banda, modo y frecuencia; funciona desde el
+  panel y con los QSOs que llegan por UDP desde WSJT-X y otros loggers. El stream no trae fecha ni
+  hora por QSO, así que solo se comparan los registros que aparecen después de iniciar la escucha.
 - **Una que todavía no empezó** también muestra su recuadro en la pestaña Estación, con sus fechas y
   **empieza en 17 días** (o **empieza mañana**). No avisa hasta que empieza.
 

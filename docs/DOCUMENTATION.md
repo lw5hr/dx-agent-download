@@ -1459,10 +1459,12 @@ OQRS usually is.
 **LIVE** line: the time of the last QSO it uploaded and how long ago that was. That changes
 how the warning above reads: if they are uploading right now, a QSO of yours that isn't in
 their log is worth a look; if their log hasn't moved for hours, it may simply not be
-uploaded yet. When you save a QSO with a live station, DX Agent asks their log again after a
-minute and once more four minutes later, and says so the moment the contact shows up. The
-live stations are read from Club Log every 90 seconds (Settings → DXpeditions,
-`livestreams`); turned off, no request is made.
+uploaded yet. When a QSO is logged with a live station, DX Agent listens to its stream for
+15 minutes and says so when a new record appears with the same callsign, band, mode and
+frequency. It works for QSOs saved in the panel and for those received over UDP from
+WSJT-X and other loggers. The stream carries no date or time per QSO, so only the records
+that appear after the watch starts are compared. The live stations are read from Club Log
+every 90 seconds (Settings → DXpeditions, `livestreams`); turned off, no request is made.
 
 ### Do I need this DXpedition?
 

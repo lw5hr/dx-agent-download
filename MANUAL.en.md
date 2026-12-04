@@ -885,9 +885,11 @@ gathered from NG3K, 425 DX News and Club Log.
   time of its last QSO and how long ago it was; a click opens its livestream. The Station tab's
   **Log on Club Log** box shows the same line for any live station, DXpedition or not. If they are
   uploading now, a QSO of yours missing from their log is worth checking; if their log hasn't
-  moved for hours, they may not have uploaded it yet. After you log a QSO with a live station,
-  DX Agent looks at their log again at 75 seconds and at 4 minutes, and tells you when the
-  contact shows up.
+  moved for hours, they may not have uploaded it yet. When a QSO is logged with a live station,
+  DX Agent listens to its stream for 15 minutes and tells you when a new record appears with the
+  same callsign, band, mode and frequency; it works from the panel and for QSOs received over UDP
+  from WSJT-X and other loggers. The stream carries no date or time per QSO, so only the records
+  that appear after the watch starts are compared.
 - **One that hasn't started yet** also shows its box in the Station tab, with its dates and
   **starts in 17 days** (or **starts tomorrow**). It doesn't alert until it starts.
 
