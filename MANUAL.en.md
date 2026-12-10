@@ -202,6 +202,15 @@ Agent downloads one of the files it keeps up to date (the country list, Super Ch
 sunspot number, the ionosondes...), a small pill next to the version says which: **CTY**, **SCP**,
 **eSSN**, **Iono** and so on. Downloads over in a blink are never shown.
 
+**Classic or Transceiver.** The Theme menu also picks the panel's look, above the themes.
+**Classic** is the one this manual describes, and the default. **Transceiver** turns the header into
+a front panel with the radio, the UTC clock and the space weather; a strip under it shows the last
+alert that beeps (the arrow opens the last 20); the filters go compact, each band and mode with its
+spot count and an activity bar, and **More filters** opens their second line; the station panel gains
+a **Propagation** tab; and the buttons at the top and the List, Map, Log and Bandmap tabs each have a
+colour and an icon. Filters, alerts and actions are the same in both looks. The details are in the
+[documentation](docs/DOCUMENTATION.md).
+
 **Filters**, above the list, in three rows:
 
 - buttons for **alert type** (only the types turned on in Settings), **band** and **mode** (none
@@ -275,6 +284,9 @@ the list shows, with all its filters but the band's; **a click on a station** se
 and tunes the radio, and **a click on the scale** at the left takes the radio to that frequency (the
 nearest tick, the mode left as it is). With two radios there are two strips, one per radio, each with its own zoom and
 band, and a click tunes that radio.
+On the Transceiver look, **Bandmap**, beside List, Map and Log, gives the strip the list's whole
+place: CW and SSB on one lane and the digital modes on another, each station with its mode, country,
+what you need, VOACAP and the spot's comment.
 
 **On the right, the Station tab:** clicking a row (on the call or on the frequency) opens the
 station:
@@ -689,6 +701,11 @@ shows in the console, after the radios (section 13): beside them when it fits, a
 slice or radio on a line of its own under them (the console grows taller, never wider). With DX
 Agent's logbook off there is no console, and the button is in the Station tab. A message at the
 top right says whether it worked.
+
+**Controls**, beside the console's latest QSOs, opens the active radio's receive controls through
+TCI or Hamlib: the filter (drag its edges or use the wheel), volume, AGC, squelch, RIT and XIT, NB,
+NR, ANF, the VFO lock, the mode and the antenna. What your radio can't move by CAT is greyed out, and
+its tooltip says why.
 
 | Program | What to do in the program | Mode too? |
 |---------|---------------------------|-----------|

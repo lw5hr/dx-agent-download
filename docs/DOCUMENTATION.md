@@ -283,6 +283,83 @@ remembered in the browser. A link can force one:
 `http://localhost:8073/?theme=light` (or `dark`, `hc`, `hcl`, `sol-dark`, `sol-light`, `nord`,
 `dracula`, `sepia`, `flexoki-paper`, `flexoki-ink`, `noche`).
 
+**Look.** Above the themes, the same menu picks the panel's look: **Classic**, the usual one and the
+default, or **Transceiver**, which brings its own colours for each of the twelve themes, square
+corners and three typefaces that travel with the program, so no internet is needed to see them:
+IBM Plex Mono for the text, Barlow Condensed for the labels and Share Tech Mono for the large
+readouts. All three are under the SIL OFL; the first and the last ship under another name, because
+the licence keeps the original one for the uncut version. Filters, alerts and actions are the same
+in both looks. Your choice is remembered in the browser, and a link can force it too: `?look=rig` or
+`?look=classic`.
+
+On Transceiver the header becomes a three-column **front panel**: on the left DX AGENT with its
+version, the station (the usual picker with several calls) and the log totals; in the middle the
+radio, with its VFOs, TX and SPLIT, the band and mode, the large frequency (the mouse wheel over each
+digit still moves it) and a 24-bar S-meter when the radio reports it; on the right the usual buttons, each in a colour of its own,
+the UTC clock and SFI, SN, A and K in a grid, opening the same card on hover. Under it comes a
+**strip**: on the left the last alert that popped up (ON AIR, the call, what it is and where), which
+replaces the floating notice. It takes the alerts that beep (priority 1 and 2: ATNO, new band,
+DXpeditions), or more if Settings has the pop-ups at a higher level. As they go by fast, the button
+with the arrow and a number opens the last 20, newest first, with the time, the call, what it is, the
+country and the frequency; a click on one takes you to its row. The call takes you to its row, Tune tunes where there is a radio, and ×
+mutes the strip for 5 minutes: those that come in meanwhile stay under the arrow, and Show now ends it.
+On the right are the feeds, each with its LED and its count. It is the same information
+as before, in another place.
+
+The front panel's last button, an arrow, moves the whole top (the front panel, the strip and the list's
+controls) to the left, over the list alone, and the station panel goes up to the top of the window.
+Another click puts the top across the whole width again. The browser remembers how you left it. In a
+narrow window, where the station panel goes under the list, the top stays across the whole width.
+
+**Each view its own.** List, Map and Log each remember how you left them: the station panel, the
+filters, the QSO console, Classic's pills and, on Transceiver, the top. Fold everything on the map
+and the list stays as it was. The first time, each view starts as you had everything until now.
+
+The list controls are compact, each group with its name on its left. The first line holds **Band**
+and **Mode**: each key shows its name and its spot count, and under them a short bar that fills with
+the activity, in the band's or the mode's colour. Then come **More filters**, the search and Clear filters, which stays in sight with More filters open or
+closed. More filters opens a second line with **Continent** (also with count and bar), **View** (near
+you, hide confirmed, only LoTW), the 50-144 MHz and Its hour alerts, Activity and the ⚙. Its
+button says how many of those filters are on, so none is forgotten with the line closed, and the
+panel remembers whether you left it open. **You need** carries each alert type with a three-letter
+code (ATN, DXN, BND, MOD, GRD, PFX...) that the pointer spells out on hover; picking one filters as
+always, and while any is picked the others are struck through. Filters, counts and alerts are the
+same.
+
+Under the controls, past a rule, come the List, Map and Log tabs, each with its icon in a colour
+of its own that also underlines the open one, the row count and Clear list, right
+over the table. In the table each alert's code opens the What you need column, the country sits
+beside the call, the band is a square in its colour with its number, the mode is plain text, kHz is
+in the accent colour and VOACAP gains a ten-segment meter, green from 60 % and in the accent below it
+(all off when VOACAP has no figure). The picked row has the selection background and an edge on its
+left. Columns, sorting and the column menu (right click on a header) work the same; hiding Alert or
+Country in that menu hides the row's code or country.
+
+The station panel, on the right, sits on the panel colour. Its tabs are labels with an accent edge on the
+open one. At the top comes the large call with the star to follow it, and under it the country, DXCC,
+continent and the CQ and ITU zones; the Most Wanted rank and what you have of the country (for example
+Worked and confirmed) are square tags with a border. The two beam headings sit in two cells, the short
+path on the page background and the one VOACAP says is better highlighted. In the band by mode matrix
+the cells are 18 px: confirmed filled in green, worked with an accent border, and empty in grey. The ring
+of stations on the air now is a 2 px outline, in the colour of VOACAP's chance. The buttons are the same
+ones as before. In a narrow window the panel goes under the list, the page scrolls and the list keeps
+its height.
+
+The console at the bottom, the dock, sits on the panel colour with three columns that arrange themselves
+by width (in a narrow window they stack, one under the other), separated by a line. A bar on top holds
+the **Log a QSO** tab, with an accent edge when open, and **Tune** on the right, in the
+accent colour. The first column is the QSO form. With its details folded, a line above it shows the station,
+the date and the UTC time the QSO will be saved with (unfolded, its fields say it): each field has its name above it, in the label typeface,
+the fields are 36 px on the page background with a thin border and square corners, the call is 40 px, bold
+and with an accent border, and **Log QSO** is the primary button. The second one is always in sight, with no tab to
+open it: first the history with the call in the form (how many QSOs you have with that station, how many are
+confirmed, and **See in the Log** on the right, which opens the Log view with all of them), and under it the
+latest QSOs: three, unless you pick another number (each look keeps its own); each QSO shows LoTW, QSL and eQSL as tags with a green
+border when confirmed and a dotted one when not. The third one is for CW: the speed with **-** and **+** in
+a single box, and the F1 to F7 keys with **Esc / Stop** in two rows of four, the keys 32 px tall with
+a 3 px bottom edge (a long message is cut short, as in Classic). It is the same form, the same history and the same keys as before: only how they look
+and where they sit change.
+
 **Browser sound** beeps in the browser tab for ATNO and priority-2 alerts. It is off
 by default; the agent itself makes no sound.
 
@@ -601,12 +678,27 @@ VFO; it follows it again once the radio answers.
 **The strip.** It shows the stations spotted on the radio's band in the last 30 minutes, one per
 call at its latest frequency. Each one takes its alert's colour in the list, or grey when it made
 none, and fades as it ages. The kHz go on the scale at the left; two labels that don't fit side by
-side spread apart with a line to their frequency. The band picker in the header stays on the
-radio's band while the radio reports it.
+side spread apart with a line to their frequency. The band picker in the header shows the radio's
+band, and picking another takes the radio there, to where it last was on that band, as the front
+panel's picker does. While the radio transmits, or when that can't be told, it doesn't move: a notice
+says so and the picker goes back to its band.
 
 **Zoom and moving.** The mouse wheel zooms, from 4 to 128 px per kHz. Dragging along the strip
 moves along the band; the strip stops following the VFO for 15 seconds and then goes back on its
 own. The ◎ button brings it back to the VFO at once.
+
+**The Bandmap view.** On Transceiver, with a radio set up, **Bandmap** sits beside List, Map and Log:
+the strip takes the list's whole place (with two radios, side by side), always open. With that width,
+each station is a row of what the list knows: the mode, the country, what you need (its code in the
+alert's colour, then in words), VOACAP, how long ago it was spotted and the spot's comment. The strip
+splits into two lanes on the same scale: CW and SSB on the left and the digital modes on the right,
+each with its own axis, so a full FT8 stretch never pushes a CW station off its frequency. What
+doesn't fit drops off the right: with two radios, each lane goes as far as the country, cut if needed. A station
+with no alert shows the mode, how long ago and the comment. A closed group, such as "FT8 · 17", puts its
+stations in the same row, each in its alert's colour, and "+n" when they don't all fit. Back on the list,
+each strip is folded or open as you left it. Like any view it remembers its own folds: fold the filters
+and the console there and the band gets taller while the list stays as it was. A narrow window has no
+strip, and no such view.
 
 **The rail.** The » button in the header folds it to a 30 px rail with the whole band: a mark where
 there are stations, longer the more there are and in their alert's colour, and the VFO. A click on
@@ -1718,7 +1810,10 @@ Where to see it:
 - **Propagation (VOACAP)** in the Station tab: the next 24 hours by band (your alert bands), each
   square greener the better the chance, for CW, SSB, FT8, FT4 or RTTY (the row's mode at first);
   hover a square for its figures. Above it, the row's band now. Striped, the hours better by the
-  long path; under it, each path's distance and bearing.
+  long path; under it, each path's distance and bearing. On the Transceiver look it isn't in
+  Station but in a tab of its own, **Propagation**, shown with VOACAP on: the same box, with where
+  the sunspot number comes from and VOACAP against the air, and Station gets shorter. With no
+  station picked, the tab asks you to pick one.
 - **The grid's ring** in the Station tab: each slot spotted in the last 15 minutes takes the
   colour of its chance on that band and mode (green high, yellow medium, grey low); hover for the
   percentage and the slot's next 24 hours. Dotted without a figure.
@@ -2517,6 +2612,15 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
   reports, where it's confirmed (**LoTW**, paper **QSL**, **eQSL**: green confirmed, dashed sent) and its **✎**. A
   station you never worked says **New**. With a narrow console the two halves stack. Every QSO gets what a logger adds: DXCC, country, CQ and ITU zones, continent
   (cty.csv; the ITU zone from the grid square when the country has several), your grid square and callsign.
+- **Controls**, beside **Latest QSOs**, unfolds the active radio's receive controls, as the desktop
+  window's Controls dock has them: the filter drawn as the radio draws it (drag an edge, use the wheel
+  or the arrow keys to widen or narrow it, or pick one of the mode's widths), volume, balance and mute, AGC and its threshold, the
+  squelch and its level, RIT and XIT with their offset (**0** puts it back to zero), NB, NR, ANF, the
+  VFO lock, the mode and the antenna. They work through TCI and Hamlib (rigctld): what your radio can't
+  move by CAT is greyed out, and its tooltip says why. Through TCI each change comes on its own; through
+  Hamlib, DX Agent asks every 10 seconds while they are open, since each question uses the CAT line.
+  What you move goes out when you let go of the control. From another PC they ask for the station PIN,
+  like the rest of the radio. The browser remembers whether you left them open.
 - **Super Check Partial**, in the console's form: as you type the call, the calls that match show
   above it, over the list's last rows, with no window of their own. Those on the air come first: the one
   spotted on the form's frequency (within 3 kHz, with a green dot), then those on that band, then those

@@ -293,6 +293,87 @@ valores 600 sobre el papel y los 400 sobre el negro. El navegador recuerda la el
 enlace puede forzar uno: `http://localhost:8073/?theme=light` (o `dark`, `hc`, `hcl`,
 `sol-dark`, `sol-light`, `nord`, `dracula`, `sepia`, `flexoki-paper`, `flexoki-ink`, `noche`).
 
+**Aspecto.** Arriba de los temas, el mismo menú elige el aspecto del panel: **Clásico**, el de
+siempre y el que viene por defecto, o **Transceptor**, que trae sus propios colores para cada uno
+de los doce temas, esquinas rectas y tres tipografías que vienen con el programa, así que no hace
+falta internet para verlas: IBM Plex Mono para el texto, Barlow Condensed para las etiquetas y
+Share Tech Mono para las lecturas grandes. Las tres tienen licencia SIL OFL, y la primera y la
+última viajan con otro nombre porque la licencia reserva el original para la versión sin recortar.
+Los filtros, las alertas y las acciones son los mismos con los dos aspectos. El navegador recuerda
+la elección, y un enlace también puede forzarla: `?look=rig` o `?look=classic`.
+
+En Transceptor, la cabecera se reordena en un **panel frontal** de tres columnas: a la izquierda
+DX AGENT con su versión, la estación (con varios indicativos es el selector de siempre) y los
+totales del log; en el centro la radio, con sus VFO, TX y SPLIT, la banda y el modo, la frecuencia
+grande (la rueda del mouse sobre cada dígito sigue moviéndola) y el S-meter de 24 barras cuando la
+radio lo informa; a la derecha los botones de siempre, cada uno con su color, el reloj UTC y SFI, SN, A y K en una grilla,
+con el mismo cartel al pasar el puntero. Debajo hay una **franja**: a la izquierda la última alerta
+que avisa (EN AIRE, el indicativo, qué es y dónde), que reemplaza al cartel que flotaba. Toma las
+alertas que suenan (prioridad 1 y 2: ATNO, banda nueva, DXpediciones), o más si en Configuración las
+ventanitas tienen un nivel más alto. Como pasan rápido, el botón con la flecha y un número abre las
+últimas 20, la más nueva arriba, con la hora, el indicativo, qué es, el país y la frecuencia; un clic
+en una te lleva a su fila. El indicativo lleva a su fila, Sintonizar sintoniza donde hay radio y la × silencia la franja 5 minutos:
+las que entren mientras tanto quedan en la flecha, y Mostrar ahora corta el silencio. A la derecha están
+las fuentes, cada una con su LED y su cuenta. Es la misma información que antes, en otro lugar.
+
+El último botón del panel frontal, una flecha, corre a la izquierda toda la parte de arriba (el panel
+frontal, la franja y los controles de la lista), que queda solo sobre la lista, y el panel de estación sube
+hasta el borde de arriba de la ventana. Con otro clic, la parte de arriba vuelve a todo el ancho. El
+navegador recuerda cómo lo dejaste. En una ventana angosta, donde el panel de estación va debajo de la
+lista, la parte de arriba sigue a todo el ancho.
+
+**Cada vista con lo suyo.** Lista, Mapa y Log recuerdan por separado cómo los dejaste: el panel de
+estación, los filtros, la consola de QSO, las pastillas de Clásico y, en Transceptor, la parte de
+arriba. Si en el mapa plegás todo, la lista queda como estaba. La primera vez, cada vista arranca
+como tenías todo hasta ahora.
+
+Los controles de la lista van compactos, cada grupo con su nombre a la izquierda. En la primera línea
+están **Banda** y **Modo**: cada tecla muestra su nombre y su cuenta de spots, y debajo una barra corta
+que se llena con la actividad, en el color de la banda o del modo. Le siguen **Más filtros**, la búsqueda y Limpiar filtros, que queda a la vista con Más filtros abierto
+o cerrado. Más filtros abre una segunda línea con **Continente** (también con cuenta y barra), **Ver**
+(cerca tuyo, ocultar confirmadas, solo LoTW), las alertas 50-144 MHz y Su hora, Actividad y el ⚙. El botón dice cuántos de esos filtros están puestos, así no se pierden con la línea
+cerrada, y el panel se acuerda de si la dejaste abierta. **Lo que te falta** lleva cada tipo de alerta
+con un código de tres letras (ATN, DXF, BND, MOD, GRD, PFX...) que el cursor traduce al pasar; elegir
+uno filtra como siempre, y mientras haya alguno elegido los demás se tachan. Los filtros, las cuentas y
+las alertas son los mismos.
+
+Debajo de los controles, separadas por una línea, van las pestañas Lista, Mapa y Log, cada una con su ícono
+en un color propio que también subraya la abierta, la cuenta de filas
+y Limpiar lista, justo arriba de la tabla. En la tabla, el código de cada alerta abre la columna de lo
+que te falta, el país va al lado del indicativo, la banda es un cuadradito de su color con su número, el
+modo va como texto, los kHz van en el color de acento y VOACAP suma un medidor de diez segmentos, en
+verde desde el 60 % y en el acento por debajo (todos apagados cuando VOACAP no tiene cifra). La fila
+elegida tiene el fondo de selección y un borde a la izquierda. Las columnas, el orden y el menú de
+columnas (clic derecho en un encabezado) andan igual; ocultar Alerta o País en ese menú oculta el código
+o el país de la fila.
+
+El panel de estación, a la derecha, va sobre el color de panel. Sus pestañas son etiquetas con un borde
+de acento la abierta. Arriba va el indicativo grande con la estrella para seguirlo, y debajo el país, el
+DXCC, el continente y las zonas CQ e ITU; el puesto en el Most Wanted y lo que tenés del país (por ejemplo
+Trabajado y confirmado) son etiquetas cuadradas con borde. Los dos rumbos van en dos celdas, el paso corto
+sobre el fondo de la página y el mejor según VOACAP resaltado. En la matriz banda por modo las celdas
+miden 18 px: confirmada rellena en verde, trabajada con borde de acento y vacía en gris. El anillo de las
+estaciones al aire ahora es un contorno de 2 px, con el color del chance de VOACAP. Los botones son los
+de siempre. En una ventana angosta el panel baja debajo de la lista, la página se desplaza y la lista
+conserva su alto.
+
+La consola de abajo, el dock, va sobre el color de panel con tres columnas que se acomodan solas según el
+ancho (en una ventana angosta quedan una debajo de la otra), separadas por una línea. Arriba va una barra
+con la pestaña **Cargar un QSO**, con el borde de acento si está abierta, y **Sintonizar** a la
+derecha, en el color de acento. La primera columna es el formulario del QSO. Con los detalles plegados, arriba
+va una línea con la estación, la fecha y la hora UTC con las que se va a guardar el QSO (desplegados, lo dicen
+sus campos). Cada campo lleva su nombre
+arriba, en la tipografía de etiquetas, y es una caja cuadrada de 36 px con borde fino sobre el fondo de la
+página. El indicativo es más alto (40 px), en negrita y con el borde de acento, y **Guardar QSO** es el
+botón principal. La segunda columna está siempre a la vista, sin pestaña para abrirla. Arriba va el historial
+con el indicativo del formulario: cuántos QSO tenés con esa estación, cuántos confirmados y, a la derecha,
+**Ver en el Log**, que abre la vista Log con todos. Debajo van los últimos QSO: tres, salvo que elijas otra
+cantidad (cada aspecto guarda la suya). En los dos, LoTW, QSL y eQSL son etiquetas: con borde verde si está confirmado, punteado si no y
+discontinuo en el acento si solo se envió. La tercera es la del CW: la velocidad con **−** y **+** en una sola caja, y las teclas F1 a F7 con
+**Esc / Parar** en dos filas de cuatro, con las teclas de 32 px y un borde inferior de 3 px (un mensaje
+largo se corta, como en Clásico). Es el
+mismo formulario, el mismo historial y las mismas teclas de antes: cambia cómo se ven y dónde están.
+
 #### Filtros
 
 Los filtros van en tres filas separadas por una línea: arriba el tipo de alerta, con
@@ -962,11 +1043,26 @@ responde.
 por indicativo en su última frecuencia. Cada una lleva el color de su alerta en la lista, o gris si
 no alertó, y se va apagando a medida que envejece. Los kHz van en la escala de la izquierda; si dos
 etiquetas no entran una al lado de la otra, se separan con una línea hasta su frecuencia. El
-selector de banda del encabezado queda fijo en la banda de la radio mientras la radio la informa.
+selector de banda del encabezado muestra la banda de la radio, y si elegís otra la radio va ahí, a
+donde estuvo la última vez en esa banda, como con el selector del panel frontal. Mientras la radio
+transmite, o si no se puede saber, no se mueve: aparece el aviso y el selector vuelve a su banda.
 
 **Zoom y desplazamiento.** La rueda del mouse hace zoom, de 4 a 128 px por kHz. Arrastrando sobre
 la tira se recorre la banda; la tira deja de seguir al VFO por 15 segundos y después vuelve sola.
 El botón ◎ la trae de vuelta al VFO en el momento.
+
+**La vista Bandmap.** En Transceptor, con una radio configurada, al lado de Lista, Mapa y Log está
+**Bandmap**: la tira ocupa todo el lugar de la lista (con dos radios, una al lado de la otra), siempre
+abierta. Con ese ancho, cada estación es una fila con lo que sabe la lista: el modo, el país, qué te
+falta (su código en el color de la alerta y en palabras), VOACAP, hace cuánto la spotearon y el
+comentario del spot. La tira se divide en dos carriles con la misma escala: CW y SSB a la izquierda y
+los modos digitales a la derecha, cada uno con su eje, así un tramo de FT8 lleno no aleja de su
+frecuencia a una estación de CW. Lo que no entra se cae por la derecha: con dos radios, cada carril llega
+al país, recortado si hace falta. Una estación sin alerta muestra el modo, hace cuánto y el comentario. Un grupo cerrado, como
+«FT8 · 17», pone sus estaciones en la misma fila, cada una en el color de su alerta, y «+n» si no
+entran todas. Al volver a la lista, cada tira queda plegada o abierta como la dejaste. Como cualquier vista,
+recuerda sus propios pliegues: si ahí plegás los filtros y la consola, la banda gana alto y la lista no
+cambia. En una ventana angosta no hay tira, y tampoco esta vista.
 
 **El riel.** El botón » del encabezado la pliega a un riel de 30 px con la banda entera: una marca
 donde hay estaciones, más larga cuantas más hay y con el color de su alerta, y el VFO. Un clic en el
@@ -2246,7 +2342,10 @@ Dónde se ve:
   alerta), cada cuadrado más verde cuanto mejor la chance, para CW, SSB, FT8, FT4 o RTTY (al
   principio el modo de la fila); al pasar el mouse por un cuadrado, sus cifras. Arriba, la banda de
   la fila ahora. Rayadas, las horas mejores por paso largo; abajo, la distancia y el rumbo de cada
-  camino.
+  camino. En el aspecto Transceptor va en una pestaña propia, **Propagación**, que aparece con
+  VOACAP prendido. Lleva lo mismo, junto con el número de manchas que se usa y VOACAP contra el aire,
+  y la pestaña Estación queda más corta. Si no elegiste ninguna estación, la pestaña te pide que
+  elijas una.
 - **El anillo de la grilla** de la pestaña Estación: el de cada slot spoteado en los últimos 15
   minutos toma el color de la chance en esa banda y modo (verde alta, amarilla media, gris baja);
   al pasar el mouse, el porcentaje y las próximas 24 horas de ese slot. Sin número, punteado.
@@ -3115,6 +3214,17 @@ necesitan archivo: cada uno tiene su logbook.
   **y N más** abre la vista Log con todos los QSOs de ese indicativo, sin filtros. Una estación que
   nunca trabajaste dice **Nuevo**. Con la consola angosta las dos mitades van una debajo de la
   otra.
+- **Controles**, al lado de **Últimos QSOs**, despliega los controles de recepción de la radio
+  activa, como el panel Controles de la ventana de escritorio: el filtro dibujado como en la radio
+  (arrastrando un borde, con la rueda o con las flechas lo abrís y lo cerrás, o elegís uno de los
+  anchos del modo), el volumen, el
+  balance y el silencio, el AGC y su umbral, el squelch y su nivel, el RIT y el XIT con su
+  desplazamiento (el **0** lo vuelve a cero), NB, NR, ANF, el bloqueo del VFO, el modo y la antena.
+  Andan por TCI y por Hamlib (rigctld): lo que tu radio no permite mover por CAT queda en gris, y al
+  pasar el mouse dice por qué. Por TCI cada cambio llega solo; por Hamlib, DX Agent pregunta los
+  valores cada 10 segundos mientras están abiertos, porque cada pregunta ocupa la línea CAT. Lo que
+  movés sale cuando soltás el control. Desde otra PC piden el PIN de la estación, como el resto de
+  la radio. El navegador recuerda si los dejaste abiertos.
 - Cada QSO lleva lo que agrega un logger: DXCC, país, zonas CQ e ITU, continente (cty.csv; la
   zona ITU, del locator si el país tiene varias), tu grid y tu indicativo.
 - **Super Check Partial**, en el formulario de la consola: mientras escribís el indicativo aparecen

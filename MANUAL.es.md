@@ -212,6 +212,16 @@ mantiene al día (la lista de países, Super Check Partial, el número de mancha
 una pastilla chica al lado de la versión dice cuál: **CTY**, **SCP**, **eSSN**, **Iono** y los
 demás. Las bajadas que terminan en un instante no se muestran.
 
+**Clásico o Transceptor.** El menú de Tema elige también el aspecto del panel, arriba de los temas.
+**Clásico** es el que describe este manual y el que viene por defecto. **Transceptor** convierte la
+cabecera en un panel frontal con la radio, el reloj UTC y el clima espacial; debajo, una franja
+muestra la última alerta que suena (la flecha abre las últimas 20); los filtros van compactos, cada
+banda y cada modo con su cuenta de spots y una barra de actividad, y **Más filtros** abre su segunda
+línea; el panel de estación suma la pestaña **Propagación**, y los botones de arriba y las pestañas
+Lista, Mapa, Log y Bandmap tienen cada uno su color y su ícono. Los filtros, las alertas y las
+acciones son los mismos con los dos aspectos. El detalle está en la
+[documentación](docs/DOCUMENTACION.md).
+
 **Filtros**, arriba de la lista, en tres filas:
 
 - botones por **tipo de alerta** (solo los tipos activados en Configuración), **banda** y **modo**
@@ -292,6 +302,9 @@ todos sus filtros menos el de banda; **un clic en una estación** la selecciona 
 sintoniza la radio, y **un clic en la escala** de la izquierda lleva la radio a esa frecuencia (a la
 marca más cercana, sin cambiar el modo). Con dos radios hay dos tiras, una por radio, cada una con su zoom y su banda, y
 un clic sintoniza esa radio.
+En el aspecto Transceptor, **Bandmap**, al lado de Lista, Mapa y Log, le da a la tira todo el lugar
+de la lista: CW y SSB en un carril y los modos digitales en otro, cada estación con su modo, su país,
+qué te falta, VOACAP y el comentario del spot.
 
 **A la derecha, la pestaña Estación:** al hacer clic en una fila (en el indicativo o en la
 frecuencia) se abre la estación:
@@ -732,6 +745,11 @@ derecha. En la consola, después de las radios (sección 13), aparece también u
 debajo (la consola crece en alto, nunca a lo ancho). Con el logbook de DX Agent apagado no hay
 consola, y el botón está en la pestaña Estación. Un mensaje arriba a la
 derecha dice si funcionó.
+
+**Controles**, al lado de los últimos QSO de la consola, abre los controles de recepción de la
+radio activa por TCI o por Hamlib: el filtro (se arrastra desde los bordes o se mueve con la rueda),
+el volumen, el AGC, el squelch, el RIT y el XIT, NB, NR, ANF, el bloqueo del VFO, el modo y la antena.
+Lo que tu radio no permite mover por CAT queda en gris, y al pasar el mouse dice por qué.
 
 | Programa | Qué hay que hacer en el programa | ¿Cambia el modo? |
 |----------|----------------------------------|------------------|
