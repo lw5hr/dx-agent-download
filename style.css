@@ -61,7 +61,7 @@ figcaption { font: 12px/1.5 var(--mono); color: var(--muted); margin-top: 9px; }
 ul.features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; counter-reset: feature; }
 ul.features li { counter-increment: feature; position: relative; border-top: 1px solid var(--line); padding: 15px 0 17px 38px; }
 ul.features li::before { content: counter(feature, decimal-leading-zero); position: absolute; left: 0; top: 17px; color: var(--signal); font: 12px/1.4 var(--mono); }
-ul.features b { display: block; color: var(--accent); font-size: 16px; margin-bottom: 3px; }
+ul.features li > b:first-child { display: block; color: var(--accent); font-size: 16px; margin-bottom: 3px; }
 
 .card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; padding: 20px 22px; }
 .card ol, .card ul { margin: 0; padding-left: 1.2em; }

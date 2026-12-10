@@ -9,19 +9,19 @@
 <link rel="alternate" hreflang="en" href="https://lw5hr.github.io/dx-agent-download/">
 <link rel="alternate" hreflang="es" href="https://lw5hr.github.io/dx-agent-download/es/">
 <link rel="alternate" hreflang="x-default" href="https://lw5hr.github.io/dx-agent-download/">
-<link rel="icon" href="images/list.en.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=6e32505">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20261210">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DX Agent — DX cluster &amp; RBN alerts for what you still need">
 <meta property="og:description" content="Free, open-source DX spot watcher for Windows, Linux and Mac: alerts for the DXCC entities, bands, modes and DXpeditions missing from your log.">
 <meta property="og:url" content="https://lw5hr.github.io/dx-agent-download/">
-<meta property="og:image" content="https://lw5hr.github.io/dx-agent-download/images/station.en.png">
+<meta property="og:image" content="https://lw5hr.github.io/dx-agent-download/images/rig-station.en.png">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DX Agent — DX cluster &amp; RBN alerts for what you still need">
 <meta name="twitter:description" content="Free, open-source DX spot watcher for Windows, Linux and Mac.">
-<meta name="twitter:image" content="https://lw5hr.github.io/dx-agent-download/images/station.en.png">
+<meta name="twitter:image" content="https://lw5hr.github.io/dx-agent-download/images/rig-station.en.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
   "inLanguage": ["en", "es"],
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
-  "screenshot": "https://lw5hr.github.io/dx-agent-download/images/station.en.png",
+  "screenshot": "https://lw5hr.github.io/dx-agent-download/images/rig-station.en.png",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "sameAs": ["https://github.com/lw5hr/dx-agent-download"]
 }
@@ -72,6 +72,7 @@
     <img src="images/logo.svg" alt="DX Agent" width="34" height="34">
     <span class="name">DX Agent</span>
     <nav>
+      <a href="#transceiver">New look</a>
       <a href="#screens">Screens</a>
       <a href="#faq">Questions</a>
       <a href="#discussions">Discussions</a>
@@ -107,13 +108,47 @@
   </section>
 
   <figure>
-    <img src="images/station.en.png" alt="DX Agent: the alert list with a station picked, and the Station tab showing what you have of that country by band and mode, its LoTW status, the beam headings, the watchlist star by the call and the Windows and Spot it buttons" width="1000" loading="eager">
-    <figcaption>The alert list, and what each station adds to your log: need, LoTW status, the
-      bands and modes you already have, and the rings of the ones it is on the air now.</figcaption>
+    <img src="images/rig-station.en.png" alt="DX Agent on the Transceiver look: the radio up top with the large frequency and the S-meter, the UTC clock and the space weather; the On air strip; the band, mode and alert-type filters with their counts; the alert list with V51JP picked; and the Station tab with Namibia, the short and long path headings and VOACAP's chance" width="1000" loading="eager">
+    <figcaption>The Transceiver look: the radio up top, the filters with their spot counts, the
+      alert list, and what each station adds to your log, with the beam headings, VOACAP's chance
+      and the CQ DX Marathon.</figcaption>
   </figure>
+
+  <h2 id="transceiver">New in 0.4.55: the Transceiver look</h2>
+  <p>The theme menu now also picks the panel's look. <b>Classic</b>, the one you know, stays the
+    default; <b>Transceiver</b> turns the header into a radio's front panel, with the VFOs, band,
+    mode, the large frequency and the S-meter, the UTC clock and the space weather, and under it a
+    strip with the last alert that beeps and its last 20. Filters, alerts and actions are the same in
+    both looks. It brings its own typefaces, so it needs no internet to show.</p>
+  <div class="grid2">
+    <figure>
+      <img src="images/rig-bandmap-view.en.png" alt="DX Agent: the Bandmap view on 40 m, CW on one lane and FT8 on the other, each station with its mode, and the ones you need with their country, what they add and VOACAP's chance" loading="lazy">
+      <figcaption>The Bandmap view: the radio's band across the whole width, each station with its
+        mode, country, what you need and VOACAP.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/rig-prop.en.png" alt="DX Agent: the Propagation tab for the picked station, VOACAP's chance by band and UTC hour for the next 24 hours, with a button for each mode" loading="lazy">
+      <figcaption>The Propagation tab: VOACAP for the picked station, hour by hour and band by band,
+        for each mode.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/rig-controls.en.png" alt="DX Agent: the console with Controls open, the radio's filter with its width buttons, volume, balance, AGC, squelch, RIT, XIT, NB, NR, ANF, lock, mode and antenna, above the QSO form and the WinKey's keys" loading="lazy">
+      <figcaption>Controls, beside the console's latest QSOs: the active radio's filter, volume, AGC,
+        squelch, RIT and XIT, NB, NR, ANF, lock, mode and antenna, over TCI or Hamlib.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/rig-air.en.png" alt="DX Agent: the On air strip with its list open, the last 20 alerts that beeped, each with its time, call, alert code, country, kHz, mode and a Tune button" loading="lazy">
+      <figcaption>On air: the last alert that beeps, and the arrow opens the last 20, each with
+        Tune.</figcaption>
+    </figure>
+  </div>
 
   <h2>What it tells you</h2>
   <ul class="features">
+    <li><b>Classic or Transceiver</b> Pick the look in the theme menu: Classic, as it always was, or
+      Transceiver, with the radio, the clock and the space weather on a front panel, compact filters
+      with each band's and mode's spot count and an activity bar, and the strip with the last alert.
+      The twelve themes work on both.</li>
     <li><b>ATNO, new band, new mode</b> An alert only when working that station would actually add
       something: the country never worked, the band or the mode you are missing, or a combination
       you do not have. The alerts follow the modes you pick, group by group or one by one (RTTY
@@ -147,14 +182,17 @@
       as a bandmap: every station spotted in the last 30 minutes in the colour of its
       alert, fading as it ages. The wheel zooms, a drag moves along the band, a click tunes there;
       CW, SSB and DIGI gather them into labels, the » button folds it to a rail with the whole band,
-      and with two radios there are two strips, one per radio.</li>
+      and with two radios there are two strips, one per radio. On the Transceiver look, Bandmap is also a
+      view of its own, beside List, Map and Log, across the whole width: CW and SSB on one lane, the
+      digital modes on another.</li>
     <li><b>Pinned rows, and a line per band</b> The pin beside a row's ✕ keeps that station, on
       that band and mode, in the list however long ago it was spotted; sorted by frequency, each band
       opens with its own line, and a newer spot of the same station updates its row instead of adding
       one.</li>
     <li><b>Propagation: VOACAP and the path</b> The chance of a QSO with each station this hour, both
       ways, with VOACAP built in (nothing to install), the next 24 hours by band, and whether your
-      own signal was reported near the station.</li>
+      own signal was reported near the station. On the Transceiver look, the station panel's
+      <b>Propagation</b> tab shows it hour by hour and band by band.</li>
     <li><b>Who hears you</b> Your own call spotted: which skimmers and PSKReporter receivers hear
       you, how far away and in which country, on the list and the map.</li>
     <li><b>Alerts on the phone</b> The same alerts on your own Telegram bot, and each one opens a
@@ -173,7 +211,10 @@
     <li><b>One click to the radio</b> Tune to the spot from the dashboard: Log4OM, N1MM, DXLog.net,
       OmniRig, Hamlib, flrig, DXLab, WSJT-X or TCI (a FlexRadio on AetherSDR, with the alerts on its
       panadapter; in testing). Its frequency, VFOs and S-meter beside the QSO form, one radio or two,
-      and Hamlib reads it back. And Spot it posts a spot to the DX cluster.</li>
+      and Hamlib reads it back. In the console, <b>Controls</b> moves the active radio's filter,
+      volume, AGC, squelch, RIT and XIT, NB, NR, ANF, lock and antenna over TCI or Hamlib; what your
+      radio can't move by CAT is greyed out and says why. And Spot it posts a spot to the DX
+      cluster.</li>
     <li><b>Log without leaving the list</b> A console under the list, the map and the Log view keeps
       the spots in sight while you work: the radios along its top, one line with call, kHz, band, mode,
       the reports and <b>Log QSO</b>, the WinKey's messages in a column at the right, and
@@ -187,38 +228,31 @@
   <h2 id="screens">Screens</h2>
   <div class="grid2">
     <figure>
-      <img src="images/list.en.png" alt="DX Agent: the spot list, filtered to the stations still needed, with band and mode chips" loading="lazy">
-      <figcaption>Every spot, or only what you need.</figcaption>
+      <img src="images/rig-list.en.png" alt="DX Agent: the alert list with More filters open, the continents, Near you only, Hide confirmed, Only LoTW, the 50-144 MHz and Its hour alerts and the activity menu, each with its count" loading="lazy">
+      <figcaption>Every spot, or only what you need: More filters opens the continents, near you,
+        LoTW and the activities.</figcaption>
     </figure>
     <figure>
-      <img src="images/grid-onair.en.png" alt="DX Agent: the band and mode grid, with a green ring on the band where the station is on the air now, and the legend of the ring's colours" loading="lazy">
-      <figcaption>What you have of that country, band by band and mode by mode; the ring is
-        VOACAP's chance where it is on the air now.</figcaption>
-    </figure>
-    <figure>
-      <img src="images/bandmap.en.png" alt="DX Agent: the alert list with the bandmap strip at its right, the stations around the VFO on the radio's band, with the CW, SSB and DIGI labels" loading="lazy">
-      <figcaption>The band beside the list: every station around the VFO, and a click tunes there.</figcaption>
-    </figure>
-    <figure>
-      <img src="images/ventanas.en.png" alt="DX Agent: the Ventanas tab with a country opened, its 24 hours by band and mode, the hours heard near you and the ones VOACAP fills in" loading="lazy">
-      <figcaption>Ventanas: when each country you need is heard from near you, hour by hour.</figcaption>
-    </figure>
-    <figure>
-      <img src="images/dxpeditions.en.png" alt="DX Agent: the DXpeditions tab, with the ones on the air now and what each adds to the log" loading="lazy">
-      <figcaption>DXpeditions on the air now, and what each one adds to your log.</figcaption>
-    </figure>
-    <figure>
-      <img src="images/map.en.png" alt="DX Agent: the world map with the alerts, the DXpeditions on the air, your own station and the night side, and the menu of the map's layers" loading="lazy">
+      <img src="images/rig-map.en.png" alt="DX Agent: the world map with the alerts, the DXpeditions on the air, your own station, the night side and the map's menus" loading="lazy">
       <figcaption>Your DXCC and WAZ standing on a world map, with the zones, the admin-1 borders
         and the APRS layer a click away.</figcaption>
     </figure>
     <figure>
-      <img src="images/grids.en.png" alt="DX Agent: the map's Grids view, with the grid squares worked and confirmed and the stations on the air in their square" loading="lazy">
+      <img src="images/rig-grids.en.png" alt="DX Agent: the map's Grids view, with the grid squares worked and confirmed and the stations on the air in their square" loading="lazy">
       <figcaption>Your grid squares, and who is on the air in each one.</figcaption>
     </figure>
     <figure>
-      <img src="images/activity.en.png" alt="DX Agent: the alert list filtered to activations, with the parks and summits not worked marked new" loading="lazy">
-      <figcaption>POTA, SOTA and other activations, the ones you need marked new.</figcaption>
+      <img src="images/rig-dxpeditions.en.png" alt="DX Agent: the DXpeditions tab, with the ones active now, the bands each one adds and its Most Wanted rank" loading="lazy">
+      <figcaption>DXpeditions on the air now, and what each one adds to your log.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/rig-ventanas.en.png" alt="DX Agent: the Ventanas tab with Namibia opened, its 24 hours by band, the hours heard near you and the ones VOACAP fills in, and the best line heard on each band" loading="lazy">
+      <figcaption>Ventanas: when each country is heard from near you, hour by hour.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/station.en.png" alt="DX Agent on the Classic look: the alert list with a station picked, and the Station tab showing what you have of that country by band and mode" loading="lazy">
+      <figcaption>The Classic look, still the default: the same list and the same Station
+        tab.</figcaption>
     </figure>
   </div>
 
