@@ -284,7 +284,7 @@ the list shows, with all its filters but the band's; **a click on a station** se
 and tunes the radio, and **a click on the scale** at the left takes the radio to that frequency (the
 nearest tick, the mode left as it is). With two radios there are two strips, one per radio, each with its own zoom and
 band, and a click tunes that radio.
-On the Transceiver look, **Bandmap**, beside List, Map and Log, gives the strip the list's whole
+On both looks, Classic and Transceiver, **Bandmap**, beside List, Map and Log, gives the strip the list's whole
 place: CW and SSB on one lane and the digital modes on another, each station with its mode, country,
 what you need, VOACAP and the spot's comment.
 
@@ -705,7 +705,8 @@ top right says whether it worked.
 **Controls**, beside the console's latest QSOs, opens the active radio's receive controls through
 TCI or Hamlib: the filter (drag its edges or use the wheel), volume, AGC, squelch, RIT and XIT, NB,
 NR, ANF, the VFO lock, the mode and the antenna. What your radio can't move by CAT is greyed out, and
-its tooltip says why.
+its tooltip says why. On the Transceiver look, **Log a QSO** and **Controls** are two tabs that take
+the console's room in turns, so the controls add no height and the list keeps its rows.
 
 | Program | What to do in the program | Mode too? |
 |---------|---------------------------|-----------|
@@ -726,13 +727,21 @@ its tooltip says why.
     your radio's model, its COM port and its speed, for example `-m 3068 -r COM7 -s 19200` for an
     IC-9100 (`rigctl -l` lists the models). DX Agent starts rigctld with itself and closes it when it
     stops, and adds `-C cache_timeout=0` so the PTT is read from the radio (if you start rigctld
-    yourself, add it to its arguments).
+    yourself, add it to its arguments). Hamlib 4.7 overrides it as it opens the radio, so DX Agent
+    turns the cache off with `\set_cache 0` on the rigctld it starts.
+  - **Use Hamlib's latest stable release** (<https://github.com/Hamlib/Hamlib/releases>). With
+    4.5.4 the TS-590 didn't take the filter width and took seconds to answer. Each release installs
+    into a folder with its number: after updating, fix the path to `rigctld.exe` in the PATH or in
+    **rigctld program**, or DX Agent won't find it.
+  - **When rigctld answers late**, as a Kenwood does while Hamlib asks again, the last reading stays
+    for up to 15 seconds while DX Agent connects again. After a filter width change, DX Agent reads
+    it back from the radio and tells you when the radio didn't take it.
   - **A COM port takes one program at a time**, so that radio can't be on OmniRig as well.
 - **Two radios.** Settings → Radio has a **Radio 2** under Radio 1, with its own program, address
   and name.
   - **Only one of the two can be on TCI.** Two on Hamlib need a rigctld each, on its own port.
   - **The active radio** is the one you last tuned or transmitted on, or the one you click in the
-    console (section 13). The alert list's frequencies tune it, and Tune, in the console, has a
+    console, on its name or its frequency (section 13). The alert list's frequencies tune it, and Tune, in the console, has a
     button for each radio.
   - **Both on N1MM or DXLog.net (SO2R):** each radio gets its own radio number.
 

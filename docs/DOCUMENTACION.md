@@ -970,13 +970,19 @@ su puerto UDP 2237, así que Log4OM, JTAlert o GridTracker siguen funcionando.
 el modelo de tu radio, su puerto COM y su velocidad, por ejemplo para un IC-9100 en COM7:
 
 ```
-& "C:\Program Files\hamlib-w64-4.5.4\bin\rigctld.exe" -m 3068 -r COM7 -s 19200 -C cache_timeout=0
+& "C:\Program Files\hamlib-w64-4.7.2\bin\rigctld.exe" -m 3068 -r COM7 -s 19200 -C cache_timeout=0
 ```
 
 Eso es PowerShell: `&` antes de la ruta entre comillas; en `cmd`, sin él. `rigctl -l` lista los
 modelos. Una segunda radio lleva su propio `rigctld`, con `-t 4533`, y ese puerto en DX Agent. Un
 puerto COM lo abre un programa por vez, así que esa radio no puede estar también en OmniRig. DX
 Agent la sintoniza por ahí y la lee para la consola de abajo de la lista, con su S-meter.
+
+Usá la última versión estable de Hamlib, que se baja de <https://github.com/Hamlib/Hamlib/releases>.
+Con la 4.5.4, la TS-590 no tomaba el ancho del filtro y tardaba segundos en contestar algunas
+lecturas; con la 4.7.2 el filtro anda y contesta en centésimas de segundo. Cada versión se instala
+en una carpeta con su número, así que después de actualizar corregí la ruta de `rigctld.exe` en el
+PATH o en **Programa rigctld**, en la configuración de la radio: si no, DX Agent no lo encuentra.
 
 La radio y su backend tienen que informar el PTT físico de verdad, y `dump_caps` tiene que
 indicar `Can get PTT: Y`. Antes de cada cambio DX Agent comprueba que `\get_cache` sea cero;
@@ -990,6 +996,8 @@ configuración de esa radio y poné en **Argumentos de rigctld** lo que escribir
 consola que abrir: DX Agent lo arranca cuando arranca, le agrega `-t` con el puerto de la radio y
 `-C cache_timeout=0` salvo que pongas un `cache_timeout` vos (el PTT leído de la radio, que
 Sintonizar comprueba antes), manda su salida al log de DX Agent y lo cierra cuando se cierra.
+Hamlib 4.7 pisa ese `cache_timeout=0` al abrir la radio y deja la caché en 1000 ms, así que DX
+Agent la pone en cero con `\set_cache 0` al conectarse a su rigctld, y lo anota una vez en el log.
 Solo el suyo: a un `rigctld` que arrancaste vos no lo toca nunca.
 
 **Un rigctld por radio, siempre.** DX Agent guarda una nota del que arrancó
@@ -1019,7 +1027,7 @@ Flex por AetherSDR (TCI) y un IC-7300 por OmniRig, o la Radio 1 y la Radio 2 de 
 de las dos puede ir por TCI, y dos por OmniRig tienen que ser su Radio 1 y su Radio 2.
 
 - **La radio activa** es la última que sintonizaste o con la que transmitiste; un clic en la
-  otra, en las radios de la consola, la hace la activa. El formulario del QSO la sigue, y las
+  otra, en las radios de la consola (en su nombre o en su frecuencia), la hace la activa. El formulario del QSO la sigue, y las
   frecuencias de la lista de alertas la sintonizan.
 - **Sintonizar**, después de las radios en la consola, tiene un botón para cada radio, y para
   cada slice de la que va por AetherSDR, con dónde está ahora; la activa se destaca, y el tooltip
@@ -1051,7 +1059,7 @@ transmite, o si no se puede saber, no se mueve: aparece el aviso y el selector v
 la tira se recorre la banda; la tira deja de seguir al VFO por 15 segundos y después vuelve sola.
 El botón ◎ la trae de vuelta al VFO en el momento.
 
-**La vista Bandmap.** En Transceptor, con una radio configurada, al lado de Lista, Mapa y Log está
+**La vista Bandmap.** Con una radio configurada, en Clásico y en Transceptor, al lado de Lista, Mapa y Log está
 **Bandmap**: la tira ocupa todo el lugar de la lista (con dos radios, una al lado de la otra), siempre
 abierta. Con ese ancho, cada estación es una fila con lo que sabe la lista: el modo, el país, qué te
 falta (su código en el color de la alerta y en palabras), VOACAP, hace cuánto la spotearon y el
@@ -3179,6 +3187,12 @@ necesitan archivo: cada uno tiene su logbook.
   botón SPLIT, la rueda, el split de un spot), y moverla con la perilla de la radio no se ve.
   Fuera de split el otro muestra la última frecuencia observada, que puede estar desactualizada.
 
+  Una Kenwood puede tardar varios segundos en contestar cuando Hamlib le repite una pregunta que
+  no respondió. Si rigctld se demora así con la radio leyéndose, queda la última lectura hasta 15
+  segundos y DX Agent se vuelve a conectar enseguida, así que la frecuencia no desaparece de la
+  pantalla. Pasado ese tiempo, la radio figura sin leer. Sintonizar o cambiar de VFO por Hamlib
+  espera hasta 8 segundos la respuesta.
+
   Se avisa si se desconoce la frecuencia de TX en split, y se muestra **PTT?** si se desconoce el
   estado de transmisión.
 - **Un clic en el otro VFO** pasa la radio a ese VFO por Hamlib, OmniRig o flrig, con su guard
@@ -3224,7 +3238,11 @@ necesitan archivo: cada uno tiene su logbook.
   pasar el mouse dice por qué. Por TCI cada cambio llega solo; por Hamlib, DX Agent pregunta los
   valores cada 10 segundos mientras están abiertos, porque cada pregunta ocupa la línea CAT. Lo que
   movés sale cuando soltás el control. Desde otra PC piden el PIN de la estación, como el resto de
-  la radio. El navegador recuerda si los dejaste abiertos.
+  la radio. En Clásico el navegador recuerda si los dejaste abiertos. En el aspecto Transceptor la barra de
+  arriba tiene dos pestañas, **Cargar un QSO** y **Controles**, que se alternan en el lugar de la
+  consola: así los controles no le suman alto y la lista no pierde filas. El formulario se pliega
+  mientras los usás y vuelve al cerrarlos; si la radio se desconecta, los controles se van y el
+  formulario vuelve solo. Al recargar la página vuelve la pestaña del formulario.
 - Cada QSO lleva lo que agrega un logger: DXCC, país, zonas CQ e ITU, continente (cty.csv; la
   zona ITU, del locator si el país tiene varias), tu grid y tu indicativo.
 - **Super Check Partial**, en el formulario de la consola: mientras escribís el indicativo aparecen

@@ -302,7 +302,7 @@ todos sus filtros menos el de banda; **un clic en una estación** la selecciona 
 sintoniza la radio, y **un clic en la escala** de la izquierda lleva la radio a esa frecuencia (a la
 marca más cercana, sin cambiar el modo). Con dos radios hay dos tiras, una por radio, cada una con su zoom y su banda, y
 un clic sintoniza esa radio.
-En el aspecto Transceptor, **Bandmap**, al lado de Lista, Mapa y Log, le da a la tira todo el lugar
+En los dos aspectos, Clásico y Transceptor, **Bandmap**, al lado de Lista, Mapa y Log, le da a la tira todo el lugar
 de la lista: CW y SSB en un carril y los modos digitales en otro, cada estación con su modo, su país,
 qué te falta, VOACAP y el comentario del spot.
 
@@ -749,7 +749,9 @@ derecha dice si funcionó.
 **Controles**, al lado de los últimos QSO de la consola, abre los controles de recepción de la
 radio activa por TCI o por Hamlib: el filtro (se arrastra desde los bordes o se mueve con la rueda),
 el volumen, el AGC, el squelch, el RIT y el XIT, NB, NR, ANF, el bloqueo del VFO, el modo y la antena.
-Lo que tu radio no permite mover por CAT queda en gris, y al pasar el mouse dice por qué.
+Lo que tu radio no permite mover por CAT queda en gris, y al pasar el mouse dice por qué. En el
+aspecto Transceptor, **Cargar un QSO** y **Controles** son dos pestañas que se turnan el lugar de la
+consola, así los controles no le suman alto y la lista no pierde filas.
 
 | Programa | Qué hay que hacer en el programa | ¿Cambia el modo? |
 |----------|----------------------------------|------------------|
@@ -770,7 +772,15 @@ Lo que tu radio no permite mover por CAT queda en gris, y al pasar el mouse dice
     argumentos: el modelo de tu radio, su puerto COM y su velocidad, por ejemplo
     `-m 3068 -r COM7 -s 19200` para un IC-9100 (`rigctl -l` lista los modelos). DX Agent arranca
     rigctld junto con él y lo cierra cuando se detiene, y le agrega `-C cache_timeout=0` para leer
-    el PTT de la radio (si arrancás rigctld vos, agregalo a sus argumentos).
+    el PTT de la radio (si arrancás rigctld vos, agregalo a sus argumentos). Hamlib 4.7 pisa ese
+    valor al abrir la radio, y DX Agent apaga la caché con `\set_cache 0` en el rigctld que arranca.
+  - **Usá la última versión estable de Hamlib** (<https://github.com/Hamlib/Hamlib/releases>). Con
+    la 4.5.4, la TS-590 no tomaba el ancho del filtro y tardaba segundos en contestar. Cada versión
+    se instala en una carpeta con su número: después de actualizar, corregí la ruta de `rigctld.exe`
+    en el PATH o en **Programa rigctld**, o DX Agent no lo encuentra.
+  - **Si rigctld tarda en contestar**, como una Kenwood cuando Hamlib repite una pregunta, queda la
+    última lectura hasta 15 segundos mientras DX Agent se vuelve a conectar. Después de cambiar el
+    ancho del filtro, DX Agent lo vuelve a leer de la radio y avisa si no lo tomó.
   - **Un puerto COM lo abre un programa por vez**, así que esa radio no puede estar también en
     OmniRig.
 - **Dos radios.** Configuración → Radio tiene una **Radio 2** debajo de la Radio 1, con su propio
@@ -778,7 +788,7 @@ Lo que tu radio no permite mover por CAT queda en gris, y al pasar el mouse dice
   - **Solo una de las dos puede ir por TCI.** Dos por Hamlib necesitan un rigctld cada una, en su
     propio puerto.
   - **La radio activa** es la última que sintonizaste o con la que transmitiste, o la que elegís con
-    un clic en la consola (sección 13). Las frecuencias de la lista de alertas la sintonizan, y
+    un clic en la consola, en su nombre o en su frecuencia (sección 13). Las frecuencias de la lista de alertas la sintonizan, y
     Sintonizar, en la consola, tiene un botón para cada radio.
   - **Las dos en N1MM o DXLog.net (SO2R):** cada radio recibe su propio número de radio.
 

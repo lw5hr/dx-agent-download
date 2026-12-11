@@ -610,13 +610,19 @@ take over WSJT-X's UDP port 2237, so Log4OM, JTAlert or GridTracker keep working
 radio's model, its COM port and speed, for example for an IC-9100 on COM7
 
 ```
-& "C:\Program Files\hamlib-w64-4.5.4\bin\rigctld.exe" -m 3068 -r COM7 -s 19200 -C cache_timeout=0
+& "C:\Program Files\hamlib-w64-4.7.2\bin\rigctld.exe" -m 3068 -r COM7 -s 19200 -C cache_timeout=0
 ```
 
 (that is PowerShell: `&` before the path in quotes; in `cmd`, without it). `rigctl -l` lists
 the models. A second radio: its own `rigctld`, with `-t 4533`, and that port in DX Agent. A COM
 port takes one program at a time, so that radio can't be on OmniRig as well. DX Agent tunes
 through it and reads it back for the console under the list, with its S-meter.
+
+Use Hamlib's latest stable release, from <https://github.com/Hamlib/Hamlib/releases>. With 4.5.4
+the TS-590 didn't take the filter width and took seconds to answer some readings; with 4.7.2 the
+filter works and it answers in hundredths of a second. Each release installs into a folder named
+after its number, so after updating fix the path to `rigctld.exe` in the PATH or in **rigctld
+program**, in the radio's settings: otherwise DX Agent doesn't find it.
 
 The radio/backend must actually report the physical PTT, and `dump_caps` must report `Can get
 PTT: Y`. DX Agent checks `\get_cache` is zero before each change; old rigctld versions that do
@@ -629,7 +635,8 @@ settings and put what you would type after `rigctld` in **rigctld arguments** (`
 starts it when it starts, adds `-t` with the radio's port and `-C cache_timeout=0` unless you set a
 `cache_timeout` yourself (the PTT read from the radio, which a Tune checks first), sends its output to DX Agent's log,
 and closes it when DX Agent closes (only its own: a `rigctld` you started yourself is never
-touched).
+touched). Hamlib 4.7 overrides that `cache_timeout=0` as it opens the radio and leaves a 1000 ms cache, so
+DX Agent sets it to zero with `\set_cache 0` when it connects to its rigctld, and says so once in the log.
 
 **One rigctld per radio, always.** DX Agent keeps a note of the one it started
 (`data/rigctld-<n>.json`, its process id and what it was run with), so:
@@ -657,7 +664,7 @@ example a Flex on AetherSDR (TCI) and an IC-7300 on OmniRig, or OmniRig's Rig 1 
 Only one of the two can be on TCI, and two on OmniRig must be its Rig 1 and Rig 2.
 
 - **The active radio** is the one you last tuned or transmitted on; a click on the other one
-  in the console's radio box makes it the active one. The QSO form follows it, and the alert
+  in the console's radio box (its name or its frequency) makes it the active one. The QSO form follows it, and the alert
   list's frequencies tune it.
 - **Tune**, after the radios in the console, has a button for each radio (each slice of the one
   on AetherSDR), with where it is now; the active one stands out, and each button's tooltip says
@@ -687,7 +694,7 @@ says so and the picker goes back to its band.
 moves along the band; the strip stops following the VFO for 15 seconds and then goes back on its
 own. The ◎ button brings it back to the VFO at once.
 
-**The Bandmap view.** On Transceiver, with a radio set up, **Bandmap** sits beside List, Map and Log:
+**The Bandmap view.** With a radio set up, on Classic and on Transceiver, **Bandmap** sits beside List, Map and Log:
 the strip takes the list's whole place (with two radios, side by side), always open. With that width,
 each station is a row of what the list knows: the mode, the country, what you need (its code in the
 alert's colour, then in words), VOACAP, how long ago it was spotted and the spot's comment. The strip
@@ -2585,7 +2592,11 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
   it either: there the TX frequency is the one DX Agent set (the SPLIT button, the wheel, a spot's
   split), and moving it with the radio's knob isn't seen. Out of split the other line shows its last
   observed frequency, which may be stale. The display says when split TX is unknown and
-  shows **PTT?** when the transmit state is unknown. **A click on the other VFO's tile puts the
+  shows **PTT?** when the transmit state is unknown. A Kenwood may take seconds to answer while
+  Hamlib asks again a question it missed: when rigctld is that late with a radio being read, the
+  last reading stays for up to 15 seconds and DX Agent connects again at once, so the frequency
+  doesn't drop off the screen; past that the radio shows as not read. A Tune or a VFO switch
+  through Hamlib waits up to 8 seconds for the answer. **A click on the other VFO's tile puts the
   radio on it** through Hamlib, OmniRig, or flrig (with its guard on) where supported, after checking PTT (in split
   through Hamlib or flrig, VFO B's line has its mode list instead). **The band and
   mode lists** also check PTT: a band returns to its last frequency and mode
@@ -2620,7 +2631,11 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
   move by CAT is greyed out, and its tooltip says why. Through TCI each change comes on its own; through
   Hamlib, DX Agent asks every 10 seconds while they are open, since each question uses the CAT line.
   What you move goes out when you let go of the control. From another PC they ask for the station PIN,
-  like the rest of the radio. The browser remembers whether you left them open.
+  like the rest of the radio. In Classic the browser remembers whether you left them open. In the Transceiver
+  look the bar above has two tabs, **Log a QSO** and **Controls**, which take the dock's room in
+  turns, so the controls add no height to the console and the list keeps its rows. The form folds
+  while you use them and comes back when you close them; if the radio drops, the controls go and the
+  form comes back on its own. Reloading the page brings back the form's tab.
 - **Super Check Partial**, in the console's form: as you type the call, the calls that match show
   above it, over the list's last rows, with no window of their own. Those on the air come first: the one
   spotted on the form's frequency (within 3 kHz, with a green dot), then those on that band, then those
