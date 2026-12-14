@@ -35,9 +35,19 @@ Contents:
 
 ## 1. Quick start
 
-**Easiest:** unzip `dx-agent-<version>-win64.zip` anywhere and double-click
-**start-dx-agent.bat**. That zip already includes Python, so there is nothing to
-install. DX Agent runs without a window (and asks Windows not to put it in "efficiency mode", which with DX Agent waiting for spots in the background made it 3 to 4 times slower: the Log view with a big log, a sort or deleting a QSO took seconds): the dashboard opens in your browser,
+**Easiest, on Windows:** download `dx-agent-<version>-win64-setup.exe` and open it. It installs DX
+Agent for your user in `%LOCALAPPDATA%\Programs\DX Agent`, without administrator rights, and puts
+it in the Start menu (and on the desktop, if you tick it). It also offers an optional part, the
+desktop window (beta), which has its own manual: [DOCUMENTATION-QT.md](DOCUMENTATION-QT.md). Your
+log and settings aren't in that folder but in `%APPDATA%\DX Agent`, so uninstalling it from
+Settings > Apps removes the program and leaves them. Opening the installer again updates the
+installed copy, or adds or removes the window.
+
+The installer isn't code-signed yet, and the first time Windows shows "Windows protected your
+PC". To go on: **More info** > **Run anyway**.
+
+**Without installing anything:** unzip `dx-agent-<version>-win64.zip` anywhere and double-click
+**start-dx-agent.bat**. That zip already includes Python. DX Agent runs without a window (and asks Windows not to put it in "efficiency mode", which with DX Agent waiting for spots in the background made it 3 to 4 times slower: the Log view with a big log, a sort or deleting a QSO took seconds): the dashboard opens in your browser,
 **Stop** (top right of the dashboard) closes it, and double-clicking again while it
 runs just opens the dashboard. Starting a new version while an older one is still running
 stops the old one first (as its Stop button would) and starts the new one. If it can't start, a Windows message says why; what it
@@ -50,7 +60,8 @@ Windows marks what comes from the internet and then warns the first time such a 
 **Before unzipping**, right-click the `.zip` > **Properties** > tick **Unblock** (or
 `Unblock-File .\dx-agent-<version>-win64.zip` in PowerShell): unzipped from an unblocked zip,
 nothing warns, now or on later starts. Once installed, DX Agent updates itself — those downloads
-never come from a browser, so there is nothing to unblock again.
+never come from a browser, so there is nothing to unblock again. The installer's copy does too, and
+Settings > Apps shows the new version.
 
 Windows draws every `.bat` with cmd's own icon. **create-shortcut.bat** (double-click it once)
 makes `DX Agent.lnk` beside it: the same launcher, with DX Agent's logo (`logo.ico`, in that
@@ -1281,6 +1292,11 @@ that needs them uses Hamlib, the same `rigctld` or the same TCI.
 The token travels unencrypted because the server is HTTP. It is for the local network: keep it off
 networks that are not yours (hotels, events) and revoke it if it leaks.
 
+Syncing two copies of DX Agent uses this same API: `GET` and `POST /api/v1/log/changes`, to read and
+write the log's changes, and `POST /api/v1/log/copies/test`, to test the address and the token. Those
+three ask for a token with the write scope, and the copy that answers needs the API and the local
+network on. How to set it up, in **Two copies of DX Agent with the same log**.
+
 ### Safety
 
 - The dashboard only listens on `127.0.0.1`, so other computers can't reach it.
@@ -1304,6 +1320,14 @@ networks that are not yours (hotels, events) and revoke it if it leaks.
   PC it is never asked. The PIN travels unencrypted, like the API token: it is for your network, not
   for someone else's. With the switch off, a station request from another computer gets today's 403,
   and the page doesn't draw those buttons.
+- **The other copy's token** (see Two copies of DX Agent with the same log) is kept encrypted in
+  `data/copies-peer.secret`, like the LoTW password. It leaves this PC only towards an address that
+  doesn't leave your network (the local network, Tailscale's `100.x`, a VPN) or over `https://`, and
+  it doesn't follow a redirect nor use the system's proxy, because either of the two could take the
+  token to somebody else's server. The copy that answers asks for a token of its API with the write
+  scope, revoked right away from its API tab. Neither of the two opens anything to the internet: the
+  one that answers listens on your network only, and the one that calls talks only to the address you
+  set for it.
 - **There is no `[ui] host`**: the bind comes from `lan`, which is in Settings or in `config.toml`,
   and a key that doesn't exist is ignored in silence. A **reverse proxy on a name of its own is
   refused on purpose** (`host_allowed`): the dashboard answers only on `localhost` and the machine's
@@ -1330,7 +1354,7 @@ settings left them, no reload needed. The settings are in tabs, one group at a t
 | Section | What you can set |
 |---------|------------------|
 | **Station** | Your callsign; **Your log**: an ADIF file from your logger, **LoTW only** (see LoTW as your log), or **Start from scratch** (see A new log); the path to your ADIF log (one per line; `*` picks the newest file, e.g. `…/CALL_*_backup.adi` for Log4OM backups). **Browse…** opens the Windows file window to pick the file (if you pick a dated Log4OM backup, it becomes `…/CALL_*_backup.adi` so the newest is always used). **Test** shows which file it found, its size, date and QSO count; your grid square (empty = taken from your log); **Your other callsigns**, each with its own log (see Several callsigns). The log can be on another computer of the local network: the path of the mounted share (on Linux, e.g. `/mnt/station/N0CALL_*_backup.adi`), read every `logbook.reload_seconds` (see Known limitations) |
-| **Log** | Only with DX Agent's logbook: **Import ADIF…**; TQSL (where it is) and each callsign's TQSL Station Location, for uploads to LoTW; your Club Log email and application password, for uploads to Club Log; each callsign's QRZ.com Logbook API key (with **Test**), for uploads to and downloads from QRZ (see DX Agent's logbook) |
+| **Log** | Only with DX Agent's logbook: **Import ADIF…**; TQSL (where it is) and each callsign's TQSL Station Location, for uploads to LoTW; your Club Log email and application password, for uploads to Club Log; each callsign's QRZ.com Logbook API key (with **Test**), for uploads to and downloads from QRZ (see DX Agent's logbook); and **Another copy of DX Agent**, for the same log on two PCs (see Two copies of DX Agent with the same log): a **Shared folder**, with **Browse…** and the OneDrive, Google Drive and Dropbox buttons, looked at every N minutes, and **Sync now** for a round right away; and **Straight over the network**, with **The other PC's address**, its **Token** and **Test**. Below it all, the state: how the last round of each way went, when the other copy last wrote, how many changes are still to be read, an old id of this PC if one is left in the folder, and the address the other PC can call this one at, which needs the API and the local network on |
 | **LoTW** | Turn the confirmation download on or off; LoTW username (empty = your call); LoTW password; how often to download. **Test login** checks the username and password with LoTW |
 | **Alerts** | Which alert types you want (and **Your own call**: who hears you; a type turned off also leaves the list: an alert only for it goes, another one shows its next headline, NEW BAND rather than NEW CALL); bands; modes; when a DXpedition or watchlist call counts as worked; watchlist; ignore list (also with a right click on a row); how long before the same alert repeats and **Keep only the latest row of each station** (same call, band and mode, on any frequency: a DXpedition that moved a few kHz, or was spotted where it listens, is still one row; when it shows up again, its older rows leave the list); **Take out of the list after** N minutes (stations not spotted on that band and mode for that long leave the list; 0 = never, the default); the "near you" radius and **Only alert when heard near you**; Windows pop-ups and for which alerts |
 | **Alerts on the phone** | Send the alerts to a Telegram bot of yours: its token (stored encrypted in `data/telegram.secret`, never in `config.toml`), the chat it writes to, which alerts go there (a level like the pop-ups', and the alert types), only the stations heard near you, how long between two messages (the alerts in between go out together in one), the dashboard's address as the phone reaches it (for the link at the end of each message), and **Send a test** (see Alerts on the phone) |
@@ -2330,6 +2354,9 @@ You can also edit it by hand; restart `run` afterwards.
 | logbook     | `backup_folder`             | `""`                                              | Where the logbook's backups go (a OneDrive, Google Drive or Dropbox folder to have them in the cloud); empty = `data/backups` |
 | logbook     | `backup_hours`              | `24`                                              | A backup of each callsign's logbook every so many hours; 0 = only before an import |
 | logbook     | `backup_keep`               | `10`                                              | How many backups of each callsign's logbook are kept (the oldest are deleted) |
+| logbook     | `copies_folder`             | `""`                                              | The folder two copies of DX Agent share to carry the same log, in a cloud service or with Syncthing; empty = off (see Two copies of DX Agent with the same log) |
+| logbook     | `copies_minutes`            | `5`                                               | How often that folder is read and written, 1 to 1440 minutes. A change of yours goes out a minute after you make it |
+| logbook     | `copies_url`                | `""`                                              | The other copy's address, to sync straight over the network, e.g. `http://192.168.1.20:8073`; empty = off |
 | dxpeditions | `refresh_hours`             | `6`                                               | How often to re-read the DXpedition sources |
 | dxpeditions | `sources`                   | `["ng3k", "425dxn", "clublog"]`         | Where to find DXpeditions: NG3K ADXO, 425 DX News, Club Log |
 | dxpeditions | `show_have`                 | `true`                                            | Show DXPED HAVE lines (grey, no pop-up) |
@@ -2395,7 +2422,8 @@ You can also edit it by hand; restart `run` afterwards.
 | scp         | `max_spotted`               | `5`                                               | At most this many spotted stations among the suggestions (1 to 12), the one on your frequency first |
 | scp         | `tab` / `near`              | `true` / `true`                                   | Tab completes the station on your frequency / show "Did you mean" |
 
-The LoTW password is never stored in this file (see below).
+The LoTW password is never stored in this file (see below). Neither is the other copy's token: it is
+kept encrypted in `data/copies-peer.secret`.
 
 ### Tuning tips
 
@@ -2881,6 +2909,160 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
   is: when it isn't there, the message names it). The keyer has DX Agent's address and
   token saved already, so it connects on its own.
 
+### Two copies of DX Agent with the same log
+
+Two PCs running DX Agent can carry the same log: the one at the office, which operates the station at
+home remotely, and the notebook at home. What you log, edit or delete on one gets to the other, and
+the other way round, without duplicating anything. It is part of DX Agent's logbook (experimental):
+with an ADIF file or with LoTW as your log there is nothing to sync, and the card says so. It is set up
+in Settings → Log → **Another copy of DX Agent**, and there are two ways, which can be used together.
+
+#### Over the network: one copy calls the other
+
+It works when the two PCs can see each other: on the same network, over Tailscale or over a VPN
+(Radmin, Hamachi, WireGuard, the office's). One copy calls and the other answers.
+
+The **copy that answers**, the one that stays on, needs three things:
+
+- **API for other programs** on, in Settings → Other.
+- **Local network** on, in the dashboard's card (its top switch). That's how the other PC can reach
+  it. The dashboard still has no password, which is why this is only for your network (see
+  **Safety**).
+- A **token** from its API tab, with the write scope. Its text is shown once: copy it right then.
+
+On the **copy that calls**, in the same card, two things:
+
+- **The other PC's address**, for example `http://192.168.1.20:8073`. The most stable is the address
+  reserved in the router, or the PC's short name if the network resolves it: `http://shack:8073`.
+- **The other PC's token**: the one you made over there. It is kept encrypted on this PC and only
+  travels to the other one, when it calls it.
+- **Test** says which PC answered with that name, its callsign, and how many changes it has for your
+  log. If it answers, that's it: the first round goes out a minute after DX Agent starts, or right away
+  with **Sync now**.
+
+It pays to have the one that moves, the notebook, do the calling, and the one that stays on do the
+answering. When the notebook is out and can't reach the other PC, the error shows up on the notebook,
+which is where you are; the one that answers only has to be on.
+
+**With Tailscale** use the `100.x` address it gives, or its short name (the MagicDNS one, say
+`notebook`). The full name, `notebook.tailnet-xxxx.ts.net`, doesn't work: the other PC only answers
+to its short name and its addresses, and refuses it (its guard against DNS rebinding, see
+**Safety**). `100.x` addresses count as your own network, so the token travels over `http://` just
+as it does on the local network.
+
+**The token only travels over `http://` to private addresses**: your local network, Tailscale's
+`100.x` and a VPN's. Any other address needs `https://`; if the address is public and the URL is
+`http://`, DX Agent doesn't send the token and says so, so in a hotel or at an event it is not handed
+to somebody else's network.
+
+#### Through the shared folder
+
+It works when the two PCs are on different networks and there is no VPN: the office and home, each with
+its own internet. Both use the same OneDrive, Google Drive or Dropbox folder, and they don't have to be
+on at the same time: one leaves its changes and the other picks them up when it starts.
+
+- **Shared folder**: the same path on both PCs. **Browse…** picks it, and the **OneDrive**,
+  **Google Drive** and **Dropbox** buttons show up when those programs are installed: they pick a
+  `DX Agent` folder inside the service, and DX Agent makes it. It isn't the backups folder, though it
+  can be the same one: inside it DX Agent makes its own, `DX Agent sync`.
+- **Look at the folder every**: the minutes between one round and the next, 5 by default (1 to 1440).
+  A change of yours goes out a minute after you make it, without waiting for that round.
+
+**Syncthing** works too, with the same folder synced between the two PCs, but Syncthing copies from one
+to the other: there both have to be on at the same time. With OneDrive, Google Drive or Dropbox the
+cloud is the mailbox, and each copy catches up on its own when it starts.
+
+#### Both at once
+
+You can have the folder and the address set at the same time. A change that arrives by both ways is
+applied once: the second time, the log already has it and nothing changes.
+
+#### What travels
+
+- New QSOs, edits and deletions. A QSO deleted on one copy is deleted on the other, and each log keeps
+  it apart, as when you delete one by hand.
+- The fields that changed, including the upload marks: `LOTW_QSL_SENT`,
+  `CLUBLOG_QSO_UPLOAD_STATUS` and `QRZCOM_QSO_UPLOAD_STATUS`, with their dates. What one copy already
+  uploaded isn't offered again on the other.
+- Two QSOs that are the same one because both copies imported the same ADIF are recognized and joined
+  into one, without duplicating. See **The first time**.
+
+#### Conflicts: the last edit of each field wins
+
+If both edit the same QSO, it isn't one copy that wins whole: the last change of each field wins. If at
+the office you fix the comment and at home you change the RST received, the QSO keeps the office's
+comment and home's RST.
+
+As long as both PCs have a more or less right clock, the order is the real one: the edit made later
+stays. A PC whose clock is far ahead isn't accepted (see **What to know**).
+
+#### When it syncs
+
+- A minute after DX Agent starts.
+- Every `copies_minutes` minutes, 5 by default.
+- A minute after a change of yours: a QSO logged, an edit, a deletion. Ten QSOs in a row go out in one
+  round, a minute after the last one.
+- When you press **Sync copies**, in the Log view's actions, or **Sync now** in the card in Settings.
+- When DX Agent closes it sends what's left, capped at ten seconds, so it doesn't sit waiting for a
+  cloud folder or a PC that doesn't answer.
+
+#### How you find out
+
+Each round leaves its box in the Log view: "Sent 3 changes and brought in 1. The log has 1 more QSO.",
+"Both copies were already the same.", or the error. If you are in another view, a notice shows up at
+the top right and opens the Log view when you tap it. In the desktop window it is the status bar that
+says it.
+
+Automatic rounds show the box only when they brought something in, when a new error shows up or when
+the error went away ("Syncing works again."). Having sent something is not enough: after a round that
+brings changes in, the next one sends them back, and a notice for that would be one a minute saying
+nothing. The round you ask for with the button always shows.
+
+**Sync copies** shows up if this copy has a folder or an address. The one that only answers doesn't
+have it: when changes arrive, its box says "{a} changes came in." once per batch.
+
+#### The first time
+
+The first round with a big log is the only slow one: with 50,000 QSOs it takes about 10 seconds over
+the network, both ways, and about 8 through the folder, plus whatever the cloud service takes to
+upload and download the files. After that, a round with nothing new is milliseconds.
+
+Both ways of building the second copy work, and give the same result:
+
+- **Copying the other PC's log**: `data/log-<CALLSIGN>.db`, one per callsign, with DX Agent closed on
+  both (while it runs, the latest changes may not be in that file yet). Both start with the same log
+  and go on from there, without duplicating anything. Copy only the log, not the whole `data/` folder:
+  the passwords and tokens saved there are encrypted for the PC and Windows user that saved them, and
+  won't open on the other one. Enter those again on the new PC.
+- **Importing the same ADIF on both** (or each one with the log it already had). In the first round the
+  QSOs that are the same are paired and not duplicated: each copy adds the ones only the other had, and
+  a field only one of them has, like a comment, is kept on both.
+
+#### Before shutting down
+
+On the office PC, if it uses the folder: press **Sync now** or let a minute pass after the last QSO, so
+what you logged goes out to the folder, and wait for the cloud client to finish uploading. If you close
+DX Agent it sends what's left, but the cloud upload is the other program's job.
+
+If the notebook starts while the cloud is still downloading the files, the new stuff arrives on the
+next round, or when you press **Sync copies**.
+
+#### What to know
+
+- **Restoring a backup doesn't undo what was already synced.** The other copy has those QSOs and sends
+  them back. To get rid of QSOs, delete them: deletions travel. After restoring, that copy takes a new
+  id and the other one reads it from scratch, without duplicating.
+- **Renaming a PC** changes nothing of what was already synced: the folder knows it is the same copy
+  and only writes the new name in its subfolder. The log isn't written again and nothing is sent to
+  the other PC all over.
+- **A clock more than 10 minutes ahead** stops the round and says so, with how many seconds ahead it
+  is: fix that PC's clock. A clock behind doesn't matter.
+- **A QSO both imported with different values** (the same file corrected, or two exports) keeps the
+  value from the copy that imported it later. If the comment or the RST has to stay as one of the two
+  had it, fix it after the first sync.
+- **With an ADIF file or with LoTW as your log** nothing is synced: syncing is DX Agent's logbook's.
+  Section 9 lists the files it leaves in `data/` and in the shared folder.
+
 ### Your QSOs as you log them
 
 DX Agent reads your log file (the ADIF backup) at start and whenever it changes. A logger
@@ -3214,6 +3396,7 @@ downloaded goes to `data/` and can be deleted at any time; it is downloaded agai
 | `config.example.toml`       | The starting settings for a new installation |
 | `start-dx-agent.bat`        | Double-click to start DX Agent on Windows, without a window |
 | `start-dx-agent-console.bat` | The same, in a console window that shows everything it prints |
+| `unins000.exe`, `unins000.dat` | Only in a copy from the installer: the uninstaller, the one Settings > Apps runs. Updates leave it alone |
 | `create-shortcut.bat`       | Windows draws a `.bat` with cmd's icon: this makes `DX Agent.lnk`, the same launcher with DX Agent's logo (`logo.ico`) |
 | `logo.ico`                  | The DX Agent logo as a Windows icon (16 to 256 px), in the root where it is easy to find: what `create-shortcut.bat` puts on `DX Agent.lnk`, and what to pick in Properties > Change icon when the shortcut is made by hand |
 | `start-dx-agent.sh`         | The same two launchers for Linux and macOS (`-console.sh` shows what it prints); they use the package's Python if it brings one (`python/`, or on a Mac `python-arm64/` / `python-x86_64/`) |
@@ -3284,6 +3467,8 @@ downloaded goes to `data/` and can be deleted at any time; it is downloaded agai
 | `data/log-<CALL>.db`, `data/backups/`         | DX Agent's logbook (experimental) | as you log; a backup a day |
 | `data/lotw.secret`                            | Settings page      | when you save a password |
 | `data/telegram.secret`                        | Settings page      | when you save the bot's token |
+| `data/copies-peer.secret`                     | Settings page      | when you save the other copy's token |
+| `data/log-<CALL>.db.seq`                      | DX Agent: the last change of the log the other copy may already have, to notice a backup restored over it | when DX Agent closes, every 10 minutes, and every time it hands changes over |
 | `data/rigctld-<n>.json`                       | DX Agent: the rigctld it runs for radio 1 or 2 (its process id), so a start finds it again instead of starting a second one | while that rigctld runs |
 | `data/rbn-skimmers.json`                      | RBN skimmer list   | daily          |
 | `data/sota-summits.csv`                       | SOTA summits list  | monthly        |
@@ -3297,6 +3482,12 @@ downloaded goes to `data/` and can be deleted at any time; it is downloaded agai
 | `data/telemetry.json`                         | DX Agent: the UTC day of the last anonymous ping (`ui.telemetry`) and the answer the panel got when it asked, so that no more than one a day goes out and it isn't asked again | once a day, with the ping |
 | `data/update/`                                | DX Agent's own update: the package downloaded and unpacked (`new/`), the backup the script left (`before-<version>/`) and what it did (`update.log`) | on an update |
 | `data/dx-agent.log`                           | DX Agent (without a window; in one, only the errors that stop something) | while it runs; kept under 5 MB |
+
+The syncing **shared folder** isn't in `data/`: DX Agent makes
+`<folder>/DX Agent sync/<CALL>/<id>/`, one subfolder per copy, with the changes compressed into
+segments and a `head.json` that names them. They are DX Agent's files, and they are not to be touched
+by hand: if a copy hasn't finished reading them, deleting them loses those changes. A subfolder of a
+copy that no longer exists can be left where it is, or deleted once the others are up to date.
 
 ### data/dxagent.db
 
@@ -3414,3 +3605,20 @@ example (shortened):
 | Dashboard is empty after a restart | It fills with the cluster's spots from the last 30 minutes as soon as the cluster connects (unless **Recent spots on connecting** is 0). Older alerts are in `data/dxagent.db` (table `alerts`) |
 | DXpedition list looks old | Delete the `data/dxped-*.json` files |
 | LoTW confirmations look wrong | Delete `data/lotw_qsls.adi` and `data/lotw_state.json` to force a full download |
+| Syncing says "192.168.1.20:8073 doesn't answer (...)" | The other PC is off, DX Agent isn't running there, or the address or port aren't that PC's. Check that the address is its own, that it is on, and that its dashboard answers on `http://<address>:<port>` from this PC's browser |
+| "... can't be resolved (...)" | The other PC's name doesn't resolve from this one: use its IP address |
+| "the token isn't one of that copy's (401)" | The token isn't that copy's or it was revoked: make a new one in its API tab and paste it here |
+| "that token doesn't have the scope this needs (403)" | The token was made without the write scope: make another one with `write` and replace it |
+| "that PC refused the name it was called by (421)" | The other PC doesn't accept the name you called it by (a proxy, a name from another domain, Tailscale's full `*.ts.net` name): call it by its address or its short name |
+| "X is 8.8.8.8, which isn't a local address: the token isn't sent over http:// to it" | The address is public and the token only goes over `http://` to your own network: use the other PC's local address or its Tailscale `100.x`, or `https://` |
+| "the other copy answered with a redirect ... to X" | The address you set isn't the other PC's (a portal, a proxy): fix the URL |
+| "that copy doesn't have this (404): update DX Agent on the other PC" | The other copy runs a version without syncing: update it |
+| "there is no token for the other copy yet" | There is an address but no token: paste it in **The other PC's token** |
+| "the folder ... isn't there now" | The shared folder isn't there: the network drive dropped or the cloud service has it unmounted. Check it and wait for the next round |
+| "the folder ... can't be created" / "can't be written" / "can't be read" | The shared folder can't be written. Check permissions and that it isn't a cloud service's read-only folder |
+| "segment N of ...'s folder hasn't arrived whole in N min" | The cloud service hasn't downloaded that file yet: wait and open the cloud program so it finishes |
+| "the other copy writes a newer format" | The other copy is newer: update DX Agent here |
+| "X: ... is 660 s ahead of this copy" | The other PC's clock is more than 10 minutes ahead: set its time. A clock behind stops nothing |
+| "the other copy's journal keeps moving" or "the other copy's journal went back while reading it" | The other copy is writing while this one reads: it tries again on the next round, nothing to do |
+| "The folder has a log for X, which is not one of your callsigns." | The shared folder has a subfolder for a callsign this copy doesn't have: add it in **Your other callsigns**, or take that folder out of the shared folder |
+| "This copy and the other PC had the same id..." | A log copied from one PC to the other: this copy takes a new id and writes everything again. Nothing to do, and a copy that only works over the network doesn't say it because it doesn't need it. Renaming the PC is not this |

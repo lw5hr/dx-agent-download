@@ -1,0 +1,622 @@
+# DX Agent: the desktop window (beta, #259)
+
+This window is not part of the plain DX Agent package. On Windows it is installed with
+`dx-agent-<version>-win64-setup.exe`, leaving the **Desktop window (beta)** part ticked: the Start
+menu's **DX Agent** opens the window, and **DX Agent web panel** opens the dashboard in the browser.
+Without the installer, it travels in the release's **`-qt`** package, `dx-agent-<version>-win64-qt.zip`,
+which is the same program plus the window and PySide6. A copy with the window always updates with the
+`-qt` package, and one without it with the plain one; opening the installer again adds or removes the
+window. The manual for the program and the web dashboard is [DOCUMENTATION.md](DOCUMENTATION.md).
+
+The web dashboard is still the whole UI. Beside it there is a Qt desktop window that shows it with no
+browser: it is one more client of the agent, like the phone, and reads `/api/v1`.
+
+- **The `-qt` package already brings PySide6.** Running it from the code needs it installed:
+  `python -m pip install pyside6` (about 78 MB to download). The rest of the program keeps working
+  without it; nothing imports it but this window.
+- **You do not need to switch the API on or make a token.** With PySide6 installed, DX Agent makes the
+  window a token of its own at start (called `DX Agent window`) and keeps it encrypted in
+  `data/desktop.secret`; the API for other programs stays off, and that token only works from this PC.
+  If you installed PySide6 while DX Agent was open, restart it once.
+- In the `-qt` package, double-click **`start-dx-agent-window.bat`** (`create-shortcut.bat` also
+  makes it a shortcut with the icon, "DX Agent window"); from the code, run
+  `python -m dxagent.qt`. It finds the port and the token in your DX Agent folder by itself, and if
+  DX Agent isn't running it starts it first (#359): in the background and without the browser, with
+  a "Starting DX Agent…" notice while it waits for it, up to a minute. If it doesn't answer, the window
+  says so and where its log is (`data/dx-agent.log`). The agent keeps running after the window closes,
+  as when `start-dx-agent.bat` starts it, and the dashboard's Stop stops it. If DX Agent is running
+  but was started without the window (a plain package, or before PySide6 was installed), there is no
+  token for it: the window asks whether to start it again from its own folder, and if you say yes it
+  stops it as Stop does and starts it with the window.
+  `--profile` and `--config` point it at another folder, `--url` and `--token` at an agent on
+  another machine (that one does need the API on and a token from Settings → API), and `--theme` and
+  `--lang` pick the theme and the language.
+
+What it has: the alert list with its columns and the "what you need" sentence, the station card with
+its band × mode grid (the per-mode rows of #243 included), the header with your log and the space
+weather, and the status bar. Its panels dock, stack, float and close, and four layouts are kept by
+activity (Contest, DXpedition, Map, Listening); the one called Map also opens the map in the middle.
+The **Layouts** menu changes them: each one shows and hides docks, and the one you pick stays when
+the window closes. **Contest** is the layout the window opens with, not a separate view.
+
+The window has the panel's **Transceiver** look (#331) and no other: every corner is square, the
+themes are the panel's twelve plus *auto*, and colour is for the data (the band, the mode, the
+alert). The typefaces are the panel's too: the readout one for the frequency and the call, the label
+one for field names, keys and table heads, and a working monospace for the rest. The front holds the
+station at the left, the radio in the middle and the clock with the space weather at the right, with
+the panel's six shortcuts above them all; the strip goes under it.
+
+At the right of the header, after the clock, are the panel's shortcuts: **About**, **Settings**,
+**Language**, **Theme**, **Sound**, **Full screen** (F11 too) and **Stop**. Each click on the language
+goes to the next one (EN, ES, PT, FR, IT); it is kept and the window opens again with it, and `--lang`
+wins for that run. The agent's messages (a Tune that didn't go out, a control the radio didn't take)
+show in that language, with the same translations the panel uses. Theme opens the list of themes with
+the current one ticked. Sound turns the beep for important alerts on or off, with one beep when it
+goes on. Stop asks first, as the panel does.
+
+**About** opens the same window as the panel: the mark, the version and the author with his QRZ.com
+link, what DX Agent does, the collaborators with their roles, the supporters, the ways to support it
+(Ko-fi, PayPal, Cafecito with the crypto note and Wise), the help links to the site in the window's
+language, the manual, the issues and the discussions, and the license. When this version's notes are
+at hand, the **What's new in this version** button is there too. Close it with the cross at the top
+right or Escape.
+
+With more than one callsign of yours, the name in the header becomes a picker. The button shows the
+callsign the alerts, DXCC and WAZ follow (or **All** when they follow all of them) and opens a list with
+each one and an option for all together, the current one ticked. Picking another changes it in the agent
+with no restart, in the panel too; the list and the station card follow it, and the QSO form logs under
+it. If the agent refuses the change, the button stays as it was and the status bar says why. With a
+single callsign there is nothing to pick and the name shows alone.
+
+The time is in the middle of the header, drawn as a seven-segment display. A click on it (or Enter,
+with the focus on the clock) switches it between the PC's local time and UTC. A small tag says which
+one it shows, LOC or UTC, and the window remembers the choice between runs. It starts in local time,
+and the status bar at the foot still shows UTC.
+
+Below the front, set apart by a hairline, goes the strip. At the left is the last alert that reaches
+you, with what it is and where, the call (a click goes to its row in the list), the **Tune** key
+where there is a radio, an arrow with the count of the alerts that went through the strip and a cross
+that mutes it for five minutes. The arrow opens the last 20 alerts under the strip, newest first and
+each once: time, call, the three-letter code in its alert's colour, country, kHz and mode, with
+**Tune** where there is a radio. Clicking a row goes to its row in the list, like the strip's call;
+Escape or a click outside closes it, and Escape gives the focus back to the arrow. While it is open,
+alerts that come in rebuild the list at most once a second. When muted, the strip says until which
+UTC time and offers **Show now**: what comes in meanwhile goes to the list, **Show now** ends the
+silence, and when it ends the strip shows the latest alert that came in. The strip gets priority 1
+and 2 alerts, VHF openings, and those at the notices' level when it is higher, without the repeated
+ones.
+
+At the right, each feed with its dot (green when online, amber while connecting, red when down, grey
+when off) and its spot count. Click a feed to filter the list to it and click it again to take it
+off, as in the panel; the state word only shows when something is wrong. The space weather is no
+longer in the strip: it has its own box in the front, beside the clock, with SFI, SN, A and K in four
+columns, A and K in the colour of their state and a `—` when the value is stale. At K 5 or more the
+border turns red.
+
+The arrow at the right end of the strip folds the feeds to a single oval with one dot per feed (and
+a ring on the one picked). A click on the oval opens them again, and the window remembers how you
+left it.
+
+A click on the weather box, or Enter with the focus on it, opens its card: the values in words,
+today's forecast, the G, R and S scales with what each one is and its level now, the SFI, K and A
+thresholds the colours come from, and the last hours of each index as a line, with its last value and
+its range. The first line turns green when everything is in the good range and no scale is on.
+Everything comes from the agent's state; with no data yet the status bar says so instead of opening
+an empty card.
+
+After an update, the first time the window opens on the new version **What's new in DX Agent** shows
+up, with the release notes in the window's language (the English ones when there are none in it), the
+link to the full release and the key that closes it. It comes once per version, and **About → What's
+new in this version** opens it again at any time. If the agent cannot bring them, the dialog says so
+instead of staying empty.
+
+On a profile that never answered, the strip shows the panel's anonymous ping question, with **Yes,
+send it** and **No, thanks**. Nothing goes out until it is answered, and the answer is kept by the
+agent, so the question does not come back here or in the panel.
+
+A click on a row picks the station: the card, the map, the log and the QSO form go to it, with its
+frequency and mode, and the radio is not moved. Tuning is the row's frequency, with a radio set up:
+click it and the radio goes there, and the picked row's frequency is reached with Tab and pressed
+with Enter. The station card has its **Tune** button as well.
+
+The list's actions are the panel's. With the pointer on a row, the **anchor** shows at its right:
+it pins the row to the top, and it stays through age and through Clear list until you work that
+station on that band or unpin it. The anchor answers at once, and goes back as it was if the agent
+refuses. A right click on a row offers **Remove from the list**, **Never alert on this call** (or
+**Alert on this call again**) and **Add to the watchlist**. The star in the corner of the station
+card does the same for the watchlist; a call that a pattern like `VP8*` already covers shows a filled
+star that does nothing, since the pattern is changed in Settings. **Clear list** sits in the list's
+bar, above the table and at the right of the views, with the station count beside it; it asks
+first and leaves the pinned rows. For the keyboard, the **List** menu has the same
+actions on the selected alert, and Clear list.
+
+The list's headers sort, as the dashboard's do: a click sorts by that column, another reverses it and a
+third goes back to newest first. The arrow marks the column picked (UTC shows ▼ while it is newest
+first). A row with nothing in that column goes last both ways, rows that tie stay newest first and the
+pinned ones stay on top. The window remembers the order between runs. Sorted by kHz, each band opens with
+a line of its own, in the band's colour and with its name, as the dashboard's does: the stations of a band
+stay together and the end of one is seen without reading the column. There the pinned rows do not go up:
+each one stays in its band, in its place by frequency.
+
+The list also has the dashboard's last three columns: **VOACAP** (the chance of a QSO this hour on the
+row's band, for the row's mode; a dash when VOACAP has no figure at that distance, the LP tag when the long
+path is the better one, and "air" when receivers near you heard that zone), **Near you** (the path's mark,
+the kilometres to the nearest receiver that heard it and its SNR) and **Heard by** (who spotted it and,
+with ×N, how many skimmers at once). Each cell explains its figure in its tooltip, as the dashboard does,
+and the three sort. The data comes from `/api/v1/reach`: the window asks for it for the newest alerts when a
+station shows up that it has none for and every 20 seconds, and only when a column shows it (or the list is
+sorted by one). A right click on any header opens the **Columns** menu, a tick box per column (the call always
+shows, **Show all** brings them back), and it is remembered between runs. All ten columns fit at once: the
+alert's and the country's are folded into two others, as in the panel. What you need's code goes in the
+**What you need** cell, in a box of its own, and the country goes under the call, in the same cell.
+
+The filters are keys. A band, a mode group and a continent each get their own key, with the count of
+stations it would show and a 4 px bar at its foot, in its colour and as long as its share of the
+group's activity (a single station already shows). The key that is on carries the border of its
+colour over the accent's wash. **You need** is a row of codes, as in the panel: `ATN` on the accent,
+`DXF` on the green, and the rest with the border of the colour they belong to, filled, dashed or
+dotted as the case may be; the whole name is in the tooltip, and when one is picked the others read
+faint and struck through.
+
+Under it, in the row the **More filters** key opens, there is more: the **continents** (any of those picked),
+**Hide confirmed** (drops the stations whose
+country you already have confirmed on that band and mode; a new grid square or prefix, or a Marathon
+country or zone you still need, stays) and **Only LoTW** (those that uploaded in the last 12 months, and
+every DXpedition). Your own call and the VHF openings always get through these three. **Clear filters**
+clears them, and what Settings hides (continent, hide confirmed, LoTW) is hidden here too. The **More
+filters** key says how many of its own are on and lights its LED while any is, so one picked there is
+not forgotten with the row closed; another click closes it. Three more
+filters are the agent's: **Near you only** (the stations someone heard nearby, spot rows included),
+**Activity** (a menu with any activation or one program: POTA, SOTA, IOTA, WWFF..., which adds those
+activations' other spots) and **Only this call**, set with the button in the station card or from the
+row's menu and taken off with the cross of its chip. These carry no count, Settings can hide the first
+two and **Clear filters** clears them. The window names all of its filters to the agent on every ask, so
+the chips you left in the dashboard's browser tab do not leak into this list. The filters are remembered
+between runs: the types, bands, modes, continents, Hide confirmed, Only LoTW, Near you only and the
+activity. The search and Only this call are not, because they are what you are looking at right now, and a
+list that opens filtered by yesterday's search looks like one that lost its alerts. A filter whose control
+Settings hides does not come back on.
+
+The filters fold too, as on the panel. The arrow at the left, next to the word **Filters**, hides the
+chips and leaves one line that says what is picked, for example "Filters 40m, 20m; CW; EU", tinted in
+the accent while any filter is on. The search, the call chip and the **Clear filters** key stay in
+sight. The window remembers whether you left them folded.
+
+The **List** menu has **Sound: yes/no**, off at first and remembered between runs. With it on, an alert
+that comes in and that the list shows beeps, as on the dashboard: three beeps for an ATNO and two for the
+other important ones (priority 2); priority 3 and below never beep, nor does an alert DX Agent announced
+before it was started again. Several arriving together make one beep, the strongest one's, and what was
+already in the list when the window opened, or when the search changes it, is silent.
+
+When a newer version is out, the notice shows in the status bar at the foot of the window, not in the
+header. It is the panel's own notice without a coloured background: **New version** with a link to its
+page, **Downloading…** while the agent downloads and checks it, and **ready** with an **Install**
+button. Install asks first, since DX Agent restarts, and only works from the PC where the agent runs.
+The cross hides a version that is not ready yet until a newer one comes out, and on a ready one it
+means "later" until you open the window again. After installing, the window keeps running its old code
+until you close it and open it again.
+
+The **File** menu has two different ways out. **Close the window** (Ctrl+Q) closes only the window: DX
+Agent keeps running behind it, with the radio, the spots and the dashboard in your browser. **Quit DX
+Agent** asks first, as **Stop** does on the dashboard, stops the program and closes the window; it only
+works from the PC where the agent runs, and from another one the window stays open and the status bar
+says why. Next to the version, the **beta** mark says this window does not have everything the
+dashboard has yet; a click on it (or **Open the dashboard in my browser**, in File) opens the dashboard.
+
+Colours and texts are not copied: they are read from
+`static/app.css` and `static/i18n/`, so the panel's thirteen themes and five languages hold here too.
+The theme picked in **View → Theme** is remembered the next time; `--theme` on the command line wins
+for that run.
+
+The station is not one panel: the **Station** (its call, its country and what you have), the **Grid**
+of bands and modes and **This call** (what that call already has) are three panels, each one to move
+where it suits. The grid is painted to the width it is given, so a narrow dock still shows every band
+instead of cutting the last ones, and a cell's tooltip says which QSOs made it. The slots the station
+was spotted on in the last fifteen minutes get a ring: it takes the colour of VOACAP's chance on that
+band and mode (green from 50 %, yellow from 10 %), and with no figure it is dotted, so it never reads
+as a level. The newest spot's ring beats. With a radio set up,
+the Station has its **Tune** button.
+
+The card has the call in the readout face, with the watchlist's star beside it; under it the country,
+the DXCC line with the continent, the CQ and ITU zones, and the square badges of the Most Wanted rank
+and of the status (**ATNO**, worked and confirmed, or worked and not confirmed), each edged in its
+colour. Between the badges and the rule are the **beam headings** from your QTH: the short path in the
+accent and the long one in its own colour, each with its compass, degrees and distance. They come from
+the alert's locator, if it has one; else from the square the station said on the air; else from the
+country's centre, and the card says so. With no grid in Settings there are no headings to show. It
+closes with a rule and its buttons: **Tune** across the card, as the panel's main key, with
+**Spot it** beside it, and **Show only this call** under it, with the **QRZ.com**, **HamQTH** and
+**DXWatch** links for that call at its right, which open in the desktop's browser.
+
+**Spot it** opens a line in the card itself, with the frequency already in it (the alert's, or the
+radio's when the alert has none), a comment of up to thirty characters and the key that posts it; it
+asks first, because every station on the cluster sees the spot. With no cluster connected the key stays
+off and its tooltip says where to set it up.
+
+Two more panels complete the card, in tabs beside the Grid: **Propagation** and **Who hears it**.
+Propagation is VOACAP's grid for the next 24 UTC hours: a row per band (the ones you use, from Settings), a
+cell per hour and, in each, the chance of a QSO both ways for the mode you choose (CW, SSB, FT8, FT4, RTTY;
+the mode of the picked row at first). The current hour has an outline, the band of the path is in bold, a
+marked corner means that hour is better by the long path, and an empty frame is a band VOACAP has no figure
+for at that distance. A cell's tooltip carries the chance, the SNR needed and had, the MUF and the bearing.
+Under it, what it was worked out with (your power, antenna and noise, and the SSN) and which ionosondes
+corrected it. The 24 hours are asked once per station and hour: picking the same one again within ten
+minutes does not ask again, and a panel out of sight does not ask. **Who hears it** says, on the band of
+the path, whether the station was heard near you (RBN, cluster, WSJT-X), on which other bands it was, and
+lists the receivers from the nearest to the furthest. **Check PSKReporter** asks for the FT8 and FT4
+receivers (the agent allows one query every five minutes); with PSKReporter live the button is not needed:
+the panel says since when the station is followed and how many receivers so far. Still missing: the box on
+how right VOACAP has been.
+
+**Settings** are edited in the window (File → Settings, or Ctrl+,), with the nine tabs of the
+panel's page: Station, Log, LoTW, Alerts, Propagation, Marathon, Spot sources, Radio and Other.
+Each one has what the browser has: the station and your other callsigns with their log; the log,
+where it comes from, the backups and their folder, TQSL with its locations, Club Log, the QRZ
+logbook keys, the callbooks and Super Check Partial; what it alerts on —the types, the activities,
+the bands, the modes and each mode on its own—, the watchlist and the ignore list, the wait, what
+stays in the list, "near you" and the pop-ups, plus Telegram; the propagation with the antenna and
+its gain band by band, VHF with APRS and the windows; the Marathon; the cluster, the RBN and
+PSKReporter; both radios, the CW with the WinKey and its messages and keys, and the external keyer;
+and the DXpeditions, the interface, the telemetry and the API.
+
+The Log tab also has **Another copy of DX Agent**, as in the panel: the shared folder with its
+minutes and **Sync now**, the other PC's address with its token and **Test**, and below, how the last
+round of each way went and the address the other PC can call this one at. How to set it up and what
+to keep in mind is in the program's manual, in "Two copies of DX Agent with the same log".
+
+The page's actions come with it: **Test** the ADIF paths, the LoTW login, a Telegram message, a QRZ
+key and the WinKey's port; **Update now** Super Check Partial; **Import** an ADIF file; **Back up
+now**; and create or revoke the API's tokens, whose text is shown once and left in the clipboard.
+**Browse…** opens Windows' own file dialog, the one of the PC where the agent runs.
+
+They are written to `config.toml` with the agent's own validation and the same body the page sends,
+and what the window doesn't show of a section stays as the file has it. Those `/api/v1` routes answer
+only from the PC where the agent runs.
+
+The **QSO form** is in the bottom dock. Picking an alert fills the call, the frequency and the mode,
+and the RSTs follow the mode; the UTC date and time follow the clock until you type them. It logs
+into the agent's own logbook, the one chosen in Settings → Log. The answer says what it added (a new
+band, a new mode, an ATNO). A QSO half typed survives a theme change.
+
+Above the form there is a line with the station, the date and the UTC time the QSO will be saved
+with: the form's when it has them, the clock's when not. It is written only when what it says
+changes, once a minute with the clock.
+
+The dock has three columns: the form, the history and the CW, and the history is always open. At the
+top are your QSOs with the station in the form: the call, how many there were and how many
+confirmed, and the bands you worked it on, filled when the band is confirmed. **See in the Log** opens
+the Log view with that call in the search and no filters. Under it goes each QSO with its date, band,
+mode, reports and where it is confirmed (LoTW, paper QSL, eQSL: confirmed, sent only or nothing),
+with the pencil to edit it. When there are more than the chosen count, "and n more · see them in the
+Log" goes to the Log, like the header. With no station in the form, the history says to type or pick
+a call; a call you never worked says so with its callsign. At the bottom are the latest QSOs of the
+log: three by default, 1 to 8 with the selector, and the count is kept. With several callsigns, they
+are those of the log the form logs into.
+
+As you type the call, **Super Check Partial** shows under the fields the calls that match, your
+frequency's first, each with its frequency and what working it would add. The rest of the only call on
+your frequency that starts with what you typed is painted faint in the box and Tab takes it; Alt+1 to
+Alt+9 pick the others. A whole call typed by hand that shows up nowhere says "did you mean" with the
+ones a character off, or that it wasn't seen; your own calls are named and never offered. Picking one
+fills the call and starts the QSO.
+
+With the WinKey on, the form takes the keys of the panel's console: PgUp and PgDn in any of the
+boxes change the speed, which shows in the CW column beside the form and goes out once you stop, and
+F1 to F10 send its messages. Esc stops the WinKey, and a frequency typed in the call box with Enter
+tunes the radio. **ESM** is turned on from that same column, which also says what Enter will do in the
+box the cursor is in. With ESM, Enter with no call sends CQ (F1); with a call it sends the report (F2) and
+leaves you in RST received with the report selected, and there Enter logs the QSO and then sends TU
+(F3); with RST received emptied it sends "?" to ask again. ESMON and ESMOF typed in the call box turn
+it on and off.
+
+The **Ventanas** tab sits beside the station: the countries you miss, with their place in Club Log's
+Most Wanted, their 24 hours as a row of bars with the hour now marked, and how many hours each one
+was heard. They sort by name or by that place. A click on one opens its detail, as in the panel: its
+bands by the 24 hours in a grid (the darker the cell, the more often it was heard near you), and under
+it the band with its mode, the times and its best hour, with **Back to the list**. The window asks the agent when you open the tab, and
+then once a minute while it is on screen: on the agent's side the count takes a second.
+
+The radio is in the middle of the front, laid out as AetherSDR's VFO flag. Its header has the VFO's
+letter in its slice colour, the mode and the band, and
+on the right **SPLIT** and **TX**: SPLIT is dim when off and says how far you transmit when on, and a
+click turns it on or off; TX turns red while the radio transmits. Below it, the frequency, large, as
+the radio's own display shows it. The mouse wheel on a digit moves it by that digit (up adds), and the
+frequency goes out once the wheel rests, as in the panel's box. A double-click, or Enter with the
+focus on it, opens a field to type it in MHz (14.025), kHz (14025) or Hz (14025000). On the keyboard,
+left and right pick the digit, and up and down move it. In split, a smaller line shows where you
+transmit, and the wheel moves it too. When the radio reports its S-meter, it goes underneath, with its
+scale up to S9 and +20, +40 and +60. The window follows the agent's `radio` events
+(`/api/v1/events`), so all of this moves with the dial instead of waiting for the next poll; if the
+connection drops, it connects again by itself.
+
+The left dock is the **radio**, which now holds only its band keys: twenty of them, the one the radio
+is on edged in the accent, and a click moves the radio. With flrig and its TX guard on "block", the
+radio is shown but not moved from here, as in the panel; with no radio set up or one that isn't
+answering, the dock says so instead of going blank. Picking an alert puts the radio on the spot, as in
+the panel.
+
+The **WinKey** lives in the **Log, QSO & CW** dock, in a column beside the form, where the panel has
+it. Its head carries **−** and **+** with the speed, the **ESM** button and, beside it, what Enter
+will do in the form; then its messages and **Stop**. The message going out shows below: what the
+WinKey already keyed in the accent colour and the rest faint, until it ends (or as long as it lasts at
+that speed, when the WinKey doesn't echo each character). The window follows the agent's `cw` events,
+so a speed or an ESM changed from another dashboard shows here at once.
+
+Below the radio is the **Controls** dock, laid out like AetherSDR's RX Controls. On top, the mode,
+the wheel's step (**STEP**) and the antenna. Then the receive filter, drawn as the radio draws it in
+the slice colour, with the widths used in that mode; dragging an edge of the drawing, or the wheel on
+it, widens or narrows it. Then
+the volume and the balance, with **Mute**, the AGC and its threshold, the squelch, RIT and XIT with
+their offset, and NB, NR, ANF and the VFO lock. The controls are always there: whatever the radio
+can't move by CAT is greyed out, and its tooltip says so. With TCI (a Flex through AetherSDR, Thetis
+or ExpertSDR) everything but the antenna moves, and what you change in the program shows up at once.
+With Hamlib, what the radio lists in its `dump_caps` moves: an IC-9100 moves the filter, volume,
+squelch, AGC, NB, NR, ANF, lock and antenna, but not RIT, XIT, mute or balance. After a filter change
+through Hamlib the agent reads the width back: when the radio took another step, that one is shown,
+and when it stayed as it was, it says `the radio reads … Hz` (a TS-590 on Hamlib 4.5.4 accepts the
+width and doesn't set it; 4.7 does). Each CAT read takes a
+while (50 to 650 ms on an IC-9100), so the agent reads those controls every 10 seconds, and only
+while the dock is open. A control goes out like the frequency: shown at once and sent once it rests,
+one at a time, and the last one wins. While the radio transmits, the agent touches nothing. STEP is
+what the wheel moves off the frequency's digits, and so do Page Up and Page Down.
+
+The **bandmap** is a panel of its own, and there is one per radio when two are set up. It shows that
+radio's band with the stations sorted by frequency, the VFO in view and the last 30 minutes behind
+them. The now edge carries the labels, with the digital modes folded into one label per mode and
+stretch ("FT8 · 37"), the colour of the list's alert and grey for a spot that made none, each with its
+line to the frequency. Toward the far edge, the trail: a dot for every station spotted, a diagonal
+when it moves and a streak at the frequency where a pile-up builds. The receive filter's width is
+drawn over the VFO, and when a spot's comment says "UP 5" or "UP 5-10" a bracket marks where the DX
+listens. The panel's shape decides the drawing: on a side the frequency runs down and the trail goes
+to the side; at the bottom the frequency runs across and the trail rises. It can be floated to another
+monitor, and the window remembers where it was left. The wheel zooms, a drag moves along the band, a
+click tunes that panel's radio and a right click opens the station's card. With the keyboard, the
+arrows walk the stations the way the band is drawn, Enter tunes the picked one and Shift goes only
+through the ones that made an alert. **List only** leaves the stations the list shows, and **◎** goes
+back to the VFO. The agent is asked every two seconds, and only while the panel is in view, never per
+spot. With two radios, a click on the panel's header, where its radio's name and frequency are, makes
+that radio the active one: the one the QSO form follows and the list's frequencies tune.
+
+The **List** filters as the panel does: the chips on top are the alert types (ATNO, DXpedition you
+need, new band, new mode, band+slot, watchlist, its hour), then the bands and the mode groups, and the
+search. What is picked travels to the agent in the same request the panel makes; with nothing picked
+everything shows, and **Clear filters** unsets them all. The search waits for a pause before asking.
+
+The middle has five views, as the panel's segment: **List**, **Log**, **Expeditions**, **References**
+(which shows with an Activity picked in the filters) and **Map**. The
+log is one painted table, as Expeditions' timeline: a row per QSO with its UTC (the year only when it
+isn't this one), call, band, kHz, mode, RST, country, confirmation and comment. The **CFM** column
+says at a glance how each QSO stands in LoTW, Club Log and paper QSL, in the panel's colours, and the
+legend above the table explains each one; the row's tooltip tells the whole QSO. A column's name
+orders by it, the same name again turns it around, and the column in use says which way; the header
+stays over the scroll and measures the table, so it never drifts. On top, the count at the left and
+the tools at the right break into lines when the window is narrow, and the search has no fixed width:
+it waits for a pause before asking. A page brings 25 QSOs (50, 100 or 200 can be picked, as in the
+panel) and **More** adds the next one below. While a page comes the previous one stays in sight, and
+when there are no QSOs, the search finds none, the filters let none through or the agent doesn't
+answer, the view says so instead of going blank. A click on a QSO leaves its station in the card, in
+the form and marked in the table itself; with the keyboard, up and down go through the rows and Enter
+picks. When using DX Agent's own logbook (not an ADIF file), each row shows the tick, the pencil to
+load the QSO into the bottom form (**Save changes**, **Delete**, **Cancel**) and the cross to delete
+it with confirmation, and the table refreshes itself after saving or deleting. With the logbook, the
+upload and download buttons sit above the table (**Upload to LoTW**, **Download from LoTW**, **Upload
+to Club Log**, **Upload to QRZ** and **Download from QRZ**), as in the panel: each shows only when
+its service is set up (TQSL and the station location, Club Log's email and password, or the
+callsign's QRZ.com key), and when it isn't ready it stays off with the reason in its tooltip. The
+upload buttons say how many QSOs are left to send; with none they say so in a box and don't call the
+agent, and with QSOs they ask first with each callsign's count (with the TQSL location for LoTW).
+While a job runs, its button stays off and a box below shows what it is doing, which step it is on,
+a bar and the elapsed time, updated once a second. When it ends, the box turns green if it went well
+or red if it failed, with the time and the error; one that went well goes away by itself after a
+minute unless the pointer is on it, and one that failed stays until you close it with the ✕. A LoTW
+download lists the callsigns that confirmed, with band and mode, how many were left out and a **Show
+them in the log** button that sets the last download's filter. When a job ends the table is asked for
+again; if it ended while you were on another view, the status bar says so and the log refreshes when
+you come back. If the agent refuses to start the job, the reason stays in a red box. **Duplicates**
+opens the panel's section in a window of its own: the QSOs
+the log holds more than once, grouped by call, minute and band, with how many are left over in each
+group, each row and a cross to delete the one you pick (kept aside in the logbook). **Fix all** asks
+first and keeps one of each group, the most complete or the one already uploaded, as in the panel.
+**Paper QSL** opens the cards' section: type the call on the card (or the one picked in the list
+comes typed) and your QSOs with it show up; tick the ones it confirms, pick bureau or direct and the
+day, and **Mark received** or **Mark sent** marks them. A QSO that already has its card that way
+shows **Save changes**, and **Take back** removes it. After marking, the call is cleared for the next
+card, and the log table shows the card in its column. **Export ADIF** saves the QSOs the view shows,
+with its search and filters and every field, oldest first, into the file you pick; with none it says
+so without opening the file window. The agent builds the file and the window saves it where you say;
+when it ends, the status bar says how many QSOs went and where the file is.
+
+If this copy syncs with another one, a **Sync copies** button sits above the table, next to the rest:
+it sends yours and brings in the other's, and it stays busy while it runs. Its tooltip says when the
+last round was and, when there was one, the error. Every round with something to tell shows up in the
+status bar, at the bottom of the window, as "Other copy: …"; if the Log view is in sight and changes
+came in, the table reloads on its own. The copy that only answers has no button: when changes arrive,
+that same bar says so. The program's manual tells it in "Two copies of DX Agent with the same log".
+
+The **log's filters** live in a panel in the left column, under **Controls** and grouped by type
+as the panel's Log tab: **Band**, **Mode**, **LoTW**, **Club Log**, **paper QSL**, the new country,
+and the country or prefix and the dates. Each chip says how many QSOs it would list, the other
+filters as they are, and a click picks one; another click on it takes it off. **Clear filters**
+unsets them all. They show with the Log view and go with the others: over the list, the map or the
+expeditions there is nothing for them to filter. If the filters dock is closed, it stays closed until
+it is reopened from **View**, even after restarting the window.
+
+On the **Map**, the **Admin-1** checkbox in the bar shows province, state and regional boundaries
+from 6× zoom. The first time it is turned on, the agent downloads 21 MB; the layer stays in memory
+for the session, and the window remembers whether it was on.
+
+The window remembers how you left it: closing it keeps the size, where each dock is (moved,
+floated, closed or tabbed) and the design in use, and opening it brings them back. **View → Reset
+windows** puts it back the way it opens: Station and Windows on the right, the QSO form below with
+the bandmap beside it, and Radio, Controls and the log's Filters one under another on the left (the
+filters, when the view is the log's), with the Concurso design and the factory size. It also brings
+back the docks floating on another screen.
+
+Each dock floats on its own: they can be stacked in tabs inside the window, but a whole tab group is
+not dragged out. To take one out of its group, pull its tab out of the bar, or drag its title bar.
+To dock it again, drop it on another dock: with the pointer on that dock's title bar or its tabs it
+goes in as a tab, and with the pointer on its body it goes above, below or beside it, by the nearest
+edge. A floating dock dropped with its title bar off the screen, or left on a monitor
+you unplugged, comes back to a screen with its title bar in sight, so you can always grab it.
+
+If the docks are arranged in a way that doesn't fit the screen (the bandmap and the QSO form stacked
+in a narrow column, for instance), the status bar says so with the pixels missing, and **View → Reset
+windows** puts them back. The bandmap scrolls on its own when it is short of height.
+
+**Expeditions**, between the log and the map, are the agent's DXpeditions in one table, as the panel's
+timeline: a row per expedition, the ones on the air and the ones starting within the next month
+together, over the days from a week ago to a month ahead, today marked and the days always in sight
+as you scroll. The bar carries the country's name and the colour of what you have of it: ATNO,
+unconfirmed, few of your bands, most or all (counted against the bands you alert on, "5 of 12
+bands"). A date nobody announced fades out. The ones spotted in the last minutes come first, their
+frequency and mode in a column of their own; a click on one sends its call to the station and the
+form, and the frequency of one on the air tunes the radio there. On top you pick the order (on the
+air, standing, Most Wanted or start) and **Only the ones you need**, as in the panel. While the view
+is open it asks the agent every minute, since which ones are on the air changes by the minute; when
+it cannot ask, it says so instead of showing an empty table.
+
+**Marathon** appears in the bar while you follow the CQ DX Marathon (turned on in the web panel's
+Settings), with your points beside its name, as the panel's tab. On top it says which one it is (the
+year's or the Sprint), its dates, whether it is on and which modes count, and under that the
+countries, the zones and the points. Then come the 40 CQ zones, the worked ones in green, and the
+countries: the worked ones, latest first and with the QSO that counted, or the missing ones, with
+their continent. The search finds a country by the start of its prefix or by any part of its name.
+The pointer over a zone or a country shows the QSO that counted, and a click on a worked country sends
+that station to the card and the form. The list is asked for when the view is opened, and again only
+when the agent says the points, the period or the modes changed; the points in the bar come from the
+state the window already asks for. If you turn the Marathon off with the view open, the view says
+so, and the tab goes once you move to another view.
+
+**References** appears in the bar when an **Activity** is picked in the list's filters, as the panel's
+tab does: the parks, summits, islands and castles you worked, split by program (POTA, SOTA, IOTA,
+WWFF…) with how many you have of each. On top are that program's three counts —worked, confirmed and
+by paper QSL— and the panel's four views (all, confirmed, by QSL, not confirmed), with the search by
+reference, name or place. Each row carries the code, the name and the place, the bands you worked it
+on, the month of the latest QSO and a **C** or a **W**, as the panel's mark: confirmed (in LoTW or by
+QSL) or worked and not confirmed. It opens on the program picked in the Activity, or on the one with
+most references, and the buttons on top change it. It is asked when the view is opened and every five
+minutes while it is in sight, and the agent answers "not changed" while you log no QSO, so the same
+list does not travel again.
+
+The **map** is the last view: the world in the theme's own colours (ocean, land, borders and grid per
+theme) with the spots of the moment as dots in their type's colour, the ATNOs bigger. The dots grow
+with the size of the map and, a little, as you zoom in. The ones the
+agent places at their country's centre are nudged apart so they don't hide each other, and the
+pointer over them says the place is approximate. The wheel zooms, dragging moves, and a double click or **Whole world** goes back to the
+start; zoomed in, the states and provinces appear. The flat map wraps around sideways: dragging it
+past the date line keeps going, as the panel's does, and up and down it stops at the poles. A dot's
+name is drawn where it matters (the picked one, the ATNOs, the DXpeditions) and for everyone once
+zoomed in, never on top of each other. The bar
+above says how many spots it is showing, says so when there are none, and also when the outlines
+could not be fetched. The 3 MB body is asked for once and kept: a theme change paints it from what the
+window already had. Clicking a dot does what clicking the list does: the station goes to the card, the
+form and the radio. The pointer over a dot says call, frequency, band, mode and country, and says when
+the place is the country's centre rather than its grid.
+
+A click on land with no spot picks the country underneath and opens it in the station card, with its
+name, its grid and the bearing and distance to its centre. If the point falls in no outline, such as
+a small island or a reef, it picks the entity whose centre is within 2.2 degrees. It works in both
+projections, and a drag picks nothing.
+
+When the station is picked outside the map, from the list, the bandmap or WSJT-X, the view goes to it
+the short way when it is out of sight; if it is already in view it stays put, and a click on the map
+itself never moves it. In the azimuthal view the view stays centred on your QTH.
+
+At the end of that bar there are two buttons. **No panels** leaves the map on the whole window, with
+the docks and the header out of the way; the same button, or **Esc**, brings them back as they were:
+the closed ones stay closed, the floating ones float again and the feeds stay folded if they were.
+**Own window** opens the map in a window of its own, which maximizes and goes to another monitor, and
+keeps its size and place for the next run. It is the same map: it paints what the window already has
+and asks the agent for nothing new, so the layers keep their pace. While it is apart, the map's page
+says where it went and carries the button to bring it back, and closing that window does the same. If
+the program is closed with the map apart, the next run opens it that way.
+
+Over the world, the night side and the edge where day meets night, the greyline. The sun's place is
+worked out with the same maths the panel uses, so both agree, and the map rebuilds it once a minute
+while it is in view, never per spot. In the dark themes both the tint and the line are painted; in the
+light ones only the tint, as in the panel.
+
+Above the map are the award layers, **DXCC**, **WAZ**, **ITU**, **WAS** and **Grids**, and one is on at
+a time: a click turns one on, another turns it off, and the one left on comes back the next time the
+window opens. Every entity, zone, state or square you worked is painted in the panel's three colours
+(confirmed, worked and not worked), and the award's count sits at the right of the legend, for instance
+"2 confirmed · 3 worked · of 340". Under the buttons, two menus pick what counts, as the panel's award
+bar, and each award remembers its own:
+
+- **DXCC:** Mixed, Phone, CW, Digi, Satellite and Challenge.
+- **WAZ:** its modes, Satellite, EME and 5BWAZ, each from its own start date.
+- **ITU:** its modes and the classes by band (Classic, 5BWITUZ, WARC and 160 m).
+- **WAS and Grids:** by mode.
+
+In a view by band, "all bands" takes the list's band when exactly one is picked, and Mixed does the
+same with the mode. The awards by band (Challenge, 5BWAZ and the ITU classes) paint each shape on a
+scale from the land's colour to the confirmed one, by how many bands it has confirmed, and the count
+says the class reached and what is missing for the next one. The count's tooltip has the detail by
+band. When the layer has nothing worked, or it could not be fetched, a line says so and the map goes on
+working. The shapes are built in the worker thread, from the outlines the map already had.
+
+Next to **Admin-1**, the zones menu shows the lines and numbers of the **CQ** or **ITU** zones with any
+layer, or none. With **WAZ** or **ITU** on, that award's zones are drawn: the menu shows them and can't
+be changed until the award goes off. The lines come with the map's outlines, so turning them on asks
+nothing of the agent.
+
+The legend, between the bar and the map, says what each thing drawn means: the award's colours (or its
+scale), the alerts' dots, your references, APRS, the receivers that hear you, your QTH and the night.
+Each part shows only while what it explains is on the map. The small arrow at its left folds it down to
+the word "Legend", and it opens folded the next time.
+
+With **Grids** on, the squares being heard right now are drawn over the award: a new one on its band in
+one colour and one already in the list in another. The pointer over a square outlines it and shows the
+panel's card: the square and the view picked, its status, your bands with their modes (confirmed ones
+with a ✓) and the stations on the air in that square, up to eight and then "+N more". The card is
+built only when the square changes, sits beside the pointer without leaving the map, and in the
+Satellite view lists no stations. **You're heard** has no button: it appears with the
+list's **You're heard** filter and draws the receivers that heard your calls from your QTH, one per
+call sign, the newest first and fading with age down to 40 % at the end of the window. With more than
+25 receivers the names wait until you zoom in.
+
+Next to the layers there is a **References** select: none, the parks (POTA), the summits (SOTA) or
+both. Every one you worked is a dot or a triangle, green when confirmed and amber when only worked,
+and the pointer says its code, its name and where it stands. They are asked when the layer is turned
+on and every five minutes, only with the map in view, and the agent answers "not changed" while you
+log no QSO.
+
+With APRS on in Settings another select appears, **APRS** or **APRS + mobiles**: the stations near you
+(iGates, digipeaters and fixed ones, and the mobiles if you ask for them) and the direct RF links of the
+last minutes, each in the colour of its distance. A normal day has short, dim lines; in an opening the
+long ones show, lighter and thicker. The pointer over a station says its call, what it is and its note,
+and over a link the two ends, the kilometres and the receptions. It is asked every 15 s with the map in
+view, never per packet.
+
+The projection select picks **Rectangular** or **Azimuthal**. The azimuthal one is the panel's:
+the whole world centred on your QTH, north up. A station's bearing is the angle and its distance the
+radius, so the short path is a straight line from the middle, and the edge of the disc is your
+antipode. There is a circle every 2,500 km (with the distance written every 5,000) and a spoke every
+30 degrees of bearing, with N, E, S and W around it. With the pointer over the disc, a dotted line
+runs from your QTH and the bearing and the kilometres to that point are written beside it. It needs
+your grid square, and the select says so when there is none. The layers, the night, the references,
+APRS, the live grids, the provinces and the receivers are painted the same: every time you change
+the projection they are cut again in the worker thread, without asking the agent for anything.
+
+The night side and the greyline are painted as the panel paints them, rebuilt every minute. In the
+azimuthal view the night is the circle 90 degrees from the sun, and when it is day at your QTH it
+wraps around the edge of the disc.
+
+The map writes the names, as the panel does: every country's prefix, in a faint grey and only
+where the country has room for it (zooming in brings out the small ones), the numbers of the CQ or ITU
+zones drawn and, with WAS on, the codes of the states. Over the DXCC award's colours the prefixes
+go solid with a halo, because the grey is lost there. No word is written over another: the bigger
+country keeps its own and the other waits for a closer zoom. They are built with the world and with the
+layer, never per spot, and which of them fit is kept while the map does not move.
+
+Picking a station draws the short path from your QTH to its mark: the great circle dashed in the
+accent colour, which in the azimuthal view is a straight line from the middle. Its call, the short
+path's heading, the long path's and the distance sit at the top left, as the panel's box beside the
+award bar says them. It reaches a station that is not in the list too (typed, or heard in WSJT-X),
+with the place its card gives it.
+outlines are cut again in the worker for that projection: the agent is asked for nothing.
+
+None of the three is asked per spot. With the map in view the squares are asked every 15 s, the
+receivers every 10 s and the award layer on every 5 minutes, and the agent answers "not changed" while
+you log no QSO. With another view in front nothing is asked, and neither when the world has not been
+fetched yet.

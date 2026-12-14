@@ -35,9 +35,20 @@ Contenido:
 
 ## 1. Inicio rápido
 
-**Lo más fácil:** descomprimir `dx-agent-<versión>-win64.zip` en cualquier carpeta y
-hacer doble clic en **start-dx-agent.bat**. Ese zip ya trae Python, así que no hay que
-instalar nada.
+**Lo más fácil, en Windows:** bajar `dx-agent-<versión>-win64-setup.exe` y abrirlo. Instala DX
+Agent para tu usuario en `%LOCALAPPDATA%\Programs\DX Agent`, sin pedir permisos de administrador,
+y lo deja en el menú Inicio (y en el escritorio, si lo marcás). Ofrece además una parte opcional,
+la ventana de escritorio (beta), que tiene su propio manual:
+[DOCUMENTACION-QT.md](DOCUMENTACION-QT.md). Tu log y tu configuración no quedan en esa carpeta
+sino en `%APPDATA%\DX Agent`, así que desinstalarlo desde Configuración > Aplicaciones borra el
+programa y no los toca. Volver a abrir el instalador actualiza la copia instalada, o le saca o le
+pone la ventana.
+
+El instalador todavía no tiene firma de código, y la primera vez Windows muestra «Windows
+protegió tu PC». Para seguir: **Más información** > **Ejecutar de todas formas**.
+
+**Sin instalar nada:** descomprimir `dx-agent-<versión>-win64.zip` en cualquier carpeta y
+hacer doble clic en **start-dx-agent.bat**. Ese zip ya trae Python.
 
 DX Agent corre sin ventana y el panel se abre en el navegador. Arriba a la derecha del
 panel, **Detener** lo cierra. Si se vuelve a hacer doble clic mientras corre, solo se abre el
@@ -63,7 +74,8 @@ Windows marca lo que baja de internet y avisa la primera vez que se ejecuta un p
 de un zip desbloqueado, no avisa nunca, ni ahora ni en los arranques siguientes.
 
 Una vez instalado, DX Agent se actualiza solo: esas descargas no pasan por el navegador, así
-que no hay nada que desbloquear.
+que no hay nada que desbloquear. La copia del instalador también, y Configuración > Aplicaciones
+pasa a mostrar la versión nueva.
 
 Windows dibuja todos los `.bat` con el icono de cmd. **create-shortcut.bat** (un doble clic
 una vez) crea `DX Agent.lnk` al lado: el mismo lanzador, con el logo de DX Agent (`logo.ico`,
@@ -1694,6 +1706,12 @@ programa que los necesite usa Hamlib, el mismo `rigctld` o el mismo TCI.
 El token viaja sin cifrar porque el servidor es HTTP. Sirve en la red local, así que no lo uses en
 una red ajena (hoteles, eventos) y revocalo si se te escapa.
 
+La sincronización entre dos copias de DX Agent usa esta misma API: `GET` y `POST
+/api/v1/log/changes`, para leer y escribir los cambios del log, y `POST /api/v1/log/copies/test`
+para probar la dirección y el token. Esas tres piden un token con permiso de escritura, y la copia
+que contesta necesita la API y la red local prendidas. Cómo se arma, en **Dos copias de DX Agent con
+el mismo log**.
+
 ### Seguridad
 
 - El panel solo escucha en `127.0.0.1`, así que otras computadoras no pueden
@@ -1718,6 +1736,13 @@ una red ajena (hoteles, eventos) y revocalo si se te escapa.
   de la estación nunca se pide. El PIN viaja sin cifrar, como el token de la API: sirve en tu red, no
   en una red ajena. Con el interruptor apagado, un pedido de la estación desde otra PC recibe el 403
   de siempre, y la página no dibuja esos botones.
+- **El token de la otra copia** (ver Dos copias de DX Agent con el mismo log) se guarda cifrado en
+  `data/copies-peer.secret`, como la contraseña de LoTW. Sale de esta PC solo hacia una dirección que
+  no deja tu red (la red local, las `100.x` de Tailscale, una VPN) o por `https://`, y no sigue una
+  redirección ni usa el proxy del sistema, porque con cualquiera de los dos el token podría terminar
+  en un servidor ajeno. La copia que contesta pide un token de su API con permiso de escritura, que se
+  revoca en el acto desde su pestaña API. Ninguna de las dos abre nada hacia internet: la que contesta
+  escucha solo en tu red y la que llama habla solo con la dirección que le configuraste.
 - **No existe `[ui] host`**: dónde escucha el panel sale de `lan`, que está en Configuración o en
   `config.toml`, y una clave que no existe se ignora en silencio. Un **proxy inverso con un nombre
   propio se rechaza a propósito** (`host_allowed`): el panel contesta solo a `localhost` y a los nombres y direcciones de
@@ -1783,6 +1808,15 @@ Solo con el logbook de DX Agent:
 - Tu email de Club Log y la contraseña de aplicación, para subir a Club Log.
 - La API key de QRZ.com de cada indicativo, con **Probar**, para subir y bajar de QRZ (ver El
   logbook de DX Agent).
+- **Otra copia de DX Agent**, para llevar el mismo log en dos PC (ver Dos copias de DX Agent con el
+  mismo log). Arriba, **Una carpeta compartida**: la **Carpeta compartida** que las dos usan, con
+  **Buscar…** y los botones de OneDrive, Google Drive y Dropbox, **Sincronizar ahora** para pedir una
+  vuelta, y **Mirar la carpeta cada** N minutos. Abajo, **Directo por la red**: **La dirección de la
+  otra PC**, su **Token** y **Probar**. Debajo de todo, el estado: cómo fue la última vuelta de cada
+  camino, qué escribió la otra copia, cuántos cambios le faltan leer a esta, un identificador anterior
+  de esta PC si quedó uno en la carpeta, y para que la otra PC llame a esta, la dirección con la que
+  se la alcanza. Esa última línea, y el **Probar** del token, necesitan que esta copia tenga la API y
+  la red local prendidas.
 
 #### LoTW
 
@@ -2901,6 +2935,9 @@ Todo lo de la página de configuración se guarda en `config.toml`, en tu carpet
 | logbook     | `backup_folder`             | `""`                                              | Dónde van los backups del logbook (una carpeta de OneDrive, Google Drive o Dropbox para tenerlos en la nube); vacío = `data/backups` |
 | logbook     | `backup_hours`              | `24`                                              | Un backup del logbook de cada indicativo cada tantas horas; 0 = solo antes de importar |
 | logbook     | `backup_keep`               | `10`                                              | Cuántos backups de cada indicativo se guardan (los más viejos se borran) |
+| logbook     | `copies_folder`             | `""`                                              | La carpeta que comparten dos copias de DX Agent para llevar el mismo log, en un servicio de nube o con Syncthing; vacía = apagado (ver Dos copias de DX Agent con el mismo log) |
+| logbook     | `copies_minutes`            | `5`                                               | Cada cuántos minutos se lee y se escribe esa carpeta, de 1 a 1440. Un cambio tuyo sale al minuto de hacerlo |
+| logbook     | `copies_url`                | `""`                                              | La dirección de la otra copia, para sincronizar directo por la red, por ejemplo `http://192.168.1.20:8073`; vacía = apagado |
 | dxpeditions | `refresh_hours`             | `6`                                               | Cada cuánto releer las fuentes de DXpediciones |
 | dxpeditions | `sources`                   | `["ng3k", "425dxn", "clublog"]`         | Dónde buscar DXpediciones: NG3K ADXO, 425 DX News, Club Log |
 | dxpeditions | `show_have`                 | `true`                                            | Mostrar las líneas DXPED HAVE (gris, sin notificación) |
@@ -2966,7 +3003,8 @@ Todo lo de la página de configuración se guarda en `config.toml`, en tu carpet
 | scp         | `max_spotted`               | `5`                                               | Spoteados como máximo entre las sugerencias (1 a 12), primero el de tu frecuencia |
 | scp         | `tab` / `near`              | `true` / `true`                                   | Completar con Tab la estación de tu frecuencia / mostrar «¿Quisiste decir?» |
 
-La contraseña de LoTW nunca se guarda en este archivo (ver más abajo).
+La contraseña de LoTW nunca se guarda en este archivo (ver más abajo). El token de la otra copia,
+tampoco: va cifrado en `data/copies-peer.secret`.
 
 ### Consejos de ajuste
 
@@ -3554,6 +3592,160 @@ Al editar un QSO
   paquete. Una ruta tuya se usa tal cual: si no está, el aviso la nombra. El keyer ya tiene guardados la
   dirección y el token de DX Agent, así que se conecta solo.
 
+### Dos copias de DX Agent con el mismo log
+
+Dos PC con DX Agent pueden llevar el mismo log: la de la oficina, que opera la estación de casa a
+distancia, y la notebook de casa. Lo que cargás, editás o borrás en una llega a la otra, y al revés,
+sin duplicar nada. Es parte del logbook de DX Agent (experimental): con un ADIF o con LoTW como log no
+hay nada que sincronizar, y la tarjeta lo dice. Se configura en Configuración → Log → **Otra copia de
+DX Agent**, y hay dos caminos, que se pueden usar juntos.
+
+#### Por la red: una copia llama a la otra
+
+Anda cuando las dos PC se ven: en la misma red, en Tailscale o en una VPN (Radmin, Hamachi,
+WireGuard). Una copia llama y la otra contesta.
+
+La **copia que contesta**, la que queda prendida, necesita tres cosas:
+
+- **API para otros programas** prendida, en Configuración → Otros.
+- **Red local** prendida, en la tarjeta del panel (el interruptor de arriba). Así la otra PC puede
+  llegar; el panel sigue sin contraseña, y por eso esto es solo para tu red (ver **Seguridad**).
+- Un **token** de su pestaña API, con permiso de escritura (`write`). Su texto se ve una sola vez:
+  copialo en ese momento.
+
+En la **copia que llama**, en la misma tarjeta, van dos campos y un botón:
+
+- **La dirección de la otra PC**, por ejemplo `http://192.168.1.20:8073`. Lo más estable es la IP
+  reservada en el router, o el nombre corto de la PC si la red lo resuelve: `http://shack:8073`.
+- **Token de la otra PC**: el que creaste allá. Queda cifrado en esta PC y solo viaja a la otra,
+  cuando la llama.
+- **Probar** dice qué PC contestó con ese nombre, su indicativo y cuántos cambios tiene tu log en su
+  diario. Si contesta, ya está: la primera vuelta sale al minuto de abrir DX Agent, o enseguida con
+  **Sincronizar ahora**.
+
+Conviene que llame la que se mueve, la notebook, y que conteste la que queda prendida. Cuando la
+notebook está afuera y no llega a la otra, el error lo ves en la notebook, que es donde estás; la que
+contesta solo tiene que estar prendida.
+
+**Con Tailscale** va la IP `100.x` que le da, o su nombre corto (el de MagicDNS, por ejemplo
+`notebook`). El nombre completo, `notebook.tailnet-xxxx.ts.net`, no sirve: la otra PC contesta solo a
+su nombre corto y a sus direcciones, y lo rechaza (es su defensa contra el DNS rebinding, ver
+**Seguridad**). Las `100.x` cuentan como red propia, así que el token viaja por `http://` igual que en
+la red local.
+
+**El token viaja por `http://` solo a direcciones privadas**: las de tu red local, las `100.x` de
+Tailscale y las de una VPN. Para cualquier otra dirección hace falta `https://`; si la dirección es
+pública y la URL es `http://`, DX Agent no manda el token y lo dice, así que en un hotel o en un
+evento no se le entrega a la red ajena.
+
+#### Por la carpeta compartida
+
+Anda cuando las dos PC están en redes distintas y no hay VPN: la oficina y la casa, cada una con su
+internet. Las dos usan la misma carpeta de OneDrive, Google Drive o Dropbox, y no hace falta que estén
+prendidas al mismo tiempo: una deja sus cambios y la otra los levanta cuando arranca.
+
+- **Carpeta compartida**: la misma ruta en las dos PC. **Buscar…** la elige, y los botones
+  **OneDrive**, **Google Drive** y **Dropbox** aparecen si esos programas están instalados: eligen una
+  carpeta `DX Agent` adentro del servicio, y DX Agent la crea. No es la carpeta de los backups, aunque
+  puede ser la misma: adentro arma la suya, `DX Agent sync`.
+- **Mirar la carpeta cada**: los minutos entre una vuelta y la siguiente, 5 de fábrica (de 1 a 1440).
+  Un cambio tuyo sale al minuto de hacerlo, sin esperar esa vuelta.
+
+Con **Syncthing** también anda, con la misma carpeta sincronizada en las dos PC, pero Syncthing copia
+de una a la otra: ahí las dos tienen que estar prendidas a la vez. Con OneDrive, Google Drive o
+Dropbox la nube hace de buzón, y cada copia se pone al día sola cuando se prende.
+
+#### Las dos cosas a la vez
+
+Se pueden tener la carpeta y la dirección configuradas. Un cambio que llega por los dos lados se
+aplica una sola vez: la segunda vez, el log ya lo tiene y no cambia nada.
+
+#### Qué viaja
+
+- Los QSOs nuevos, las ediciones y los borrados. Un QSO borrado en una copia se borra en la otra, y
+  queda guardado aparte en el log de cada una, como cuando lo borrás a mano.
+- Los campos que cambiaron, también los que marcan las subidas: `LOTW_QSL_SENT`,
+  `CLUBLOG_QSO_UPLOAD_STATUS` y `QRZCOM_QSO_UPLOAD_STATUS`, con sus fechas. Lo que ya se subió en una
+  copia no se ofrece de nuevo en la otra.
+- Dos QSOs que son el mismo porque las dos copias importaron el mismo ADIF se reconocen y se juntan
+  en uno, sin duplicar. Ver **La primera vez**.
+
+#### Los conflictos: gana la última edición de cada campo
+
+Si las dos editan el mismo QSO, no gana una copia entera: gana el último cambio de cada campo. Si en
+la oficina le corregís el comentario y en casa le cambiás el RST recibido, el QSO queda con el
+comentario de la oficina y con el RST de casa.
+
+Mientras las dos PC tengan la hora más o menos bien, el orden es el real: queda la edición que se
+hizo después. Una PC con la hora muy adelantada no se acepta (ver **Lo que hay que saber**).
+
+#### Cuándo se sincroniza
+
+- Al minuto de abrir DX Agent.
+- Cada `copies_minutes` minutos, 5 de fábrica.
+- Un minuto después de un cambio tuyo: un QSO cargado, una edición, un borrado. Diez QSOs seguidos
+  salen en una sola vuelta, un minuto después del último.
+- Cuando tocás **Sincronizar copias**, en Acciones de la vista Log, o **Sincronizar ahora** en la
+  tarjeta de Configuración.
+- Al cerrar DX Agent manda lo que falta, con un tope de diez segundos, para no quedarse esperando a
+  una carpeta de la nube o a una PC que no contesta.
+
+#### Cómo te enterás
+
+Cada vuelta deja su caja en la vista Log: «Mandó 3 cambios y trajo 1. El log tiene 1 QSO más.»,
+«Las dos copias ya estaban iguales.», o el error. Si estás en otra vista, el aviso aparece arriba a la
+derecha y, al tocarlo, abre la vista Log. En la ventana de escritorio lo dice la barra de estado.
+
+Las vueltas automáticas muestran la caja solo si trajeron algo, si aparece un error nuevo o si el
+error se fue («La sincronización volvió a andar.»). Que hayan mandado algo no alcanza: después de una
+vuelta que trae cambios, la siguiente los devuelve, y avisar por eso daría un aviso por minuto que no
+dice nada. La vuelta que pedís con el botón se muestra siempre.
+
+**Sincronizar copias** aparece si esta copia tiene carpeta o dirección. La que solo contesta no lo
+tiene: cuando le llegan cambios, su caja dice «Llegaron N cambios.» una vez por tanda.
+
+#### La primera vez
+
+La primera vuelta con un log grande es la única lenta: con 50.000 QSOs tarda unos 10 segundos por la
+red, ida y vuelta, y unos 8 por la carpeta, más lo que tarde el servicio de la nube en subir y bajar
+los archivos. Después, una vuelta sin novedades son milisegundos.
+
+Para armar la segunda copia sirven las dos formas, y dan lo mismo:
+
+- **Copiando el log de la otra PC**: `data/log-<INDICATIVO>.db`, uno por indicativo, con DX Agent
+  cerrado en las dos (abierto, los últimos cambios pueden no estar todavía en ese archivo). Las dos
+  arrancan con el mismo log y siguen desde ahí, sin duplicar nada. Copiá solo el log, no la carpeta
+  `data/` entera: las contraseñas y los tokens guardados están cifrados para la PC y el usuario de
+  Windows que los guardó, y en la otra no se abren. Esos se cargan de nuevo en la PC nueva.
+- **Importando el mismo ADIF en las dos** (o cada una con el log que ya tenía). En la primera vuelta
+  los QSOs iguales se aparean y no se duplican: cada copia suma los que tenía solo la otra, y un campo
+  que tiene una sola de las dos, como un comentario, se conserva en las dos.
+
+#### Antes de apagar
+
+En la PC de la oficina, si usa la carpeta: tocá **Sincronizar ahora** o dejá pasar un minuto desde el
+último QSO, para que lo que cargaste salga a la carpeta, y esperá a que el cliente de la nube termine
+de subir. Si cerrás DX Agent, manda lo que falta, pero a la nube lo sube el otro programa.
+
+Si la notebook arranca mientras la nube todavía está bajando los archivos, lo nuevo llega en la
+vuelta siguiente, o cuando toques **Sincronizar copias**.
+
+#### Lo que hay que saber
+
+- **Restaurar un backup no deshace lo que ya se sincronizó.** La otra copia tiene esos QSOs y los
+  vuelve a mandar. Para sacar QSOs, borralos: los borrados viajan. Después de restaurar, esa copia
+  toma un identificador nuevo y la otra la lee de cero, sin duplicar.
+- **Cambiarle el nombre a una PC** no cambia nada de lo que ya está sincronizado: la carpeta la
+  reconoce como la misma copia y solo anota el nombre nuevo en su subcarpeta. No se reescribe el log
+  ni se le vuelve a mandar todo a la otra PC.
+- **Un reloj adelantado más de 10 minutos** frena la vuelta y lo dice, con cuántos segundos adelanta:
+  hay que corregir la hora de esa PC. Una hora atrasada no molesta.
+- **Un QSO que las dos importaron con valores distintos** (el mismo archivo corregido, o dos
+  exportaciones) queda con el valor de la copia que lo importó después. Si el comentario o el RST
+  tienen que quedar como estaban en una de las dos, corregilos después de la primera sincronización.
+- **Con un ADIF o con LoTW como log** no se sincroniza nada: la sincronización es del logbook de DX
+  Agent. En `data/` y en la carpeta compartida quedan los archivos que dice la sección 9.
+
 ### Tus QSOs a medida que los logueás
 
 DX Agent lee tu archivo de log (el backup ADIF) al arrancar y cada vez que cambia. Un programa
@@ -3905,6 +4097,7 @@ hace falta.
 | `config.example.toml`       | La configuración inicial para una instalación nueva |
 | `start-dx-agent.bat`        | Doble clic para iniciar DX Agent en Windows, sin ventana |
 | `start-dx-agent-console.bat` | Lo mismo, en una ventana que muestra todo lo que va informando |
+| `unins000.exe`, `unins000.dat` | Solo en una copia del instalador: el desinstalador, el que corre Configuración > Aplicaciones. Las actualizaciones no lo tocan |
 | `create-shortcut.bat`       | Windows dibuja los `.bat` con el icono de cmd: esto crea `DX Agent.lnk`, el mismo lanzador con el logo de DX Agent (`logo.ico`) |
 | `logo.ico`                  | El logo de DX Agent como ícono de Windows (16 a 256 px), en la raíz para tenerlo a mano: es el que pone `create-shortcut.bat` en `DX Agent.lnk`, y el que se elige en Propiedades > Cambiar icono si el acceso directo se arma a mano |
 | `start-dx-agent.sh`         | Los mismos dos lanzadores para Linux y macOS (`-console.sh` muestra lo que va informando); usan el Python del paquete si lo trae (`python/`, o en la Mac `python-arm64/` / `python-x86_64/`) |
@@ -3975,6 +4168,8 @@ hace falta.
 | `data/log-<INDICATIVO>.db`, `data/backups/`   | el logbook de DX Agent (experimental) | al loguear; un backup por día |
 | `data/lotw.secret`                            | página de configuración | al guardar una contraseña |
 | `data/telegram.secret`                        | página de configuración | al guardar el token del bot |
+| `data/copies-peer.secret`                     | página de configuración | al guardar el token de la otra copia de DX Agent |
+| `data/log-<INDICATIVO>.db.seq`                | DX Agent: el último cambio del log que otra copia ya puede tener, para notar si se restauró un backup encima | al cerrar DX Agent, cada 10 minutos y cada vez que entrega cambios |
 | `data/rigctld-<n>.json`                       | DX Agent: el rigctld que corre para la radio 1 o 2 (el id de su proceso), para que un arranque lo encuentre en vez de arrancar otro | mientras corre ese rigctld |
 | `data/rbn-skimmers.json`                      | lista de skimmers de la RBN | cada día |
 | `data/sota-summits.csv`                       | lista de cumbres de SOTA | cada mes  |
@@ -3988,6 +4183,12 @@ hace falta.
 | `data/telemetry.json`                         | DX Agent: el día (UTC) del último aviso anónimo (`ui.telemetry`) y la respuesta del panel cuando lo preguntó, para no mandar más de uno por día ni volver a preguntar | una vez por día, con el aviso |
 | `data/update/`                                | La actualización de DX Agent: el paquete bajado y descomprimido (`new/`), el respaldo que dejó el script (`before-<versión>/`) y lo que hizo (`update.log`) | en una actualización |
 | `data/dx-agent.log`                           | DX Agent (sin ventana; con ventana, solo los errores que cortan algo) | mientras corre; menos de 5 MB |
+
+La **carpeta compartida** de la sincronización no está en `data/`: DX Agent arma
+`<carpeta>/DX Agent sync/<INDICATIVO>/<id>/`, una subcarpeta por copia, con los cambios comprimidos
+en segmentos y un `head.json` que los nombra. Son archivos de DX Agent, y no se tocan a mano: si una
+copia todavía no terminó de leerlos, borrarlos pierde esos cambios. La subcarpeta de una copia que ya
+no existe se puede dejar donde está, o borrarla cuando las demás estén al día.
 
 ### data/dxagent.db
 
@@ -4110,3 +4311,20 @@ el primer arranque los lee y los renombra `*.migrated`; se pueden borrar cuando 
 | El panel aparece vacío después de reiniciar | Se llena con los spots del cluster de los últimos 30 minutos apenas se conecta el cluster (salvo que **Spots recientes al conectar** sea 0). Las alertas anteriores están en `data/dxagent.db` (tabla `alerts`) |
 | La lista de DXpediciones parece vieja | Borrar los archivos `data/dxped-*.json` |
 | Las confirmaciones de LoTW parecen incorrectas | Borrar `data/lotw_qsls.adi` y `data/lotw_state.json` para forzar una descarga completa |
+| La sincronización dice "192.168.1.20:8073 no contesta (...)" | La otra PC está apagada, DX Agent no está corriendo ahí, o la dirección o el puerto no son los de esa PC. Revisar que la dirección sea la suya, que esté prendida y que su panel conteste en `http://<dirección>:<puerto>` desde el navegador de esta PC |
+| "No se encuentra la dirección de ... (...)" | El nombre de la otra PC no resuelve desde esta: poner su dirección IP |
+| "el token no es de esa copia (401)" | El token no es de esa copia o lo revocaron: crear uno nuevo en su pestaña API y pegarlo acá |
+| "ese token no tiene el permiso que hace falta (403)" | El token se creó sin permiso de escritura: crear otro con `write` y reemplazarlo |
+| "esa PC rechazó el nombre con que se la llamó (421)" | La otra PC no acepta el nombre con el que la llamás (un proxy, un nombre de otro dominio, el nombre completo de Tailscale `*.ts.net`): llamala por su dirección o por su nombre corto |
+| "X es 8.8.8.8, que no es una dirección local: el token no se le manda por http://" | La dirección es pública y el token solo viaja por `http://` a tu red: usar la dirección local de la otra PC o su `100.x` de Tailscale, o `https://` |
+| "la otra copia contestó con una redirección a X" | La dirección que pusiste no es la de la otra PC (un portal, un proxy): corregir la URL |
+| "esa copia no tiene esta función (404): actualizá DX Agent en la otra PC" | La otra copia tiene una versión sin la sincronización: actualizarla |
+| "Todavía no hay token para la otra copia." | Hay dirección pero falta el token: pegarlo en **Token de la otra PC** |
+| "La carpeta ... no está disponible ahora." | La carpeta compartida no está: la unidad de red se desconectó o el servicio de la nube no la tiene montada. Revisarla y esperar la vuelta siguiente |
+| "No se puede crear ..." / "No se puede escribir ..." / "No se puede leer ..." | La carpeta compartida no se puede escribir. Revisar permisos y que no sea la de solo lectura de un servicio de nube |
+| "El segmento N de la carpeta de ... no llegó completo en N min." | El servicio de la nube todavía no bajó ese archivo: esperar y abrir el programa de la nube para que termine |
+| "La otra copia escribe en un formato más nuevo." | La otra copia es más nueva: actualizar DX Agent acá |
+| "X: ... va 660 s adelantada respecto de esta" | El reloj de la otra PC está más de 10 minutos adelantado: corregir su hora. Una hora atrasada no frena nada |
+| "el diario de la otra copia no para de cambiar" o "el diario de la otra copia volvió atrás mientras se leía" | La otra copia está escribiendo mientras esta lee: se reintenta en la vuelta siguiente, no hay nada que hacer |
+| "La carpeta tiene un log de X, que no es uno de tus indicativos." | En la carpeta compartida hay una subcarpeta de un indicativo que esta copia no tiene: agregarlo en **Tus otros indicativos** o sacar esa carpeta de la carpeta compartida |
+| "Las dos copias tenían el mismo identificador..." | Un log copiado de una PC a la otra: esta copia toma un identificador nuevo y escribe todo otra vez. No hay nada que hacer, y una copia solo por la red no lo dice porque no le hace falta. Cambiarle el nombre a la PC no es esto |

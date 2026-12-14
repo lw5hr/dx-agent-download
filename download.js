@@ -23,10 +23,11 @@
     return null;
   }
 
+  // On Windows the installer (from 1.0.0), else the zip of a release without one.
   var packages = {
-    windows: /-win64\.zip$/,
-    linux: /-linux-x86_64\.tar\.gz$/,
-    macos: /-macos\.tar\.gz$/
+    windows: [/-win64-setup\.exe$/, /-win64\.zip$/],
+    linux: [/-linux-x86_64\.tar\.gz$/],
+    macos: [/-macos\.tar\.gz$/]
   };
 
   var kind = system();
@@ -37,8 +38,10 @@
     .then(function (release) {
       if (!release || !Array.isArray(release.assets)) return;
       var asset = null;
-      for (var i = 0; i < release.assets.length; i++) {
-        if (packages[kind].test(release.assets[i].name)) { asset = release.assets[i]; break; }
+      for (var p = 0; p < packages[kind].length && !asset; p++) {
+        for (var i = 0; i < release.assets.length; i++) {
+          if (packages[kind][p].test(release.assets[i].name)) { asset = release.assets[i]; break; }
+        }
       }
       if (!asset) return;
 

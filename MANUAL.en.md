@@ -47,12 +47,26 @@ Contents:
 
 ## 2. Install and open it
 
-1. Download the latest `dx-agent-<version>-win64.zip` from the
+**The easiest way on Windows: the installer** (from 1.0.0). Download the latest
+`dx-agent-<version>-win64-setup.exe` from the
+[Releases](https://github.com/lw5hr/dx-agent-download/releases/latest) page (on
+[the download page](https://lw5hr.github.io/dx-agent-download/) the button already gives it to you
+on Windows) and open it. It installs DX Agent for your user, without administrator rights, in
+`%LOCALAPPDATA%\Programs\DX Agent`, and puts it in the Start menu (and on the desktop, if you tick
+it). While installing you pick the web panel alone or also the **desktop window**, a beta: a program
+of its own beside the panel, with its own manual ([DOCUMENTATION-QT.md](docs/DOCUMENTATION-QT.md)).
+The installer isn't code-signed yet: when Windows says "Windows protected your PC", click **More
+info → Run anyway**. Opening it again updates that copy, or adds or removes the window. Uninstalling
+it from Settings → Apps removes the program and leaves your log and settings (section 14).
+
+**Without installing anything**, with the zip:
+
+1. Download the latest `dx-agent-<version>-win64.zip` from the same
    [Releases](https://github.com/lw5hr/dx-agent-download/releases/latest) page. That list holds
-   three packages, one per system, and two files that only check the download (`SHA256SUMS` and
-   `SHA256SUMS.sig`). On Windows you want the one that says `win64.zip`; the other two are for Linux
-   and Mac. On [the download page](https://lw5hr.github.io/dx-agent-download/) the button already
-   downloads the file for your system, without going through the list.
+   the installer, the packages for each system and two files that only check the download
+   (`SHA256SUMS` and `SHA256SUMS.sig`). On Windows you want the one that says `win64.zip`
+   (`win64-qt.zip` is the same with the desktop window, which the installer already brings); the
+   `.tar.gz` ones are for Linux and Mac.
 2. Unzip it wherever you like, for example in `Documents`. Your settings and data aren't kept
    there but in a folder of your own that every version uses (section 14): the program's folder
    can be replaced or deleted.
@@ -1359,6 +1373,24 @@ A QSO you edit after uploading it is marked to upload again.
 LoTW, Club Log and QRZ.com, so each QSO is uploaded by one program only. While the logbook is
 experimental, keep a copy of your log elsewhere too: the cloud backups are a good way.
 
+**The same log on two PCs** (from 1.0.0): two copies of DX Agent, say at the office and at home,
+keep one log. Set it up in Settings → **Log** → **Another copy of DX Agent**, in one of two ways (or
+both):
+
+- **A shared folder** that both PCs see: OneDrive, Google Drive, Dropbox (the buttons pick its
+  folder) or a network folder. Each copy writes its changes there and reads the other's every few
+  minutes; **Sync now** asks for a round at once.
+- **Straight over the network**, when both PCs see each other (the same network, Tailscale or a VPN):
+  on the copy that stays on, turn on the API (Settings → Other) and **Local network**, and make a
+  token with write permission in its API tab; on the other one, write **The other PC's address**
+  and that **Token**, and **Test** says whether it reaches it.
+
+New QSOs, edits and deletions go both ways. When both copies edited the same QSO, the last edit of
+each field wins, so a confirmation that came in at home and a comment fixed at the office both stay.
+The log tells you when a round brings changes, and the card shows how the last one went. Restoring a
+backup doesn't undo what was already synced: to get rid of QSOs, delete them, since deletions travel
+too. The details are in the technical documentation, "Two copies of DX Agent with the same log".
+
 ## 14. Updating to a new version
 
 **DX Agent gets new versions ready by itself, and asks before installing them**: Settings has **Get
@@ -1379,6 +1411,9 @@ update goes back to the old version). (0.4.30 to 0.4.32 installed without asking
 dashboard shows the new version's **What's new** once, in its language, and **About** opens it
 again (from the update after 0.4.39 on). A backup of the previous version stays in `data/update`:
 the latest one only, for a week.
+
+The copy the installer put in place (section 2) updates itself the same way, and Settings → Apps
+shows the new version. An update brings the desktop window only to the copy that has it.
 
 Downloading it by hand is needed in these cases: if you turned that option off, if DX Agent runs from
 a git clone or with your own Python (there it only announces), if your copy is older than 0.4.29,

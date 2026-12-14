@@ -47,12 +47,27 @@ Contenido:
 
 ## 2. Instalarlo y abrirlo
 
-1. Bajá el último `dx-agent-<versión>-win64.zip` de la página
-   [Releases](https://github.com/lw5hr/dx-agent-download/releases/latest). En esa lista hay tres
-   paquetes, uno por sistema, y dos archivos que solo sirven para comprobar la descarga
-   (`SHA256SUMS` y `SHA256SUMS.sig`). En Windows se baja el que dice `win64.zip`; los otros dos son
-   para Linux y para Mac. Desde [la página en castellano](https://lw5hr.github.io/dx-agent-download/es/)
-   el botón de descarga ya baja el archivo que corresponde a tu sistema, sin pasar por la lista.
+**Lo más fácil en Windows: el instalador** (desde la 1.0.0). Bajá el último
+`dx-agent-<versión>-win64-setup.exe` de la página
+[Releases](https://github.com/lw5hr/dx-agent-download/releases/latest) (en
+[la página en castellano](https://lw5hr.github.io/dx-agent-download/es/) el botón ya te lo da en
+Windows) y abrilo. Instala DX Agent para tu usuario, sin permisos de administrador, en
+`%LOCALAPPDATA%\Programs\DX Agent`, y lo pone en el menú Inicio (y en el escritorio, si lo
+marcás). Al instalar elegís solo el panel web o también la **ventana de escritorio**, que es una
+beta: un programa aparte, al lado del panel, con su propio manual
+([DOCUMENTACION-QT.md](docs/DOCUMENTACION-QT.md)). El instalador todavía no está firmado: cuando
+Windows diga "Windows protegió tu PC", hacé clic en **Más información → Ejecutar de todas formas**.
+Si lo abrís otra vez, actualiza esa copia o suma o saca la ventana. Si lo desinstalás desde
+Configuración → Aplicaciones, se va el programa y quedan tu log y tu configuración (sección 14).
+
+**Sin instalar nada**, con el zip:
+
+1. Bajá el último `dx-agent-<versión>-win64.zip` de la misma página
+   [Releases](https://github.com/lw5hr/dx-agent-download/releases/latest). En esa lista están el
+   instalador, los paquetes de cada sistema y dos archivos que solo sirven para comprobar la
+   descarga (`SHA256SUMS` y `SHA256SUMS.sig`). En Windows se baja el que dice `win64.zip`
+   (`win64-qt.zip` es lo mismo con la ventana de escritorio, que el instalador ya trae); los
+   `.tar.gz` son para Linux y para Mac.
 2. Descomprimilo donde quieras, por ejemplo en `Documentos`. Tu configuración y tus datos no
    quedan ahí, sino en una carpeta tuya que usan todas las versiones (sección 14): la carpeta
    del programa se puede reemplazar o borrar.
@@ -1435,6 +1450,25 @@ automática a LoTW, Club Log y QRZ.com, así cada QSO lo sube uno solo. Mientras
 experimental, guardá una copia de tu log en otro lado también: los backups en la nube son una
 buena forma.
 
+**El mismo log en dos PC** (desde la 1.0.0): dos copias de DX Agent, por ejemplo en la oficina y en
+casa, llevan un solo log. Se configura en Configuración → **Log** → **Otra copia de DX Agent**, de
+una de estas dos formas (o de las dos):
+
+- **Una carpeta compartida** que vean las dos PC: OneDrive, Google Drive, Dropbox (los botones
+  eligen su carpeta) o una carpeta de la red. Cada copia deja ahí sus cambios y lee los de la otra
+  cada algunos minutos; **Sincronizar ahora** pide una vuelta en el momento.
+- **Directo por la red**, cuando las dos PC se ven (la misma red, Tailscale o una VPN): en la copia
+  que queda prendida, prendé la API (Configuración → Otros) y la **Red local**, y creá un token con
+  permiso de escritura en su pestaña API; en la otra, escribí **La dirección de la otra PC** y ese
+  **Token**, y **Probar** te dice si llega.
+
+Los QSO nuevos, las ediciones y los borrados viajan en los dos sentidos. Si las dos copias editaron
+el mismo QSO, de cada campo queda la última edición: una confirmación que entró en casa y un
+comentario corregido en la oficina quedan los dos. El log avisa cuando una vuelta trae cambios, y la
+tarjeta muestra cómo fue la última. Restaurar un backup no deshace lo que ya se sincronizó: para
+sacar QSO, borralos, porque los borrados también viajan. Los detalles están en la documentación
+técnica, "Dos copias de DX Agent con el mismo log".
+
 ## 14. Actualizar a una versión nueva
 
 **DX Agent deja listas las versiones nuevas solo, y pregunta antes de instalarlas**: en
@@ -1457,6 +1491,10 @@ instalaba sin preguntar.) Al volver, el panel muestra una vez las **novedades** 
 nueva, en su idioma, y el botón **Acerca** las vuelve a abrir (desde la actualización que sigue a
 la 0.4.39). Queda un respaldo de la versión anterior en `data/update`, solo el último y durante una
 semana.
+
+La copia que puso el instalador (sección 2) se actualiza igual, y Configuración → Aplicaciones
+muestra la versión nueva. Una actualización trae la ventana de escritorio solo a la copia que ya la
+tiene.
 
 Bajarlo a mano hace falta en estos casos: si apagaste esa opción, si DX Agent corre desde un clon de
 git o con tu propio Python (ahí sólo se avisa), si tu copia es anterior a la 0.4.29, que es la

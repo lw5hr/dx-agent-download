@@ -33,7 +33,7 @@
   "description": "Watches the DX cluster and the Reverse Beacon Network, compares every spot against your ADIF log, and alerts you when a station you still need is on the air.",
   "url": "https://lw5hr.github.io/dx-agent-download/",
   "downloadUrl": "https://github.com/lw5hr/dx-agent-download/releases/latest",
-  "softwareVersion": "0.4.56",
+  "softwareVersion": "1.0.0",
   "inLanguage": ["en", "es"],
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
@@ -102,8 +102,8 @@
       <a class="btn secondary" href="https://github.com/lw5hr/dx-agent-download/blob/main/MANUAL.en.md">Read the manual</a>
     </div>
     <p class="download-hint">Downloads <span data-download-file>the package for your system</span>.
-      The releases list has one file per system, plus two that only check the download: you don't
-      need those.</p>
+      The releases list has the Windows installer, a package per system and two files that only
+      check the download: you don't need those.</p>
     <p class="hero-meta"><span>Windows · Linux · macOS</span><span>Python included</span><span>Free · MIT</span></p>
   </section>
 
@@ -270,13 +270,17 @@
     <ol>
       <li>Download your system's file from the
         <a href="https://github.com/lw5hr/dx-agent-download/releases/latest" data-goatcounter-click="download-install">releases page</a>.
-        There are three packages and two files that only check the download
+        Besides the packages there are two files that only check the download
         (<code>SHA256SUMS</code> and <code>SHA256SUMS.sig</code>), so one file is all you need:
-        the one that says <code>win64.zip</code> on Windows, <code>linux-x86_64.tar.gz</code> on
-        Linux, <code>macos.tar.gz</code> on a Mac. The button above downloads the right one for you.</li>
-      <li><b>Windows:</b> before unzipping, right-click the zip, open <b>Properties</b>, tick
-        <b>Unblock</b> and click OK. Then unzip <code>dx-agent-&lt;version&gt;-win64.zip</code>
-        wherever you like and double-click <code>start-dx-agent.bat</code>.<br>
+        the one that says <code>win64-setup.exe</code> on Windows, <code>linux-x86_64.tar.gz</code>
+        on Linux, <code>macos.tar.gz</code> on a Mac. The button above downloads the right one for you.</li>
+      <li><b>Windows:</b> open <code>dx-agent-&lt;version&gt;-win64-setup.exe</code>. It installs
+        DX Agent for your user, without administrator rights, and lets you add the desktop window
+        (beta). It isn't code-signed yet: if Windows says "Windows protected your PC", click
+        <b>More info</b> and <b>Run anyway</b>. To run it without installing, use
+        <code>dx-agent-&lt;version&gt;-win64.zip</code> instead: before unzipping, right-click it,
+        open <b>Properties</b>, tick <b>Unblock</b> and click OK; then unzip it wherever you like and
+        double-click <code>start-dx-agent.bat</code>.<br>
         <b>Linux (x86_64):</b> unpack <code>dx-agent-&lt;version&gt;-linux-x86_64.tar.gz</code> and run
         <code>./start-dx-agent.sh</code>.<br>
         <b>Mac:</b> unpack <code>dx-agent-&lt;version&gt;-macos.tar.gz</code> and double-click

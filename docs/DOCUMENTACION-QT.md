@@ -1,0 +1,643 @@
+# DX Agent: la ventana de escritorio (beta, #259)
+
+Esta ventana no viene en el paquete normal de DX Agent. En Windows se instala con
+`dx-agent-<versión>-win64-setup.exe`, dejando marcada la parte **Ventana de escritorio (beta)**: el
+acceso **DX Agent** del menú Inicio abre la ventana, y **Panel web de DX Agent** abre el panel en el
+navegador. Sin instalador, viaja en el paquete **`-qt`** de cada release,
+`dx-agent-<versión>-win64-qt.zip`, que es el mismo programa más la ventana y PySide6. Una copia con la
+ventana se actualiza siempre con el paquete `-qt`, y una sin ella con el normal; volver a abrir el
+instalador le pone o le saca la ventana. El manual del programa y del panel web es
+[DOCUMENTACION.md](DOCUMENTACION.md).
+
+El panel web sigue siendo la interfaz completa. Al lado hay una ventana de escritorio en Qt que lo
+muestra sin navegador: es un cliente más del agente, como el teléfono, y lee `/api/v1`.
+
+- **El paquete `-qt` ya trae PySide6.** Para correrla desde el código hace falta instalarlo:
+  `python -m pip install pyside6` (unos 78 MB de bajada). El resto del programa sigue funcionando sin
+  él; nada lo importa salvo esta ventana.
+- **No hace falta prender la API ni crear un token.** Si PySide6 está instalado, DX Agent le hace a la
+  ventana un token propio al arrancar (se llama `DX Agent window`) y lo guarda cifrado en
+  `data/desktop.secret`; la API de otros programas sigue apagada y ese token solo entra desde esta PC.
+  Si instalaste PySide6 con DX Agent abierto, reinicialo una vez.
+- En el paquete `-qt`, doble clic en **`start-dx-agent-window.bat`** (`create-shortcut.bat` le arma
+  además un acceso directo con el ícono, "DX Agent window"); desde el código,
+  `python -m dxagent.qt`. Encuentra sola el puerto y el token en tu carpeta de DX Agent, y si DX Agent
+  no está corriendo lo arranca primero (#359): en segundo plano y sin abrir el navegador, con un aviso
+  de "Arrancando DX Agent…" mientras lo espera, hasta un minuto. Si no contesta, la ventana lo dice y
+  dice dónde está su log (`data/dx-agent.log`). El agente sigue corriendo cuando cerrás la ventana,
+  como cuando lo arranca `start-dx-agent.bat`, y lo para el botón Parar del panel. Si DX Agent está
+  corriendo pero arrancó sin la ventana (un paquete normal, o antes de instalar PySide6), no hay token
+  para ella: la ventana pregunta si lo arranca de nuevo desde su carpeta, y si decís que sí lo para
+  como Parar y lo arranca con la ventana.
+  `--profile` y `--config` la apuntan a otra carpeta, `--url` y `--token` a un agente en otra
+  máquina (ahí sí hace falta la API prendida y un token de Configuración → API), y `--theme` y
+  `--lang` eligen el tema y el idioma.
+
+Lo que ya tiene: la lista de alertas con sus columnas y el texto de qué te falta, la ficha de la
+estación con la grilla banda × modo (con el desglose por modo de la #243), el encabezado con tu log
+y el clima espacial, y la barra de estado. Los paneles se acoplan, se apilan, se flotan y se cierran,
+y hay cuatro diseños guardados por actividad (Concurso, DXpedición, Mapa, Escucha). Se cambian desde
+el menú **Diseños**: cada uno muestra y esconde paneles, y el que elijas queda al cerrar la ventana.
+**Concurso** es el diseño con el que abre, no una vista aparte.
+
+La ventana tiene el aspecto **Transceptor** del panel (#331), y no hay otro: las esquinas son rectas,
+los temas son los doce del panel más *auto*, y el color es para el dato (la banda, el modo, el
+aviso). Las letras también son las del panel: la de lectura para la frecuencia y el indicativo, la de
+los rótulos para los nombres de los campos, las teclas y los encabezados, y una monoespaciada de
+trabajo para el resto. El frente tiene la estación a la izquierda, la radio en el medio y el reloj
+con el clima a la derecha, con los seis accesos del panel arriba de todo; debajo va la tira.
+
+A la derecha del encabezado, después del reloj, están los accesos directos del panel: **Acerca de**,
+**Configuración**, **Idioma**, **Tema**, **Sonido**, **Pantalla completa** (también con F11) y
+**Detener**. Cada clic en el idioma pasa al siguiente (EN, ES, PT, FR, IT); se guarda y la ventana se
+abre de nuevo con él, y `--lang` manda en esa corrida. Los mensajes del agente (una sintonía que no
+salió, un control que la radio no tomó) se muestran en ese idioma, con las mismas traducciones que
+usa el panel. El tema abre la lista de temas con el actual tildado. El sonido prende o apaga el
+pitido de las alertas importantes, y suena una vez al prenderlo.
+Detener pregunta antes, como en el panel.
+
+**Acerca de** abre la misma ventana que el panel: la marca, la versión y el autor con su enlace a
+QRZ.com, la descripción de DX Agent, los colaboradores con su rol, los aportantes, las formas de
+apoyarlo (Ko-fi, PayPal, Cafecito con la nota de cripto y Wise), los enlaces de ayuda al sitio en tu
+idioma, al manual, a los reportes y a las discusiones, y la licencia. Si hay novedades de la versión
+en curso, aparece el botón **Novedades de esta versión**. Se cierra con la cruz de arriba a la derecha
+o con Escape.
+
+Con más de un indicativo tuyo, el nombre del encabezado pasa a ser un selector. El botón muestra el
+indicativo que siguen las alertas, el DXCC y el WAZ (o **Todos** cuando los siguen todos) y abre la lista
+con cada uno y la opción de todos juntos, con el actual tildado. Elegir otro lo cambia en el agente sin
+reiniciar, también en el panel; la lista y la ficha de la estación siguen al nuevo, y el formulario del
+QSO guarda con ese indicativo. Si el agente rechaza el cambio, el botón queda como estaba y la barra de
+estado dice por qué. Con un solo indicativo no hay nada que elegir y se ve el nombre solo.
+
+La hora está en el centro del encabezado, dibujada como un display de siete segmentos. Un clic en ella
+(o Enter, con el foco en el reloj) la pasa de la hora local de la PC a UTC y de vuelta. Una etiqueta
+chica dice cuál se ve, LOC o UTC, y la ventana recuerda la elección entre aperturas. Arranca en hora
+local, y la barra de estado de abajo sigue mostrando UTC.
+
+Debajo del frente, separada por una raya fina, va la tira. A la izquierda está la última alerta que
+te avisa, con lo que es y dónde, el indicativo (un clic lleva a su fila en la lista), el botón
+**Sintonizar** donde hay radio, una flecha con la cuenta de las alertas que pasaron por la tira y una
+cruz que la silencia cinco minutos. La flecha abre debajo de la tira las últimas 20 alertas, de la más
+nueva a la más vieja y cada una una vez: hora, indicativo, el código de tres letras en el color de su
+alerta, país, kHz y modo, con **Sintonizar** donde hay radio. Un clic en una fila lleva a su fila en la
+lista, como el indicativo de la tira; Escape o un clic afuera la cierran, y Escape devuelve el foco a
+la flecha. Mientras está abierta, la lista se rearma como mucho una vez por segundo si entran alertas.
+En silencio, la tira dice hasta qué hora UTC y ofrece **Mostrar ahora**: lo que entra en ese rato va a
+la lista, **Mostrar ahora** corta el silencio, y al terminar la tira muestra la última alerta que
+entró. A la tira llegan las de prioridad 1 y 2, las aperturas de VHF y las de la prioridad del nivel
+de avisos cuando es mayor, sin las repetidas.
+
+A la derecha, cada fuente con su punto (verde si está en línea, ámbar si conecta, rojo si cayó,
+gris si está apagada) y su cuenta de spots. Un clic en una fuente filtra la lista por ella y otro clic
+la saca, como en el panel; el nombre del estado solo aparece cuando algo anda mal. El clima espacial
+ya no va en la tira: está en su recuadro del frente, al lado del reloj, con SFI, SN, A y K en cuatro
+columnas, A y K con el color de su estado y un `—` cuando el dato es viejo. Con K 5 o más el borde se
+pone rojo.
+
+La flecha del extremo derecho de la tira pliega las fuentes a un solo óvalo con un punto por cada una
+(y un anillo en la elegida). Un clic en el óvalo las abre de nuevo, y la ventana recuerda cómo la
+dejaste.
+
+Un clic en el recuadro del clima, o Enter con el foco, abre su tarjeta: los valores en palabras, el
+pronóstico de hoy, las escalas G, R y S con lo que significa cada una y su nivel de ahora, los
+umbrales de SFI, K y A con los que se eligen los colores, y las últimas horas de cada índice en una
+línea, con su último valor y su rango. La primera línea se pone verde cuando todo está en el rango
+bueno y no hay ninguna escala encendida. Todo sale del estado del agente; si todavía no hay datos, la
+barra de estado lo dice en vez de abrir una tarjeta vacía.
+
+Después de una actualización, la primera vez que la ventana se abre en la versión nueva aparece
+**Novedades de DX Agent**, con las notas del release en el idioma de la ventana (las inglesas cuando
+no hay propias), el enlace al release completo y la tecla para cerrarlas. Sale una sola vez por
+versión, y el menú **Acerca de → Novedades de esta versión** las vuelve a abrir cuando quieras. Si el
+agente no puede traerlas, el cuadro lo dice en vez de quedar vacío.
+
+En un perfil que nunca respondió, la tira muestra la pregunta del ping anónimo del panel, con **Sí,
+mandarlo** y **No, gracias**. Hasta que no contestás no sale nada, y la respuesta queda guardada del
+lado del agente, así que la pregunta no vuelve ni acá ni en el panel.
+
+Un clic en una fila elige la estación: la ficha, el mapa, el log y el formulario del QSO van a ella,
+con su frecuencia y su modo, y la radio no se mueve. Para sintonizar está la frecuencia de la fila,
+con radio configurada: al apretarla la radio va ahí. La de la fila elegida se alcanza con Tab y se
+aprieta con Enter; el botón **Sintonizar** de la ficha hace lo mismo.
+
+Las acciones de la lista son las del panel. Con el puntero sobre una fila aparece el **ancla** de la
+derecha: la fija arriba, y no sale por antigüedad ni al limpiar la lista hasta que la trabajes en esa
+banda o la desfijes. El ancla responde al toque, y si el agente la rechaza vuelve a como estaba. El
+clic derecho en una fila ofrece **Quitar de la lista**, **No avisar más por este indicativo** (o
+**Volver a avisar**) y **Agregar a seguimiento**. La estrella de la esquina de la ficha de la
+estación hace lo mismo con el seguimiento; un indicativo que ya cubre un patrón como `VP8*` muestra la
+estrella llena y sin acción, porque ese patrón se cambia en Ajustes. **Limpiar lista** está en la
+barra de la lista, arriba de la tabla y a la derecha de las vistas, con el conteo de estaciones al
+lado; pide confirmación y deja las filas fijadas. Para el teclado, el menú **Lista** trae las mismas
+acciones sobre la alerta elegida, y Limpiar lista.
+
+Los encabezados de la lista ordenan, como en el panel: un clic ordena por esa columna, otro la invierte y
+un tercero vuelve a lo más nuevo arriba. La flecha marca la columna elegida (UTC muestra ▼ mientras va lo
+más nuevo arriba). Una fila que no tiene nada en esa columna queda al final en los dos sentidos, las que
+empatan siguen con lo más nuevo arriba y las fijadas se quedan arriba de todo. La ventana recuerda el
+orden entre aperturas. Ordenada por kHz, cada banda abre con su propia línea, con el color y el nombre de
+la banda, como en el panel: las estaciones de una banda quedan juntas y se ve dónde termina una sin leer la
+columna. Ahí las fijadas no suben: cada una se queda en su banda, en el lugar que le toca por frecuencia.
+
+La lista tiene además las tres últimas columnas del panel: **VOACAP** (la chance de un QSO esta hora en la
+banda de la fila, para el modo de la fila; un guion cuando VOACAP no da número a esa distancia, la marca LP
+cuando el paso largo es el mejor y «aire» cuando receptores cerca tuyo escucharon esa zona), **Cerca tuyo**
+(la marca del camino, los kilómetros hasta el receptor más cercano que la escuchó y su SNR) y **Escuchado
+por** (quién la spoteó y, con ×N, cuántos skimmers a la vez). Cada celda explica el número en su tooltip, como
+en el panel, y las tres ordenan. Los datos salen de `/api/v1/reach`: la ventana lo pide para las alertas más
+nuevas cuando aparece una estación que no tiene y cada 20 segundos, y solo si hay una columna que lo muestre
+(o un orden por ellas). Las diez columnas entran de una: la del aviso y la del país se pliegan en otras dos,
+como en el panel. El código de lo que te falta va en la caja de la columna **Qué te falta** y el país va
+abajo del indicativo, en la misma celda. Un clic derecho en cualquier encabezado abre el menú de **Columnas**,
+con una casilla por columna (el indicativo siempre se muestra, **Mostrar todas** las trae de vuelta) y se
+recuerda entre aperturas.
+
+Los filtros son teclas. La banda, el modo y el continente van cada uno en su tecla, con la cuenta de
+estaciones que mostraría y una barra de 4 px al pie, del color del suyo y tan larga como su parte de
+la actividad del grupo (una estación sola ya se ve). La tecla elegida lleva el borde de su color sobre
+el tinte del acento. **Te falta** es una fila de códigos, como en el panel: `ATN` sobre el acento,
+`DXF` sobre el verde, y los demás con el borde del color que les toca, lleno, cortado o punteado
+según el caso; el nombre entero está en el globo, y cuando hay uno elegido los otros se ven tenues y
+tachados.
+
+Debajo, en la fila que abre **Más filtros**, hay más: los **continentes** (cualquiera de los elegidos),
+**Ocultar confirmados** (saca las
+estaciones cuya entidad ya tenés confirmada en esa banda y modo; un grid o prefijo nuevo, o un país o zona
+del Marathon que te falta, se queda) y **Solo LoTW** (los que subieron en los últimos 12 meses y todas las
+DXpediciones). Tu propio indicativo y las aperturas de VHF pasan siempre por estos tres. **Limpiar filtros**
+los limpia, y lo que Configuración esconde (continente, ocultar confirmados, LoTW) también se esconde acá.
+La tecla **Más filtros** dice cuántos de los suyos están puestos y prende su LED cuando hay alguno, así
+que uno elegido ahí no se olvida con la fila cerrada; otro clic la cierra.
+Tres filtros más los aplica el agente: **Solo cerca tuyo** (las estaciones que oyó alguien cerca, filas de
+spots incluidas), **Actividad** (un menú con cualquier activación o un programa: POTA, SOTA, IOTA, WWFF...,
+que suma los otros spots de esas activaciones) y **Solo este indicativo**, que se pide con el botón de la
+ficha de la estación o desde el menú de la fila, y se saca con la cruz de su chip. Estos no llevan cuenta,
+Configuración puede esconder los dos primeros y **Limpiar filtros** los limpia. La ventana le nombra al agente
+todos sus filtros en cada pedido, así que los chips que hayas dejado en el panel del navegador no se cuelan
+en esta lista. Los filtros se recuerdan entre aperturas: los tipos, las bandas, los modos, los continentes,
+Ocultar confirmados, Solo LoTW, Solo cerca tuyo y la actividad. La búsqueda y Solo este indicativo no, porque
+son lo que estás mirando ahora, y una lista que abre filtrada por la búsqueda de ayer parece una lista a la
+que le faltan alertas. Un filtro cuyo control esconde Configuración no vuelve prendido.
+
+Los filtros también se pliegan, como en el panel. La flecha de la izquierda, al lado de la palabra
+**Filtros**, esconde los chips y deja una sola línea que dice lo elegido, por ejemplo «Filtros 40m, 20m;
+CW; EU», con el tinte del acento mientras haya algún filtro puesto. La búsqueda, el chip del indicativo
+y **Limpiar filtros** se quedan a la vista. La ventana recuerda si los
+dejaste plegados.
+
+El menú **Lista** tiene **Sonido: sí/no**, apagado al principio y recordado entre aperturas. Con el sonido
+prendido, una alerta que entra y que la lista muestra pita, como en el panel: tres pitidos para un ATNO y
+dos para las demás importantes (prioridad 2); de la 3 para abajo no pita, ni una alerta que DX Agent ya
+avisó antes de arrancar de nuevo. Si entran varias juntas suena un solo pitido, el de la más fuerte, y lo
+que ya estaba en la lista al abrir la ventana, o cuando cambia la búsqueda, no suena.
+
+Cuando sale una versión nueva, el aviso aparece en la barra de estado, al pie de la ventana, y no en
+el encabezado. Es el mismo del panel pero sin fondo de color: **Versión nueva**
+con un enlace a su página, **Bajando la…** mientras el agente la descarga y la verifica, y **lista**
+con el botón **Instalar**. Instalar pregunta primero, porque DX Agent se reinicia, y solo anda desde la
+PC donde corre el agente. La cruz esconde una versión que todavía no está lista hasta que salga otra, y
+en una lista dice "después" hasta que abras la ventana de nuevo. Después de instalar, la ventana sigue
+con su código viejo hasta que la cierres y la abras otra vez.
+
+El menú **Archivo** tiene dos salidas distintas. **Cerrar la ventana** (Ctrl+Q) cierra solo la ventana:
+DX Agent sigue corriendo atrás, con la radio, los spots y el panel en el navegador. **Salir de DX Agent**
+pregunta primero, igual que **Detener** en el panel, apaga el programa y cierra la ventana; solo anda
+desde la PC donde corre el agente, y desde otra la ventana queda abierta y la barra de estado dice por
+qué. Junto a la versión, la marca **beta** avisa que esta ventana todavía no tiene todo lo del panel; un
+clic en ella (o **Abrir el panel en el navegador**, en Archivo) abre el panel.
+
+La estación no es un solo panel: la **Estación** (el indicativo, el país y lo que tenés), la **Grilla**
+de bandas y modos y **Este indicativo** (lo que ese indicativo ya tiene) son tres paneles, cada uno
+para llevar a donde quieras. La grilla se dibuja según el ancho que tenga, así que en un panel angosto
+entran todas las bandas en vez de cortarse, y el globo de cada celda dice qué QSOs la hicieron. Las
+celdas que la estación ocupó en los últimos quince minutos llevan un anillo: toma el color de la
+chance de VOACAP en esa banda y ese modo (verde desde el 50 %, amarillo desde el 10 %), y si no hay
+número queda punteado, para que no se lea como un nivel. El anillo del último spot late. Con
+radio configurada, la Estación tiene su botón **Sintonizar**.
+
+La ficha tiene el indicativo en la tipografía de lectura, con la estrella del seguimiento al lado;
+abajo el país, la línea del DXCC, el continente, la zona CQ y la ITU, y los badges cuadrados del rango
+en el Most Wanted y del estado (**ATNO**, trabajado y confirmado, o trabajado sin confirmar), cada uno
+con el borde del color que le toca. Entre los badges y la raya están los **rumbos** desde tu QTH: el
+paso corto en el acento y el paso largo en su naranja, cada uno con su brújula, los grados y la
+distancia. Salen del locator de la alerta, si lo tiene; si no, de la grilla que la estación dijo en el
+aire; y si no hay ninguna de las dos, del centro del país, y la ficha lo aclara. Sin tu grilla en
+Configuración no hay rumbos que mostrar. Cierra con una raya y sus botones: **Sintonizar** a lo ancho,
+como la tecla principal del panel, con **Spotear** al lado, y **Ver solo este indicativo** debajo, con
+los enlaces a **QRZ.com**, **HamQTH** y **DXWatch** de ese indicativo a su derecha, que abren en el
+navegador del escritorio.
+
+**Spotear** abre una línea en la misma ficha, con la frecuencia ya puesta (la de la alerta, o la de la
+radio si la alerta no trae), el comentario de hasta treinta caracteres y la tecla de publicar; antes de
+mandarlo pregunta, porque el spot lo ve todo el que esté conectado al cluster. Sin cluster conectado la
+tecla queda apagada y el globo dice a dónde ir a configurarlo.
+
+El que se llama
+Mapa además abre el mapa en el medio. Los colores y
+los textos no se copian: se leen de `static/app.css` y de `static/i18n/`, así que los trece temas del
+panel y los cinco idiomas valen también acá. El tema que elijas en **Ver → Tema** se recuerda para la
+próxima vez; `--theme` en la línea de comandos manda para esa corrida.
+
+Otros dos paneles completan la ficha, en pestañas junto a la Grilla: **Propagación** y **Quién la oye**.
+Propagación es la grilla de VOACAP para las próximas 24 horas UTC: una fila por banda (las que usás, según
+Configuración), una celda por hora y, en cada una, la chance de un QSO en los dos sentidos con el modo que
+elijas (CW, SSB, FT8, FT4, RTTY; al principio, el de la fila elegida). La hora actual lleva borde, la banda
+del camino va en negrita, una esquina marcada quiere decir que esa hora anda mejor por paso largo, y un
+cuadro vacío es una banda para la que VOACAP no da número a esa distancia. El globo de cada celda trae la
+chance, el SNR que se necesita y el que hay, la MUF y el rumbo. Abajo dice con qué se calculó (tu potencia,
+antena y ruido, y el SSN) y qué ionosondas la corrigieron. Las 24 horas se piden una vez por estación y
+hora: elegir la misma otra vez en los diez minutos siguientes no vuelve a pedirlas, y el panel que no está a
+la vista no las pide. **Quién la oye** dice, en la banda del camino, si la estación se escuchó cerca tuyo
+(RBN, cluster, WSJT-X), en qué otras bandas sí, y lista los receptores del más cercano al más lejano. Con
+**Consultar PSKReporter** pedís los receptores de FT8 y FT4 (el agente permite una consulta cada cinco
+minutos); con PSKReporter en vivo no hace falta el botón: el panel dice desde cuándo se sigue la estación y
+cuántos receptores van. Todavía falta la caja de cuánto acertó VOACAP.
+
+Los **Ajustes** se editan en la ventana (Archivo → Configuración, o Ctrl+,), con las nueve pestañas
+de la página del panel: Estación, Log, LoTW, Alertas, Propagación, Marathon, Fuentes de spots, Radio
+y Otros. Adentro hay lo mismo que en el navegador: la estación y tus otros indicativos con su log; el log, de dónde sale, los backups y su carpeta, TQSL con sus ubicaciones,
+Club Log, las claves del logbook de QRZ, los callbooks y Super Check Partial; lo que alerta —los
+tipos, las actividades, las bandas, los modos y cada modo por separado—, la lista de seguimiento y la
+de ignorar, la espera, lo que se queda en la lista, «cerca tuyo» y los pop-ups, más Telegram; la
+propagación con la antena y su ganancia banda por banda, VHF con APRS y las ventanas; el Marathon; el
+cluster, el RBN y PSKReporter; las dos radios, el CW con WinKey con sus mensajes y sus teclas, y el
+keyer externo; y las DXpeditions, la interfaz, la telemetría y la API.
+
+En la pestaña Log está también **Otra copia de DX Agent**, igual que en el panel: la carpeta compartida
+con sus minutos y **Sincronizar ahora**, la dirección de la otra PC con su token y **Probar**, y debajo
+cómo fue la última vuelta de cada camino y la dirección con la que la otra PC puede llamar a esta. Cómo
+se arma y qué tener en cuenta está en el manual del programa, en «Dos copias de DX Agent con el mismo
+log».
+
+Van con eso las acciones de la página: **Probar** las rutas del ADIF, el ingreso de LoTW, un mensaje
+de Telegram, una clave de QRZ y el puerto del WinKey; **Actualizar ahora** Super Check Partial;
+**Importar** un ADIF; **Back up now**; y crear o revocar los tokens de la API, que muestra su texto
+una sola vez y lo deja en el portapapeles. **Buscar…** abre el diálogo de archivos de Windows, el de
+la PC donde corre el agente.
+
+Se guardan en `config.toml` con la validación del agente y el mismo cuerpo que manda la página, y lo
+que la ventana no muestra de una sección queda como está en el archivo. Esas rutas de `/api/v1`
+contestan solo desde la PC donde corre el agente.
+
+El **formulario de QSO** está en el panel de abajo. Al hacer clic en una alerta se llenan el
+indicativo, la frecuencia y el modo, y los RST siguen al modo; la fecha y la hora (UTC) van con el
+reloj hasta que las escribís. Guarda en el log del agente, el que elegís en Ajustes → Log. La
+respuesta dice qué sumó (una banda nueva, un modo nuevo, un ATNO). Un QSO a medio escribir no se
+pierde al cambiar de tema.
+
+Arriba del formulario hay una línea con la estación, la fecha y la hora UTC con las que se va a
+guardar el QSO: las del formulario si las tiene, y si no las del reloj. Se escribe solo cuando cambia
+lo que dice, una vez por minuto con el reloj.
+
+El dock tiene tres columnas: el formulario, el historial y el CW, y el historial está siempre a la
+vista. Arriba van tus QSO con la estación del formulario: el indicativo, cuántos fueron y cuántos
+confirmados, y las bandas en que la trabajaste, llena la que está confirmada. **Ver en el Log** abre la
+vista Log con ese indicativo en la búsqueda y sin filtros. Debajo va cada QSO con la fecha, la banda,
+el modo, los reportes y dónde está confirmado (LoTW, QSL de papel, eQSL: confirmado, solo enviado o
+nada), con el lápiz para editarlo. Si hay más que la cantidad elegida, «y n más · verlos en el Log»
+lleva al Log, igual que la cabecera. Sin estación en el formulario, el historial dice que escribas o
+elijas un indicativo; si nunca trabajaste esa estación, lo dice con el indicativo. Abajo están los
+últimos QSOs del log: tres por defecto, de 1 a 8 con el selector, y la cantidad se guarda. Con varios
+indicativos, son los del log en el que guarda el formulario.
+
+Mientras escribís el indicativo, **Super Check Partial** muestra debajo de los campos los que
+coinciden, primero los de tu frecuencia, cada uno con su frecuencia y lo que sumaría trabajarlo. El
+resto del único indicativo de tu frecuencia que empieza con lo escrito va tenue en la caja y Tab lo
+toma; Alt+1 a Alt+9 eligen los demás. Si escribiste a mano un indicativo entero que no aparece, dice
+«¿quisiste decir?» con los que están a una letra de distancia, y si no lo vio en ningún lado, lo dice;
+tus propios indicativos se nombran y nunca se ofrecen. Al elegir uno queda el indicativo y arranca el
+QSO.
+
+Con el WinKey prendido, el formulario toma las teclas de la consola del panel: AvPág y RePág en
+cualquiera de las cajas cambian la velocidad, que se ve en la columna del CW al lado del formulario y
+sale cuando dejás de apretar, y F1 a F10 mandan los mensajes. Esc para el WinKey, y una frecuencia
+escrita en el indicativo y Enter sintonizan la radio. **ESM** se prende desde esa misma columna, que
+además dice qué va a hacer Enter en la caja donde está el cursor. Con ESM, Enter sin indicativo manda CQ (F1); con
+indicativo manda el reporte (F2) y te deja en RST recibido con el reporte seleccionado, y ahí Enter
+loguea el QSO y después manda TU (F3); si borraste el RST recibido, manda «?» para que lo repita.
+ESMON y ESMOF escritos en el indicativo lo prenden y lo apagan.
+
+La pestaña **Ventanas** está al lado de la Estación: los países que te faltan, con su puesto en el
+Most Wanted de Club Log, sus 24 horas en una línea de barras con la hora en curso marcada, y cuántas
+horas se escuchó cada uno. Se ordenan por nombre o por ese puesto. Al hacer clic en uno se abre su
+detalle, como en el panel: sus bandas por las 24 horas en una grilla (cuanto más marcada la celda,
+más veces se escuchó cerca tuyo), y debajo la banda con su modo, las veces y su mejor hora, con
+**Volver a la lista**. La ventana le pregunta al agente
+al abrir la pestaña, y después una vez por minuto mientras está a la vista: del lado del agente el
+cálculo es un segundo de conteo.
+
+La radio está en el medio del frente, armada como la bandera del VFO de AetherSDR. En la cabecera
+van la letra del VFO con el color de su slice, el modo y la banda, y a la derecha **SPLIT** y **TX**:
+SPLIT está tenue cuando está apagado y muestra cuánto transmitís más arriba o más abajo cuando está
+prendido, y un clic lo prende o lo apaga; TX se pone en rojo mientras la radio transmite. Abajo va la
+frecuencia, grande, en la tipografía de lectura. La rueda del mouse sobre una cifra la mueve en esa
+cifra (arriba suma), y la frecuencia sale cuando la rueda se detiene, como en el cuadro del panel. Con
+doble clic, o con Enter si tiene el foco, se abre un campo para escribirla en MHz (14.025), kHz
+(14025) o Hz (14025000). Con el teclado, izquierda y derecha eligen la cifra, y arriba y abajo la
+mueven. En split, una línea más chica muestra dónde transmitís, y también se mueve con la rueda. Si la
+radio da el S-metro, va debajo, con su escala hasta S9 y +20, +40 y +60. La ventana sigue los eventos
+`radio` del agente (`/api/v1/events`), así que todo esto se mueve con el dial y no espera a la próxima
+consulta; si la conexión se corta, se reconecta sola.
+
+El panel de la izquierda es la **radio**, que ahora tiene solo sus bandas: veinte teclas, con la de la
+banda en la que está marcada con el borde del acento, y un clic mueve la radio. Con flrig y su
+protección de TX en «block», la radio se muestra pero no se mueve desde acá, igual que en el panel; si
+no hay radio configurada o no contesta, el panel lo dice y no desaparece. Al hacer clic en una alerta
+la radio va al spot, como en el panel.
+
+El **WinKey** vive en el dock **Log, QSO y CW**, en una columna al lado del formulario, donde lo tiene
+el panel. Su cabecera lleva **−** y **+** con la velocidad, el botón **ESM** y, al lado, lo que va a
+hacer Enter en el formulario; después sus mensajes y **Parar**. El mensaje que sale se ve debajo: lo
+que el WinKey ya mandó en el color de acento y lo que falta tenue, hasta que termina (o lo que dura a
+esa velocidad, si el WinKey no avisa letra por letra). La ventana sigue los eventos `cw` del agente,
+así que una velocidad o un ESM cambiados desde otro panel se ven acá en el acto.
+
+Debajo de la radio va el panel **Controles**, armado como el RX Controls de AetherSDR. Arriba están
+el modo, el paso de la rueda (**STEP**) y la antena. Después, el filtro de recepción dibujado como en
+la radio, en el color del slice, con los anchos que se usan en ese modo; arrastrando un borde del
+dibujo, o con la rueda sobre él, lo abrís o lo cerrás. Siguen el volumen y el balance, con **Silencio**, el AGC y su umbral, el squelch,
+RIT y XIT con su corrimiento, y NB, NR, ANF y el bloqueo del VFO. Los controles están siempre: lo que
+la radio no deja mover por CAT queda en gris, y el tooltip lo dice. Con TCI (una Flex a través de
+AetherSDR, Thetis o ExpertSDR) se mueve todo menos la antena, y lo que cambiás en el programa aparece
+en el acto. Con Hamlib se mueve lo que la radio declara en su `dump_caps`: un IC-9100 mueve el
+filtro, el volumen, el squelch, el AGC, NB, NR, ANF, el bloqueo y la antena, pero no RIT, XIT, el
+silencio ni el balance. Después de cambiar el filtro por Hamlib, el agente vuelve a leer el ancho:
+si la radio quedó en otro paso, se muestra ese, y si quedó como estaba, avisa `the radio reads … Hz`.
+Pasa con un TS-590 en Hamlib 4.5.4, que acepta el pedido y no lo aplica; la 4.7 ya lo aplica.
+Cada lectura por CAT tarda (de 50 a 650 ms en un IC-9100), así que el agente
+lee esos controles cada 10 segundos y solo mientras el panel está abierto. Un control sale como la
+frecuencia: se ve en el acto y se manda cuando queda quieto, uno por vez, y gana el último. Mientras
+la radio transmite, el agente no toca nada. STEP es lo que mueve la rueda fuera de las cifras de la
+frecuencia, y también Re Pág y Av Pág.
+
+El **bandmap** es un panel propio, y hay uno por radio cuando la configuración tiene dos. Muestra la
+banda de esa radio con los indicativos ordenados por frecuencia, el VFO a la vista y los últimos 30
+minutos detrás. En el borde de ahora van las etiquetas, con los modos digitales agrupados en una por
+modo y tramo («FT8 · 37»), el color de la alerta de la lista y gris para el spot que no generó
+ninguna, cada una con su línea a la frecuencia. Hacia el otro lado queda el rastro: un punto por cada
+estación que se spotea, una diagonal cuando se mueve y una mancha en la frecuencia donde se arma el
+pile-up. El ancho del filtro de recepción se dibuja sobre el VFO, y cuando el comentario del spot dice
+«UP 5» o «UP 5-10», un corchete marca dónde escucha la expedición. La forma del panel decide el
+dibujo: si lo ponés en un costado la frecuencia corre para abajo y el rastro va al costado; si queda
+abajo, la frecuencia corre a lo ancho y el rastro sube. Se puede flotar y dejar en otro monitor, y la
+ventana recuerda dónde quedó. La rueda acerca y aleja, arrastrar mueve por la banda, un clic
+sintoniza la radio de ese panel y el clic derecho abre la ficha de la estación. Con el teclado, las
+flechas recorren las estaciones en el sentido en que se ve la banda, Enter sintoniza la elegida y con
+Mayús van solo por las que generaron una alerta. **Solo la lista** deja las estaciones que la lista
+muestra, y **◎** vuelve al VFO. Se le pregunta al agente cada dos segundos y solo mientras el panel
+está a la vista, nunca por cada spot. Con dos radios, un clic en el encabezado del panel, donde están
+el nombre y la frecuencia de su radio, la hace la activa: la que sigue el formulario del QSO y la que
+sintonizan las frecuencias de la lista.
+
+La **Lista** filtra como el panel: las fichas de arriba son los tipos de alerta (ATNO, DXpedición
+que falta, banda nueva, modo nuevo, banda+momento, seguimiento, su hora), después las bandas y los
+grupos de modo, y el buscador. Lo que está tildado viaja al agente en el mismo pedido que hace el
+panel; sin nada tildado se ve todo, y **Limpiar filtros** los saca todos. El buscador espera una
+pausa antes de preguntar.
+
+En **Mapa**, la casilla **Admin-1** de la barra muestra los límites de provincias, estados y
+regiones al acercar desde 6×. La primera vez que se prende, el agente descarga 21 MB; la capa
+queda guardada durante la sesión y la ventana recuerda si estaba prendida.
+
+En el medio hay cuatro vistas, como el segmento del panel: **Lista**, **Log**, **Expediciones** y
+**Mapa**. El log es una sola tabla dibujada, como la línea de tiempo de Expediciones: una fila por
+QSO con su hora UTC (el año solo cuando no es el actual), el indicativo, la banda, los kHz, el modo,
+el RST, el país, la confirmación y el comentario. La columna **CFM** dice de un vistazo cómo está
+cada QSO en LoTW, en Club Log y en QSL de papel, con los colores del panel, y la leyenda arriba de
+la tabla explica qué significa cada uno; el tooltip de la fila cuenta el QSO entero. El nombre de
+cada columna ordena por ella, el mismo nombre otra vez lo da vuelta, y la columna en uso dice para
+qué lado va; la cabecera queda fija sobre el scroll y mide la tabla, así que nunca se corre. Arriba,
+la cuenta a la izquierda y las herramientas a la derecha se parten en líneas cuando la ventana es
+angosta, y el buscador no lleva ancho fijo: espera una pausa antes de preguntar. Cada página trae
+25 QSOs (se puede pedir 50, 100 o 200, como en el panel) y **Más** agrega la siguiente abajo.
+Mientras llega una página la anterior queda a la vista, y si no hay QSOs, si la búsqueda no
+encuentra ninguno, si los filtros no dejan pasar ninguno o si el agente no contesta, la vista lo
+dice en lugar de quedar en blanco. Al hacer clic en un QSO, su estación queda en la ficha, en el
+formulario y marcada en la propia tabla; con el teclado, arriba y abajo recorren las filas y Enter
+elige. Si usás el logbook propio de DX Agent (y no un archivo ADIF), cada fila muestra la casilla,
+el lápiz para editar el QSO en el formulario de abajo (**Guardar cambios**, **Borrar** y
+**Cancelar**) y la cruz para borrarlo con confirmación, y al guardar o borrar la tabla se actualiza
+sola. Con el logbook propio, arriba de la tabla están los botones de subida y bajada (**Subir a
+LoTW**, **Bajar de LoTW**, **Subir a Club Log**, **Subir a QRZ** y **Bajar de QRZ**), como en el
+panel: cada uno aparece solo si su servicio está configurado (TQSL y la ubicación de estación, el
+email y la contraseña de Club Log, o la clave de QRZ.com del indicativo), y si no está listo queda
+apagado con el motivo en el tooltip. Los de subida dicen cuántos QSOs quedan por mandar; si no hay
+ninguno, avisan en una caja y no llaman al agente, y si hay, piden confirmación con el detalle por
+indicativo (para LoTW, con la ubicación de TQSL). Mientras un trabajo corre, su botón queda apagado
+y debajo aparece una caja con lo que está haciendo, el paso en el que va, una barra y el tiempo
+transcurrido, que se actualiza cada segundo. Al terminar, la caja pasa a verde si salió bien o a
+rojo si falló, con la hora y el error; la que salió bien se va sola al minuto, salvo con el puntero
+encima, y la que falló queda hasta que la cerrás con la ✕. La bajada de LoTW lista los indicativos
+que confirmaron, con su banda y modo, cuántos quedaron afuera y el botón **Verlos en el log**, que
+deja puesto el filtro de la última bajada. Al terminar un trabajo la tabla se vuelve a pedir sola;
+si terminó mientras mirabas otra vista, la barra de estado lo cuenta y el log se actualiza al
+volver. Si el agente no deja arrancar el trabajo, el motivo queda en una caja roja. **Duplicados**
+abre la sección del
+panel en una ventana aparte: los QSOs que el log tiene más de una vez, agrupados por indicativo,
+minuto y banda, con cuántos sobran en cada grupo, el detalle de cada uno y el ✕ para borrar el que
+elijas (queda guardado aparte en el logbook). **Reparar todos** pregunta primero y deja uno de cada
+grupo, el más completo o el que ya está subido, como el panel. **QSL en papel** abre la sección de
+tarjetas: escribís el indicativo de la tarjeta (o el que está elegido en la lista viene puesto) y
+aparecen tus QSOs con él; tildás los que confirma, elegís si fue por buró o directa y el día, y
+**Marcar recibida** o **Marcar enviada** los marca. Si un QSO ya tiene tarjeta de ese lado, el botón
+dice **Guardar cambios** y **Desmarcar** la saca. Después de marcar, el indicativo se limpia para la
+próxima tarjeta, y la tabla del log muestra la tarjeta en su columna. **Exportar ADIF** guarda los
+QSOs que la vista muestra, con su búsqueda y sus filtros y con todos sus campos, del más viejo al más
+nuevo, en el archivo que elijas; si no hay ninguno, lo dice sin abrir la ventana de archivos. El
+archivo lo arma el agente y la ventana lo guarda donde elegís; al terminar, la barra de estado dice
+cuántos QSOs fueron y dónde quedó.
+
+Si esta copia sincroniza con otra, arriba de la tabla hay un botón **Sincronizar copias**, al lado de
+los demás: manda lo tuyo y trae lo de la otra, y mientras corre queda ocupado. Su tooltip dice cuándo
+fue la última vuelta y, si hubo, el error. Cada vuelta que hay algo que contar sale en la barra de
+estado, al pie de la ventana, como «Otra copia: …»; si la vista Log está a la vista y llegaron
+cambios, la tabla se recarga sola. La copia que solo contesta no tiene el botón: cuando le llegan
+cambios lo dice en esa misma barra. El manual del programa lo cuenta en «Dos copias de DX Agent con el
+mismo log».
+
+Los **filtros del log** están en un panel en la columna izquierda, debajo de **Controles** y
+agrupados por tipo como la pestaña Log del panel: **Banda**, **Modo**, **LoTW**, **Club Log**,
+**QSL en papel**, el país nuevo sin confirmar, y el país o prefijo y las fechas. Cada pastilla dice
+cuántos QSO listaría, con los demás filtros como están, y un clic elige uno; otro clic en la misma
+lo saca. **Limpiar filtros** los saca todos. Aparecen con la vista Log y se van con las demás: en la
+lista, el mapa o las expediciones no filtran nada. Si se cierra el panel, queda cerrado hasta volver
+a abrirlo desde **Ver**, incluso después de reiniciar la ventana.
+
+La ventana se acuerda de cómo la dejaste: al cerrarla guarda el tamaño, dónde quedó cada panel
+(movido, flotado, cerrado o tabificado) y el diseño en uso, y al abrirla los repone. **Ver →
+Restablecer ventanas** la vuelve al arreglo con el que abre: Estación y Ventanas a la derecha, el
+formulario del QSO abajo con el bandmap al lado, y Radio, Controles y Filtros del log uno debajo del
+otro a la izquierda (los filtros, cuando la vista es la del log), con el diseño Concurso y el tamaño
+de fábrica. Trae también los paneles que flotan en otra pantalla.
+
+Cada panel flota solo: se pueden apilar en pestañas adentro de la ventana, pero no se arrastra un
+grupo de pestañas entero afuera. Para sacar uno del grupo, tirá de su pestaña hacia afuera de la
+barra, o arrastrá su barra de título. Para volver a acoplarlo, soltalo sobre otro panel: con el
+puntero en la barra de título o en las pestañas de ese panel entra como pestaña, y con el puntero en
+el cuerpo queda arriba, abajo o al lado, según el borde más cercano. Un panel flotante que soltás con la barra de título fuera de la
+pantalla, o que queda en un monitor que desconectaste, vuelve solo a una pantalla con la barra a la
+vista, para que siempre lo puedas agarrar.
+
+Si acomodás los paneles de una forma que no entra en la pantalla (por ejemplo, el bandmap y el
+formulario del QSO apilados en una columna angosta), la barra de estado lo avisa con los píxeles que
+faltan, y **Ver → Restablecer ventanas** los vuelve a acomodar. El bandmap tiene su propia barra de
+desplazamiento cuando le falta alto.
+
+**Expediciones**, entre el log y el mapa, son las DXpediciones del agente en una sola tabla, como la
+línea de tiempo del panel: una fila por expedición, las que están en el aire y las que empiezan en el
+próximo mes juntas, sobre los días desde hace una semana hasta dentro de un mes, con hoy marcado y
+los días siempre a la vista al hacer scroll. La barra lleva el nombre del país y el color de lo que
+tenés de él: ATNO, no confirmado, pocas de tus bandas, casi todas o todas (la cuenta es contra las
+bandas en las que alertás, «5 de 12 bandas»). Una fecha que nadie anunció se desvanece. Las que se
+spotearon en los últimos minutos van primero, con su frecuencia y su modo en una columna propia; al
+hacer clic en una, su indicativo va a la estación y al formulario, y la radio se mueve al apretar la
+frecuencia de una que está en el aire. Arriba se elige el orden (en el aire, estado, Most Wanted o inicio) y
+**Solo las que faltan**, como en el panel. Mientras la vista está abierta le pregunta al agente cada
+minuto, porque cuáles están en el aire cambia minuto a minuto; si no pudo preguntar, lo dice en vez
+de mostrar una tabla vacía.
+
+**Marathon** aparece en la barra mientras seguís el CQ DX Marathon (se activa en Configuración del
+panel web), con tus puntos al lado del nombre, como la pestaña del panel. Arriba dice cuál es (el
+anual o el Sprint), sus fechas, si está en curso y qué modos cuentan, y debajo los países, las zonas
+y los puntos. Después vienen las 40 zonas CQ, con las trabajadas en verde, y los países: los
+trabajados, del más reciente al más viejo y cada uno con el QSO que lo sumó, o los que faltan, con su
+continente. El buscador encuentra un país por el comienzo del prefijo o por cualquier parte del
+nombre. El puntero sobre una zona o un país muestra el QSO que cuenta, y un clic en un país
+trabajado lleva esa estación a la ficha y al formulario. La lista se pide al abrir la vista, y de
+nuevo solo cuando el agente avisa que cambiaron los puntos, el período o los modos; los puntos de la
+barra salen del estado que la ventana ya consulta. Si apagás el Marathon con la vista abierta, la
+vista lo avisa, y la pestaña desaparece cuando pasás a otra vista.
+
+**Referencias** aparece en la barra cuando elegís una **Actividad** en los filtros de la lista, como
+la pestaña del panel: los parques, cumbres, islas y castillos que trabajaste, separados por programa
+(POTA, SOTA, IOTA, WWFF…) y con la cuenta de cada uno. Arriba están las tres cuentas de ese programa
+—trabajadas, confirmadas y por QSL de papel— y las cuatro vistas del panel (todas, confirmadas, por
+QSL y sin confirmar), con el buscador por referencia, nombre o lugar. Cada fila lleva el código, el
+nombre y el lugar, las bandas en las que la trabajaste, el mes del último QSO y una **C** o una **W**,
+como la marca del panel: confirmada (en LoTW o por QSL) o trabajada sin confirmar. El programa que
+abre es el que elegiste en la Actividad, o el que más referencias tiene; se cambia con los botones de
+arriba. Se pide al abrir la vista y cada cinco minutos mientras está a la vista, y el agente contesta
+«no cambió» mientras no registres un QSO, así que la misma lista no viaja de nuevo.
+
+El **mapa** es la última vista: el mundo con los colores del tema (océano, tierra, bordes y grilla
+propios de cada uno) y los spots del momento como puntos del color de su tipo, más grandes los ATNO.
+Los puntos crecen con el tamaño del mapa y, un poco, al acercarlo. Los que el agente ubica en el centro de su país se corren un poco para no taparse, y al pasar el
+puntero dicen que el lugar es aproximado. La rueda acerca, arrastrar mueve, y un doble clic o **Ver el mundo entero** vuelven al
+principio; de cerca aparecen los estados y las provincias. El mapa plano da la vuelta de costado: al
+arrastrarlo pasa la línea de cambio de fecha y sigue, como el del panel, y arriba y abajo frena en
+los polos. El nombre del punto se dibuja cuando importa (el elegido, los ATNO, las DXpediciones) y para
+todos al acercarse, sin encimarse. Arriba, la barra dice cuántos spots hay; si no hay ninguno lo dice,
+y si los contornos no se pudieron traer, también. El cuerpo de 3 MB se pide una sola vez y se guarda:
+al cambiar de tema el mapa se pinta con lo que ya tenía. Al hacer clic en un punto pasa lo mismo que
+al hacer clic en la lista: la estación va a la ficha, al formulario y a la radio. El puntero sobre un
+punto dice indicativo, frecuencia, banda, modo y país, y aclara cuando el lugar es el centro del país
+y no su grilla.
+
+Un clic en tierra, donde no hay ningún spot, elige el país de debajo y lo abre en la ficha de la
+estación, con el nombre, la grilla y el rumbo y la distancia a su centro. Si el punto no cae en
+ningún contorno, como una isla chica o un arrecife, elige la entidad cuyo centro está a menos de 2,2
+grados. Sirve en las dos proyecciones, y un arrastre no elige nada.
+
+Cuando la estación se elige fuera del mapa, desde la lista, el bandmap o WSJT-X, la vista va hasta
+ella por el camino corto si quedó fuera; si ya se ve, no se mueve, y un clic en el mismo mapa nunca
+la mueve. En la azimutal la vista sigue centrada en tu QTH.
+
+Al final de esa barra hay dos botones. **Sin paneles** deja el mapa en toda la ventana, sin los
+paneles ni el encabezado; el mismo botón, o **Esc**, los devuelve como estaban: los paneles cerrados
+siguen cerrados, los flotantes vuelven a flotar y las fuentes quedan plegadas si lo estaban. **Otra
+ventana** abre el mapa en una ventana propia, que se maximiza y se lleva a otro monitor, y guarda su
+tamaño y su lugar para la próxima vez. Es el mismo mapa: pinta lo que la ventana ya tiene y no le pide
+nada nuevo al agente, así que el ritmo de las capas no cambia. Mientras está aparte, la página del
+mapa dice dónde está y tiene el botón para traerlo; cerrar esa ventana hace lo mismo. Si el programa
+se cierra con el mapa aparte, la próxima vez abre así.
+
+Sobre el mundo se ve el lado de noche y el borde entre el día y la noche, la grisalla. La posición del
+sol se calcula con la misma cuenta que usa el panel, así los dos coinciden, y el mapa la rehace cada
+minuto mientras está a la vista, nunca por spot. En los temas oscuros se pintan el tinte y la línea;
+en los claros, solo el tinte, como en el panel.
+
+Arriba del mapa están las capas de diploma, **DXCC**, **WAZ**, **ITU**, **WAS** y **Grillas**, y se ve
+una por vez: un clic la prende, otro la apaga, y la que dejaste prendida vuelve la próxima vez que
+abras la ventana. Cada entidad, zona, estado o cuadrado trabajado se pinta con los tres colores del
+panel (confirmado, trabajado y sin trabajar), y a la derecha de la leyenda va la cuenta del diploma,
+por ejemplo «2 confirmadas · 3 trabajadas · de 340». Debajo de los botones, dos menús eligen qué cuenta,
+como la barra de diplomas del panel, y cada diploma recuerda los suyos:
+
+- **DXCC:** Mixto, Fonía, CW, Digi, Satélite y Challenge.
+- **WAZ:** sus modos, Satélite, EME y 5BWAZ, cada uno desde su propia fecha.
+- **ITU:** sus modos y las clases por banda (Classic, 5BWITUZ, WARC y 160 m).
+- **WAS y Grillas:** por modo.
+
+En una vista por banda, «todas las bandas» toma la banda de la lista cuando hay una sola elegida, y en
+Mixto pasa lo mismo con el modo. Los diplomas por banda (Challenge, 5BWAZ y las clases de ITU) pintan
+cada forma con una escala que va del color de la tierra al de confirmado, según cuántas bandas tiene
+confirmadas, y la cuenta dice la clase que alcanzaste y cuánto falta para la siguiente. El tooltip de la
+cuenta tiene el detalle por banda. Si esa capa no tiene nada trabajado, o si no se pudo traer, una línea
+lo dice y el mapa sigue andando. Las formas se arman en el hilo de trabajo, con los contornos que el
+mapa ya tenía.
+
+Al lado de **Admin-1**, el menú de zonas muestra las líneas y los números de las zonas **CQ** o **ITU**
+con cualquier capa, o sin ninguna. Con **WAZ** o **ITU** prendido van las zonas de ese diploma: el menú
+las muestra y no se puede cambiar hasta que apagues el diploma. Las líneas vienen con los contornos del mapa, así que
+prenderlas no le pide nada al agente.
+
+La leyenda, entre la barra y el mapa, dice qué significa cada cosa dibujada: los colores del diploma (o
+su escala), los puntos de las alertas, tus referencias, APRS, los receptores que te escuchan, tu QTH y la
+noche. Cada parte aparece solo mientras lo que explica está en el mapa. La flechita de la izquierda la
+pliega y deja solo la palabra «Leyenda», y la próxima vez abre plegada.
+
+Con **Grillas** prendida, los cuadrados que se están escuchando en este momento se dibujan encima del
+diploma: uno nuevo en su banda va de un color y el que ya está en la lista, de otro. El puntero sobre
+un cuadrado lo marca con un borde y muestra la tarjeta del panel: el cuadrado y la vista elegida, su
+estado, tus bandas con sus modos (con ✓ los confirmados) y las estaciones en el aire en ese cuadrado,
+hasta ocho y después «+N más». La tarjeta se arma solo cuando cambia el cuadrado, se ubica junto al
+puntero sin salirse del mapa, y en la vista Satélite no lista estaciones. **Te escuchan** no
+tiene botón: aparece con el filtro **Te escuchan** de la lista y dibuja a los receptores que oyeron tus
+llamadas desde tu QTH, uno por indicativo, el más nuevo primero y apagándose con la edad hasta el 40 %
+al final de la ventana. Con más de 25 receptores no se dibujan los nombres hasta que acercás.
+
+Al lado de las capas hay un selector de **Referencias**: ninguna, los parques (POTA), las cumbres
+(SOTA) o las dos. Cada una que trabajaste va como un punto o un triángulo, verde si está confirmada y
+ámbar si solo trabajada, y el puntero dice su código, su nombre y en qué quedó. Se piden al prender la
+capa y cada cinco minutos, solo con el mapa a la vista, y el agente contesta «no cambió» mientras no
+registres un QSO.
+
+Con APRS prendido en Ajustes aparece otro selector, **APRS** o **APRS + móviles**: las estaciones
+cerca tuyo (iGates, digipeaters y fijas, y los móviles si los pedís) y los enlaces RF directos de los
+últimos minutos, cada uno con el color de su distancia. Un día normal son líneas cortas y apagadas; en
+una apertura aparecen las largas, más claras y más gruesas. El puntero sobre una estación dice su
+indicativo, qué es y su nota, y sobre un enlace, las dos puntas, los kilómetros y las recepciones. Se
+pide cada 15 segundos con el mapa a la vista, nunca por paquete.
+
+El selector de proyección elige entre **Rectangular** y **Azimutal**. La azimutal es la del panel:
+el mundo entero centrado en tu QTH, con el norte arriba. El rumbo a una estación es el ángulo y la
+distancia es el radio, así que el camino corto es una recta desde el centro, y el borde del disco es
+tu antípoda. Hay un círculo cada 2.500 km (con la distancia escrita cada 5.000) y un rayo cada 30
+grados de rumbo, con N, E, S y O alrededor. Con el puntero sobre el disco, una línea de puntos sale
+de tu QTH y al lado dice el rumbo y los kilómetros hasta ese punto. Necesita tu grilla, y el selector
+lo dice cuando no la tiene. Las capas, la noche, las referencias, el APRS, las grillas en vivo, las
+provincias y los receptores se pintan igual: cada vez que cambiás de proyección se vuelven a cortar
+en el hilo de trabajo, sin pedirle nada al agente.
+
+La noche y la línea gris se pintan como en el panel: el lado oscuro con su borde, y se rearman cada
+minuto. En la azimutal la noche es el círculo a 90 grados del sol, y cuando tu QTH está de día rodea
+el borde del disco.
+
+Sobre el mapa van los nombres, como en el panel: el prefijo de cada país, en gris apagado y solo
+donde el país tiene lugar para escribirlo (al acercarte aparecen los chicos), los números de las zonas
+CQ o ITU que estén dibujadas y, con WAS prendido, los códigos de los estados. Sobre los colores del
+diploma DXCC los prefijos van sólidos y con un halo, porque el gris se pierde. Ningún nombre se escribe
+encima de otro: el del país más grande gana y el otro espera a que te acerques. Se arman con el mundo y
+con la capa, nunca por spot, y la cuenta de cuáles entran se guarda mientras el mapa no se mueva.
+
+Al elegir una estación, el mapa dibuja el camino corto desde tu QTH a su marca: el círculo máximo en
+línea de puntos de color de acento, que en la azimutal es una recta desde el centro. Arriba a la
+izquierda van el indicativo, el rumbo del paso corto, el del paso largo y la distancia, como la caja
+del panel al lado de la barra de diplomas. Alcanza también a una estación que no está en la lista
+(escrita a mano, o vista en WSJT-X), con el lugar que le da su ficha.
+
+Ninguna de las tres cosas se pide por spot. Con el mapa a la vista, los cuadrados se piden cada 15
+segundos, los receptores cada 10 y el diploma de la capa prendida cada 5 minutos, y el agente contesta
+«no cambió» mientras no registres un QSO. Con otra vista adelante no se pide nada, y si el mundo no se
+abrió todavía, tampoco.
