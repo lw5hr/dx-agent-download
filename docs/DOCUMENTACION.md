@@ -13,7 +13,7 @@ Responde tres preguntas en tiempo real:
 - **¿Me falta esta estación en el log?** Un país nuevo (ATNO), una banda nueva, un
   modo nuevo o un indicativo de tu lista de seguimiento.
 - **¿Es una DXpedición activa y realmente la necesito?** Sigue las listas de
-  DXpediciones de NG3K, 425 DX News y Club Log e indica si trabajarla suma algo nuevo, te da una
+  DXpediciones de NG3K, 425 DX News, Club Log y DXQSL e indica si trabajarla suma algo nuevo, te da una
   confirmación que falta o no suma nada.
 - **¿Voy a obtener la confirmación?** Muestra si la estación sube sus QSOs a LoTW y
   puede descargar tus propias confirmaciones de LoTW.
@@ -1139,7 +1139,10 @@ bandas en las que se lo está escuchando ahora, la chance de esta hora según VO
   seguimiento o lo saca, y queda **★** mientras está ahí. Se guarda en `config.toml` y vale al
   instante, sin reiniciar. Si el indicativo entra por un comodín como `VP8*`, el tooltip dice
   «En seguimiento (VP8*)» y la estrella no lo saca: los comodines se editan en Configuración.
-  La pestaña DXpediciones tiene la misma estrella en cada tarjeta.
+  La pestaña DXpediciones tiene la misma estrella en cada tarjeta. Las alertas de ese indicativo
+  que ya están en la lista pasan a WATCHLIST en el momento, sin esperar otro spot, si todavía te
+  falta en esa banda y modo; al sacar la estrella pierden la marca, y la que estaba solo por el
+  seguimiento sale de la lista.
 - **Spotear** publica un spot de la estación en el DX cluster al que está conectado DX Agent
   (Configuración → Fuentes de spots), con tu indicativo: `DX 14025.0 3Y0K up 2`. Abre un
   formulario chico con la frecuencia de su último spot, que podés cambiar, y un comentario de
@@ -2112,17 +2115,19 @@ no la confirma. Una alerta sin ningún motivo queda como **TRABAJADO** (en gris)
 
 ### De dónde salen las DXpediciones
 
-Se unen tres fuentes públicas por indicativo (se eligen en Configuración →
-**Fuentes de DXpediciones**; las tres vienen activadas):
+Se unen cuatro fuentes públicas por indicativo (se eligen en Configuración →
+**Fuentes de DXpediciones**). En una configuración nueva vienen las cuatro activadas; si la tuya
+es de antes, DXQSL se activa ahí:
 
 | Fuente | Qué aporta |
 |--------|------------|
 | **NG3K ADXO** | El calendario más conocido de operaciones anunciadas, con fechas, ruta de QSL y notas |
 | **425 DX News** | El calendario del boletín semanal italiano: muchas operaciones que NG3K todavía no lista. Quedan afuera los indicativos especiales y de aniversario |
 | **Club Log** | Las expediciones que están subiendo su log a Club Log ahora (un log actualizado en los últimos 3 días cuenta como en el aire), el link para buscar tus QSOs en el log y pedir la QSL por OQRS, y el puesto en el **Most Wanted** de DXCC |
+| **DXQSL** | El calendario DX de dxqsl.com, que se actualiza cada pocas horas: suele tener operaciones cortas o recién anunciadas que las otras todavía no listan, con la ruta de QSL, las bandas, los modos y el link a su nota. Quedan afuera los indicativos especiales y de aniversario |
 
 Si el mismo indicativo está en más de una fuente, la ruta de QSL y las notas salen primero de
-NG3K y después de 425 DX News, y la operación dura hasta la última fecha que dé cualquiera de
+NG3K, después de 425 DX News y por último de DXQSL, y la operación dura hasta la última fecha que dé cualquiera de
 ellas: si el boletín la anuncia para octubre y después para noviembre, o la extiende, sigue
 avisando hasta el final. Club Log suma su link y, como sus fechas son QSOs reales, puede
 estirar las fechas. El mismo indicativo en dos viajes distintos (ahora y el año que viene, o
@@ -2163,7 +2168,7 @@ Solo consulta cuando abrís esa estación y guarda la respuesta 10 minutos; dice
 Si recién los trabajaste, **↻ Actualizar** vuelve a consultar Club Log en el momento, y tu QSO
 aparece ahí cuando lo suben.
 Muchas DXpediciones no usan Club Log: en ese
-caso muestra las direcciones web de su anuncio (NG3K, 425 DX News), donde suele estar su
+caso muestra las direcciones web de su anuncio (NG3K, 425 DX News, DXQSL), donde suele estar su
 propio buscador de log u OQRS.
 
 **En vivo.** Con cualquier estación que esté transmitiendo en vivo en Club Log, aunque no sea una
@@ -2939,7 +2944,7 @@ Todo lo de la página de configuración se guarda en `config.toml`, en tu carpet
 | logbook     | `copies_minutes`            | `5`                                               | Cada cuántos minutos se lee y se escribe esa carpeta, de 1 a 1440. Un cambio tuyo sale al minuto de hacerlo |
 | logbook     | `copies_url`                | `""`                                              | La dirección de la otra copia, para sincronizar directo por la red, por ejemplo `http://192.168.1.20:8073`; vacía = apagado |
 | dxpeditions | `refresh_hours`             | `6`                                               | Cada cuánto releer las fuentes de DXpediciones |
-| dxpeditions | `sources`                   | `["ng3k", "425dxn", "clublog"]`         | Dónde buscar DXpediciones: NG3K ADXO, 425 DX News, Club Log |
+| dxpeditions | `sources`                   | `["ng3k", "425dxn", "clublog", "dxqsl"]` | Dónde buscar DXpediciones: NG3K ADXO, 425 DX News, Club Log, DXQSL |
 | dxpeditions | `show_have`                 | `true`                                            | Mostrar las líneas DXPED HAVE (gris, sin notificación) |
 | dxpeditions | `livestreams`               | `true`                                            | Club Log livestreams: qué estaciones están subiendo su log ahora, y hace cuánto lo hicieron |
 | dxpeditions | `livestreams_refresh_s`     | `90`                                              | Cada cuántos segundos se relee la lista de livestreams |
@@ -3145,6 +3150,26 @@ necesitan archivo: cada uno tiene su logbook.
   **Un ADIF exportado de Club Log** entra marcado como ya subido a Club Log: esos QSOs son los
   registros de Club Log, así que la vista Log no te los ofrece para subir de nuevo. Lo que el
   archivo diga de cada QSO se respeta.
+- **QSOs que no dicen de qué indicativo son.** Con más de un indicativo, si el archivo trae QSOs
+  sin `STATION_CALLSIGN`, antes de importar DX Agent los muestra agrupados por operador
+  (`OPERATOR`), con cuántos son y de qué años, y te pregunta a qué logbook van los de cada uno: al
+  que elegiste para el archivo (viene marcado así), a otro de tus indicativos, o no se importan. El
+  operador solo no alcanza para decidirlo: puede ser un nombre, un invitado o tu indicativo puesto
+  en todos los QSOs. Los que mandás a otro indicativo entran en su logbook en la misma importación,
+  y cada QSO queda con su `STATION_CALLSIGN`. **Exportar ADIF** también lo escribe en los QSOs que
+  no lo tienen, así el archivo dice de quién es cada uno.
+- **Pasar a**, en la barra de la vista Log (con más de un indicativo), lleva los QSOs tildados, o
+  todos los que listan los filtros, al logbook de otro indicativo: es para arreglar un archivo que
+  ya entró mezclado. En los filtros, **Operador** y **Estación** buscan por `OPERATOR` y por
+  `STATION_CALLSIGN` (el indicativo exacto; `-` lista los que no lo tienen). Cada QSO queda con ese
+  indicativo como el de la estación, antes se hace un backup del logbook del que salen, y si
+  sincronizás con otra copia, el cambio viaja como un borrado.
+- **Vaciar**, al lado de cada indicativo en Configuración → Log, borra todos los QSOs de su
+  logbook: sirve para empezarlo de cero después de un import equivocado. Antes pregunta, con la
+  cantidad de QSOs, y hace un backup (`log-<INDICATIVO>-…-before-clear.zip`) en la carpeta de
+  backups; si lo importás, vuelven. Si sincronizás con otra copia, allá también se borran. El
+  indicativo queda con el logbook vacío, listo para importar el archivo correcto, y si no es el
+  principal, DX Agent ofrece quitarlo también de tus indicativos.
 - **Los QSOs nuevos** llegan por UDP como antes (WSJT-X, N1MM, Log4OM…), cada uno al logbook del
   indicativo que dice, y desde la **consola** debajo de la lista, el mapa y la vista Log, así los
   spots quedan a la vista mientras cargás: arriba las radios, debajo una línea con el indicativo,
@@ -3838,7 +3863,9 @@ aplicar**.
   primera vez le pide a LoTW un año por vez (un solo pedido con un log grande puede
   tener a LoTW ocupado tanto tiempo que se corta la conexión), con una barra de progreso
   en el panel. Si LoTW está ocupado o no responde, reintenta solo cada 10 minutos y
-  sigue desde el último año completo. Después solo pide los QSOs subidos desde la última
+  sigue desde lo último que terminó. Si un año no termina nunca de llegar, porque LoTW
+  tarda demasiado o corta la conexión a mitad, lo pide en dos mitades, y cada mitad que
+  vuelve a fallar se parte otra vez, hasta llegar a un solo día. Después solo pide los QSOs subidos desde la última
   descarga, cada vez que revisa LoTW (cada 12 horas por defecto).
 - La descarga de confirmaciones funciona igual, en segundo plano: mientras tanto el
   agente ya empieza a vigilar los spots.
@@ -3982,6 +4009,7 @@ están en pantalla se mantienen.
 | Calendario ADXO de NG3K | DXpediciones anunciadas | https://www.ng3k.com/Misc/adxo.html |
 | Calendario de 425 DX News | DXpediciones anunciadas | https://www.425dxn.org/index.php?op=wcal |
 | Club Log | DXpediciones subiendo su log ahora, sus logs y OQRS, Most Wanted de DXCC | https://clublog.org/expeditions.php |
+| Calendario DX de DXQSL (iCal) | DXpediciones anunciadas | https://dxqsl.com/dx-calendar/ |
 | Club Log livestreams | Qué estaciones están subiendo su log ahora y cuándo fue su último QSO | https://clublog.org/livestreams.php |
 | Actividad de usuarios de LoTW (ARRL) | Quién sube a LoTW | https://lotw.arrl.org/lotw-user-activity.csv |
 | Informe de LoTW (ARRL) | Tus confirmaciones | https://lotw.arrl.org/lotwuser/lotwreport.adi |
@@ -4122,7 +4150,7 @@ hace falta.
 | `dxagent/adif.py`           | Lee archivos ADIF, incluidos nombres con acentos (UTF-8) |
 | `dxagent/logbook.py`        | Arma el índice de trabajados y confirmados a partir del log y de LoTW |
 | `dxagent/matcher.py`        | Decide los motivos de alerta y qué sumaría una DXpedición |
-| `dxagent/dxpeditions.py`    | Lee y une las listas de DXpediciones de NG3K, 425 DX News y Club Log |
+| `dxagent/dxpeditions.py`    | Lee y une las listas de DXpediciones de NG3K, 425 DX News, Club Log y DXQSL |
 | `dxagent/lotw.py`           | Lista de usuarios de LoTW, prueba de ingreso y descarga de confirmaciones |
 | `dxagent/alerts.py`         | Línea en la terminal, colores, notificación, tiempo de espera, historial |
 | `dxagent/queries.py`        | Grilla de la estación, lista de DXpediciones y avance en el DXCC, compartidas por los comandos y el panel |
@@ -4160,7 +4188,7 @@ hace falta.
 |-----------------------------------------------|----------------------|----------------|
 | `data/cty.csv`                                | country-files.com    | cada día (se revisa cada 6 horas, también con DX Agent abierto) |
 | `data/MASTER.SCP`                             | supercheckpartial.com | cada mes, con el logbook de DX Agent |
-| `data/dxped-ng3k.json`, `dxped-425dxn.json`, `dxped-clublog.json` | NG3K, 425 DX News, Club Log | cada 6 horas |
+| `data/dxped-ng3k.json`, `dxped-425dxn.json`, `dxped-clublog.json`, `dxped-dxqsl.json` | NG3K, 425 DX News, Club Log, DXQSL | cada 6 horas |
 | `data/clublog-mostwanted.json`                | Most Wanted de Club Log | cada día    |
 | `data/livestreams.json`                       | Club Log livestreams | cada 90 segundos |
 | `data/lotw-user-activity.csv`                 | ARRL LoTW            | cada día       |
@@ -4261,7 +4289,7 @@ el primer arranque los lee y los renombra `*.migrated`; se pueden borrar cuando 
   muestra con `?`.
 - **Las fechas anunciadas son aproximadas.** Una DXpedición da alertas desde un día antes de su
   fecha de inicio. Cuando pasa su fecha de fin anunciada, DX Agent vuelve a leer sus fuentes
-  (NG3K, 425 DX News, Club Log) en el momento, antes de sacarla de la lista: si alguna la
+  (NG3K, 425 DX News, Club Log, DXQSL) en el momento, antes de sacarla de la lista: si alguna la
   extendió, sigue con la fecha nueva; si siguen diciendo que terminó, sale de la pestaña
   DXpediciones y de las alertas. Mientras las fuentes no se puedan leer, se queda (se reintenta
   cada 30 minutos), como máximo dos días después de su fin. Al empezar un nuevo día UTC se

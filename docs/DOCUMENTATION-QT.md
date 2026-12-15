@@ -143,7 +143,10 @@ row's band, for the row's mode; a dash when VOACAP has no figure at that distanc
 path is the better one, and "air" when receivers near you heard that zone), **Near you** (the path's mark,
 the kilometres to the nearest receiver that heard it and its SNR) and **Heard by** (who spotted it and,
 with ×N, how many skimmers at once). Each cell explains its figure in its tooltip, as the dashboard does,
-and the three sort. The data comes from `/api/v1/reach`: the window asks for it for the newest alerts when a
+and the row's own appears where a part has none or over the empty space of a cell: how long ago it was
+heard, when the alert first fired and what the Marathon, a VHF opening or the activity adds. **What you
+need** adds those lines to its text and the alert code says its name. The three sort. The data comes from
+`/api/v1/reach`: the window asks for it for the newest alerts when a
 station shows up that it has none for and every 20 seconds, and only when a column shows it (or the list is
 sorted by one). A right click on any header opens the **Columns** menu, a tick box per column (the call always
 shows, **Show all** brings them back), and it is remembered between runs. All ten columns fit at once: the
@@ -214,8 +217,9 @@ where it suits. The grid is painted to the width it is given, so a narrow dock s
 instead of cutting the last ones, and a cell's tooltip says which QSOs made it. The slots the station
 was spotted on in the last fifteen minutes get a ring: it takes the colour of VOACAP's chance on that
 band and mode (green from 50 %, yellow from 10 %), and with no figure it is dotted, so it never reads
-as a level. The newest spot's ring beats. With a radio set up,
-the Station has its **Tune** button.
+as a level. The newest spot's ring beats. Clicking a ringed cell tunes the radio to that band and
+mode's newest spot, as on the panel, and the tooltip says which spot it was and that a click tunes
+it. With a radio set up, the Station has its **Tune** button.
 
 The card has the call in the readout face, with the watchlist's star beside it; under it the country,
 the DXCC line with the continent, the CQ and ITU zones, and the square badges of the Most Wanted rank
@@ -223,8 +227,11 @@ and of the status (**ATNO**, worked and confirmed, or worked and not confirmed),
 colour. Between the badges and the rule are the **beam headings** from your QTH: the short path in the
 accent and the long one in its own colour, each with its compass, degrees and distance. They come from
 the alert's locator, if it has one; else from the square the station said on the air; else from the
-country's centre, and the card says so. With no grid in Settings there are no headings to show. It
-closes with a rule and its buttons: **Tune** across the card, as the panel's main key, with
+country's centre, and the card says so. With VOACAP's forecast in view, the way it says is better
+this hour on the band and mode picked is tinted in its colour and the other one goes faint; a line
+under both says which one it is and its chance, and when the long path runs along the greyline it
+says so even if VOACAP picks neither. Under 10 % neither is marked. With no grid in Settings there
+are no headings to show. It closes with a rule and its buttons: **Tune** across the card, as the panel's main key, with
 **Spot it** beside it, and **Show only this call** under it, with the **QRZ.com**, **HamQTH** and
 **DXWatch** links for that call at its right, which open in the desktop's browser.
 
@@ -266,14 +273,14 @@ to keep in mind is in the program's manual, in "Two copies of DX Agent with the 
 
 The page's actions come with it: **Test** the ADIF paths, the LoTW login, a Telegram message, a QRZ
 key and the WinKey's port; **Update now** Super Check Partial; **Import** an ADIF file; **Back up
-now**; and create or revoke the API's tokens, whose text is shown once and left in the clipboard.
+now**; and create or revoke the API's tokens, whose text is shown once, in a field with **Copy**, and is already in the clipboard.
 **Browse…** opens Windows' own file dialog, the one of the PC where the agent runs.
 
 They are written to `config.toml` with the agent's own validation and the same body the page sends,
 and what the window doesn't show of a section stays as the file has it. Those `/api/v1` routes answer
 only from the PC where the agent runs.
 
-The **QSO form** is in the bottom dock. Picking an alert fills the call, the frequency and the mode,
+The **QSO form** is in the **QSO** dock, at the bottom. Picking an alert fills the call, the frequency and the mode,
 and the RSTs follow the mode; the UTC date and time follow the clock until you type them. It logs
 into the agent's own logbook, the one chosen in Settings → Log. The answer says what it added (a new
 band, a new mode, an ATNO). A QSO half typed survives a theme change.
@@ -282,8 +289,9 @@ Above the form there is a line with the station, the date and the UTC time the Q
 with: the form's when it has them, the clock's when not. It is written only when what it says
 changes, once a minute with the clock.
 
-The dock has three columns: the form, the history and the CW, and the history is always open. At the
-top are your QSOs with the station in the form: the call, how many there were and how many
+Beside the form are two more docks, **History** and **CW**, where the panel's console has its
+columns. Each one moves, floats and closes by itself, and opens again from **View**; the designs show
+and hide them with the form. In the history, at the top are your QSOs with the station in the form: the call, how many there were and how many
 confirmed, and the bands you worked it on, filled when the band is confirmed. **See in the Log** opens
 the Log view with that call in the search and no filters. Under it goes each QSO with its date, band,
 mode, reports and where it is confirmed (LoTW, paper QSL, eQSL: confirmed, sent only or nothing),
@@ -335,12 +343,18 @@ radio is shown but not moved from here, as in the panel; with no radio set up or
 answering, the dock says so instead of going blank. Picking an alert puts the radio on the spot, as in
 the panel.
 
-The **WinKey** lives in the **Log, QSO & CW** dock, in a column beside the form, where the panel has
-it. Its head carries **−** and **+** with the speed, the **ESM** button and, beside it, what Enter
+The **WinKey** lives in the **CW** dock, beside the form, where the panel has it. Its head carries **−** and **+** with the speed, the **ESM** button and, beside it, what Enter
 will do in the form; then its messages and **Stop**. The message going out shows below: what the
 WinKey already keyed in the accent colour and the rest faint, until it ends (or as long as it lasts at
 that speed, when the WinKey doesn't echo each character). The window follows the agent's `cw` events,
 so a speed or an ESM changed from another dashboard shows here at once.
+
+When Settings has **the external keyer** (LU5FF's CW / Voice Keyer) sending the CW, the **CW** dock
+shows its box instead of the WinKey's: **Open the keyer** starts it when it isn't running or brings
+its window to the front, and **Alt+K** does the same. The status bar says whether it opened, came to
+the front or why it couldn't. Each station you pick in the list, the map or the bandmap goes to the
+keyer's QSO form, as from the dashboard: CW and SSB ones only, once per station, mode and frequency,
+and only while the keyer is open.
 
 Below the radio is the **Controls** dock, laid out like AetherSDR's RX Controls. On top, the mode,
 the wheel's step (**STEP**) and the antenna. Then the receive filter, drawn as the radio draws it in
@@ -413,7 +427,8 @@ download lists the callsigns that confirmed, with band and mode, how many were l
 them in the log** button that sets the last download's filter. When a job ends the table is asked for
 again; if it ended while you were on another view, the status bar says so and the log refreshes when
 you come back. If the agent refuses to start the job, the reason stays in a red box. **Duplicates**
-opens the panel's section in a window of its own: the QSOs
+shows only when it is turned on in Settings → Log → **Duplicates** (it is off by default, as in
+the panel) and opens the panel's section in a window of its own: the QSOs
 the log holds more than once, grouped by call, minute and band, with how many are left over in each
 group, each row and a cross to delete the one you pick (kept aside in the logbook). **Fix all** asks
 first and keeps one of each group, the most complete or the one already uploaded, as in the panel.

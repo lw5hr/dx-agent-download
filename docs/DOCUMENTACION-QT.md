@@ -145,7 +145,10 @@ banda de la fila, para el modo de la fila; un guion cuando VOACAP no da número 
 cuando el paso largo es el mejor y «aire» cuando receptores cerca tuyo escucharon esa zona), **Cerca tuyo**
 (la marca del camino, los kilómetros hasta el receptor más cercano que la escuchó y su SNR) y **Escuchado
 por** (quién la spoteó y, con ×N, cuántos skimmers a la vez). Cada celda explica el número en su tooltip, como
-en el panel, y las tres ordenan. Los datos salen de `/api/v1/reach`: la ventana lo pide para las alertas más
+en el panel, y el de la fila, que aparece donde una parte no tiene uno o en el espacio libre de una celda,
+dice hace cuánto se escuchó, cuándo alertó por primera vez y lo que suma el Marathon, una apertura VHF o la
+actividad; la celda **Qué te falta** le agrega esas líneas a su texto y el código de la alerta dice su
+nombre. Las tres ordenan. Los datos salen de `/api/v1/reach`: la ventana lo pide para las alertas más
 nuevas cuando aparece una estación que no tiene y cada 20 segundos, y solo si hay una columna que lo muestre
 (o un orden por ellas). Las diez columnas entran de una: la del aviso y la del país se pliegan en otras dos,
 como en el panel. El código de lo que te falta va en la caja de la columna **Qué te falta** y el país va
@@ -213,8 +216,10 @@ para llevar a donde quieras. La grilla se dibuja según el ancho que tenga, así
 entran todas las bandas en vez de cortarse, y el globo de cada celda dice qué QSOs la hicieron. Las
 celdas que la estación ocupó en los últimos quince minutos llevan un anillo: toma el color de la
 chance de VOACAP en esa banda y ese modo (verde desde el 50 %, amarillo desde el 10 %), y si no hay
-número queda punteado, para que no se lea como un nivel. El anillo del último spot late. Con
-radio configurada, la Estación tiene su botón **Sintonizar**.
+número queda punteado, para que no se lea como un nivel. El anillo del último spot late. Un clic en
+una celda con anillo sintoniza la radio en el último spot de esa banda y modo, como en el panel, y el
+globo dice cuál fue y que se puede hacer clic para sintonizarlo. Con radio configurada, la Estación
+tiene su botón **Sintonizar**.
 
 La ficha tiene el indicativo en la tipografía de lectura, con la estrella del seguimiento al lado;
 abajo el país, la línea del DXCC, el continente, la zona CQ y la ITU, y los badges cuadrados del rango
@@ -222,8 +227,12 @@ en el Most Wanted y del estado (**ATNO**, trabajado y confirmado, o trabajado si
 con el borde del color que le toca. Entre los badges y la raya están los **rumbos** desde tu QTH: el
 paso corto en el acento y el paso largo en su naranja, cada uno con su brújula, los grados y la
 distancia. Salen del locator de la alerta, si lo tiene; si no, de la grilla que la estación dijo en el
-aire; y si no hay ninguna de las dos, del centro del país, y la ficha lo aclara. Sin tu grilla en
-Configuración no hay rumbos que mostrar. Cierra con una raya y sus botones: **Sintonizar** a lo ancho,
+aire; y si no hay ninguna de las dos, del centro del país, y la ficha lo aclara. Con el pronóstico de
+VOACAP a la vista, el paso que da por mejor esta hora en la banda y el modo elegidos queda teñido de
+su color y el otro se ve más tenue; debajo, una línea dice cuál es y qué chance tiene, y si el paso
+largo va por la línea gris lo avisa aunque VOACAP no lo elija. Por debajo del 10 % no se resalta
+ninguno. Sin tu grilla en Configuración no hay rumbos que mostrar. Cierra con una raya y sus botones:
+**Sintonizar** a lo ancho,
 como la tecla principal del panel, con **Spotear** al lado, y **Ver solo este indicativo** debajo, con
 los enlaces a **QRZ.com**, **HamQTH** y **DXWatch** de ese indicativo a su derecha, que abren en el
 navegador del escritorio.
@@ -272,15 +281,15 @@ log».
 
 Van con eso las acciones de la página: **Probar** las rutas del ADIF, el ingreso de LoTW, un mensaje
 de Telegram, una clave de QRZ y el puerto del WinKey; **Actualizar ahora** Super Check Partial;
-**Importar** un ADIF; **Back up now**; y crear o revocar los tokens de la API, que muestra su texto
-una sola vez y lo deja en el portapapeles. **Buscar…** abre el diálogo de archivos de Windows, el de
+**Importar** un ADIF; **Back up now**; y crear o revocar los tokens de la API, cuyo texto se ve
+una sola vez, en un campo con **Copiar**, y ya queda en el portapapeles. **Buscar…** abre el diálogo de archivos de Windows, el de
 la PC donde corre el agente.
 
 Se guardan en `config.toml` con la validación del agente y el mismo cuerpo que manda la página, y lo
 que la ventana no muestra de una sección queda como está en el archivo. Esas rutas de `/api/v1`
 contestan solo desde la PC donde corre el agente.
 
-El **formulario de QSO** está en el panel de abajo. Al hacer clic en una alerta se llenan el
+El **formulario de QSO** está en el dock **QSO**, abajo. Al hacer clic en una alerta se llenan el
 indicativo, la frecuencia y el modo, y los RST siguen al modo; la fecha y la hora (UTC) van con el
 reloj hasta que las escribís. Guarda en el log del agente, el que elegís en Ajustes → Log. La
 respuesta dice qué sumó (una banda nueva, un modo nuevo, un ATNO). Un QSO a medio escribir no se
@@ -290,8 +299,9 @@ Arriba del formulario hay una línea con la estación, la fecha y la hora UTC co
 guardar el QSO: las del formulario si las tiene, y si no las del reloj. Se escribe solo cuando cambia
 lo que dice, una vez por minuto con el reloj.
 
-El dock tiene tres columnas: el formulario, el historial y el CW, y el historial está siempre a la
-vista. Arriba van tus QSO con la estación del formulario: el indicativo, cuántos fueron y cuántos
+Al lado del formulario hay dos docks más, **Historial** y **CW**, que en el panel son columnas de la
+consola. Cada uno se mueve, se flota y se cierra por separado, y se vuelve a abrir desde
+**Ver**; los diseños los muestran y los esconden junto con el formulario. En el historial, arriba van tus QSO con la estación del formulario: el indicativo, cuántos fueron y cuántos
 confirmados, y las bandas en que la trabajaste, llena la que está confirmada. **Ver en el Log** abre la
 vista Log con ese indicativo en la búsqueda y sin filtros. Debajo va cada QSO con la fecha, la banda,
 el modo, los reportes y dónde está confirmado (LoTW, QSL de papel, eQSL: confirmado, solo enviado o
@@ -346,12 +356,18 @@ protección de TX en «block», la radio se muestra pero no se mueve desde acá,
 no hay radio configurada o no contesta, el panel lo dice y no desaparece. Al hacer clic en una alerta
 la radio va al spot, como en el panel.
 
-El **WinKey** vive en el dock **Log, QSO y CW**, en una columna al lado del formulario, donde lo tiene
-el panel. Su cabecera lleva **−** y **+** con la velocidad, el botón **ESM** y, al lado, lo que va a
+El **WinKey** vive en el dock **CW**, al lado del formulario, donde lo tiene el panel. Su cabecera lleva **−** y **+** con la velocidad, el botón **ESM** y, al lado, lo que va a
 hacer Enter en el formulario; después sus mensajes y **Parar**. El mensaje que sale se ve debajo: lo
 que el WinKey ya mandó en el color de acento y lo que falta tenue, hasta que termina (o lo que dura a
 esa velocidad, si el WinKey no avisa letra por letra). La ventana sigue los eventos `cw` del agente,
 así que una velocidad o un ESM cambiados desde otro panel se ven acá en el acto.
+
+Si en Ajustes elegiste **el keyer externo** (el CW / Voice Keyer de LU5FF) para mandar el CW, el dock
+**CW** muestra su caja en lugar de la del WinKey: **Abrir el keyer** lo arranca si no está corriendo o
+trae su ventana al frente, y **Alt+K** hace lo mismo. La barra de estado dice si se abrió, si vino al
+frente o por qué no se pudo. Cada estación que elegís en la lista, el mapa o el bandmap va al
+formulario del keyer, como desde el panel: solo las de CW y SSB, una vez por estación, modo y
+frecuencia, y mientras el keyer esté abierto.
 
 Debajo de la radio va el panel **Controles**, armado como el RX Controls de AetherSDR. Arriba están
 el modo, el paso de la rueda (**STEP**) y la antena. Después, el filtro de recepción dibujado como en
@@ -433,7 +449,8 @@ que confirmaron, con su banda y modo, cuántos quedaron afuera y el botón **Ver
 deja puesto el filtro de la última bajada. Al terminar un trabajo la tabla se vuelve a pedir sola;
 si terminó mientras mirabas otra vista, la barra de estado lo cuenta y el log se actualiza al
 volver. Si el agente no deja arrancar el trabajo, el motivo queda en una caja roja. **Duplicados**
-abre la sección del
+aparece solo si lo prendés en Configuración → Log → **Duplicados** (viene apagado, como en el
+panel) y abre la sección del
 panel en una ventana aparte: los QSOs que el log tiene más de una vez, agrupados por indicativo,
 minuto y banda, con cuántos sobran en cada grupo, el detalle de cada uno y el ✕ para borrar el que
 elijas (queda guardado aparte en el logbook). **Reparar todos** pregunta primero y deja uno de cada

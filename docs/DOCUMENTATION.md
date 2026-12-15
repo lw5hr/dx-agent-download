@@ -13,7 +13,7 @@ It answers three questions in real time:
 - **Is this station missing from my log?** A new country (ATNO), a new band, a new
   mode, or a call on your watchlist.
 - **Is this an active DXpedition, and do I actually need it?** It tracks the NG3K,
-  425 DX News and Club Log DXpedition lists and tells you whether working it adds something new, gets you
+  425 DX News, Club Log and DXQSL DXpedition lists and tells you whether working it adds something new, gets you
   a missing confirmation, or adds nothing.
 - **Will I get a confirmation?** It shows whether the station uploads to LoTW, and
   can download your own LoTW confirmations.
@@ -769,7 +769,10 @@ below). It needs **Local network** on (see Safety).
   and it stays **★** while it's there. It's saved in `config.toml` and takes effect at once,
   without a restart. A call covered by a wildcard such as `VP8*` says "In the watchlist
   (VP8*)" in its tooltip and the star doesn't take it off; wildcards are edited on the
-  Settings page. The DXpeditions tab has the same star on each card.
+  Settings page. The DXpeditions tab has the same star on each card. That call's alerts already
+  in the list become WATCHLIST at once, without waiting for another spot, while you still need it
+  on that band and mode; taking the star off removes the mark, and one that was only there for
+  the watchlist leaves the list.
 - **Spot it** posts a DX spot of the station on the DX cluster DX Agent is logged in to
   (Settings → Spot sources), as your callsign: `DX 14025.0 3Y0K up 2`. It opens a small form
   with the frequency of its latest spot (you can change it) and a comment (at most 30 plain
@@ -1502,17 +1505,19 @@ reason left shows as **WORKED** (grey).
 
 ### Where the DXpeditions come from
 
-Three public sources are merged by call sign (choose them in Settings →
-**DXpedition sources**; all three are on by default):
+Four public sources are merged by call sign (choose them in Settings →
+**DXpedition sources**). A new configuration has all four on; if yours is older, turn DXQSL
+on there:
 
 | Source | What it adds |
 |--------|--------------|
 | **NG3K ADXO** | The best-known calendar of announced operations, with dates, QSL route and notes |
 | **425 DX News** | The Italian weekly bulletin's calendar: many operations NG3K doesn't list yet. Special-event and anniversary calls are left out |
 | **Club Log** | Expeditions uploading their log to Club Log right now (a log updated in the last 3 days counts as on the air), a link to search the log and request an OQRS card, and the **DXCC Most Wanted** rank |
+| **DXQSL** | dxqsl.com's DX Calendar, updated every few hours: it often has short or newly announced operations the others don't list yet, with QSL route, bands, modes and a link to its news item. Special-event and anniversary calls are left out |
 
 When the same call is in more than one source, the QSL route and notes come from NG3K
-first, then 425 DX News, and the operation lasts until the latest date any of them
+first, then 425 DX News, then DXQSL, and the operation lasts until the latest date any of them
 gives: announced for October and then for November too, or extended, it goes on alerting
 to the end. Club Log adds its link and, because its dates are real QSOs, can stretch the
 dates. The same call on two separate trips (now and next year, or another island:
@@ -1575,7 +1580,7 @@ day not uploaded yet: the last upload date is shown) and **in their log but not 
 yours** (a QSO missing from your log). It asks only when you open that station and keeps
 the answer for 10 minutes; it says when it asked. Just worked them? **↻ Refresh** asks
 Club Log again at once (your QSO shows there once they upload it). Many DXpeditions don't use Club Log: then it shows the web
-addresses from their announcement (NG3K, 425 DX News), where their own log search or
+addresses from their announcement (NG3K, 425 DX News, DXQSL), where their own log search or
 OQRS usually is.
 
 **Live.** Any station live streaming on Club Log, DXpedition or not, gets this box with a
@@ -2358,7 +2363,7 @@ You can also edit it by hand; restart `run` afterwards.
 | logbook     | `copies_minutes`            | `5`                                               | How often that folder is read and written, 1 to 1440 minutes. A change of yours goes out a minute after you make it |
 | logbook     | `copies_url`                | `""`                                              | The other copy's address, to sync straight over the network, e.g. `http://192.168.1.20:8073`; empty = off |
 | dxpeditions | `refresh_hours`             | `6`                                               | How often to re-read the DXpedition sources |
-| dxpeditions | `sources`                   | `["ng3k", "425dxn", "clublog"]`         | Where to find DXpeditions: NG3K ADXO, 425 DX News, Club Log |
+| dxpeditions | `sources`                   | `["ng3k", "425dxn", "clublog", "dxqsl"]` | Where to find DXpeditions: NG3K ADXO, 425 DX News, Club Log, DXQSL |
 | dxpeditions | `show_have`                 | `true`                                            | Show DXPED HAVE lines (grey, no pop-up) |
 | dxpeditions | `livestreams`               | `true`                                            | Club Log livestreams: which stations are uploading their log right now, and when they last did |
 | dxpeditions | `livestreams_refresh_s`     | `90`                                              | How often, in seconds, the livestreams list is read again |
@@ -2558,6 +2563,26 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
   callsign's logbook. A log of 50,000 QSOs takes 15 to 30 seconds. **An ADIF exported from
   Club Log** goes in marked as uploaded to Club Log already, since those are Club Log's own
   records: the Log view won't offer to upload them again. What the file does say of a QSO is kept.
+- **QSOs that don't say which callsign made them.** With more than one callsign, when the file has
+  QSOs without `STATION_CALLSIGN`, DX Agent shows them grouped by operator (`OPERATOR`) before
+  importing, with how many and their years, and asks which logbook each operator's go to: the one
+  you chose for the file (picked at first), another of your callsigns, or left out. The operator
+  alone isn't enough to decide: it may be a name, a guest, or your callsign written on every QSO.
+  Those you send to another callsign go into its logbook in the same import, and each QSO keeps
+  its `STATION_CALLSIGN`. **Export ADIF** writes it too on the QSOs that don't have it, so the
+  file says whose each one is.
+- **Move to**, in the Log view's bar (with more than one callsign), takes the ticked QSOs, or every
+  one the filters list, to another callsign's logbook: it fixes a file that went in mixed. In the
+  filters, **Operator** and **Station** look at `OPERATOR` and `STATION_CALLSIGN` (the callsign
+  exactly; `-` lists the ones without it). Each QSO takes that callsign as its station's, the
+  logbook they leave is backed up first, and if you sync with another copy, the change travels as a
+  delete does.
+- **Empty**, next to each callsign in Settings → Log, deletes every QSO in its logbook: it starts it
+  over after a wrong import. It asks first, saying how many QSOs, and makes a backup
+  (`log-<CALL>-…-before-clear.zip`) in the backup folder; importing it brings them back. If you sync
+  with another copy, they're deleted there too. The callsign stays with an empty logbook, ready for
+  the right file, and if it isn't your main one, DX Agent offers to remove it from your callsigns
+  as well.
 - **New QSOs** come in over UDP as before (WSJT-X, N1MM, Log4OM...), each into the logbook
   of the callsign it says, and from the **console** under the list, the map and the Log view, so the
   spots stay in sight as you log: the radios along its top, under them one line with the call, kHz,
@@ -3154,7 +3179,9 @@ file)**, then fill in your LoTW username and password in the LoTW section and cl
   `data/lotw_log.adi`. The first time it asks LoTW for one year at a time (one query for
   a big log can keep LoTW busy so long that the connection drops), with a progress bar
   on the dashboard. If LoTW is busy or doesn't answer, it tries again by itself every 10
-  minutes and continues from the last finished year. After that it only asks for QSOs
+  minutes and continues from the last part it finished. A year that never finishes
+  arriving, because LoTW takes too long or drops the connection halfway, is asked for in
+  two halves, and a half that fails again is split again, down to a single day. After that it only asks for QSOs
   uploaded since the last download, every time it checks LoTW (12 hours by default).
 - The confirmations download works the same way, in the background: the agent starts
   watching spots meanwhile.
@@ -3289,6 +3316,7 @@ stay.
 | Super Check Partial | Calls suggested in the QSO forms | https://www.supercheckpartial.com/ |
 | NG3K ADXO calendar | Announced DXpeditions | https://www.ng3k.com/Misc/adxo.html |
 | 425 DX News calendar | Announced DXpeditions | https://www.425dxn.org/index.php?op=wcal |
+| DXQSL DX Calendar (iCal) | Announced DXpeditions | https://dxqsl.com/dx-calendar/ |
 | Club Log | DXpeditions uploading now, their logs and OQRS, DXCC Most Wanted | https://clublog.org/expeditions.php |
 | Club Log livestreams | Which stations are uploading their log right now, and when their last QSO was | https://clublog.org/livestreams.php |
 | ARRL LoTW user activity | Who uploads to LoTW | https://lotw.arrl.org/lotw-user-activity.csv |
@@ -3421,7 +3449,7 @@ downloaded goes to `data/` and can be deleted at any time; it is downloaded agai
 | `dxagent/adif.py`           | Reads ADIF files, including UTF-8 names |
 | `dxagent/logbook.py`        | Builds the worked and confirmed index from the log and LoTW |
 | `dxagent/matcher.py`        | Decides the alert reasons and what a DXpedition would add |
-| `dxagent/dxpeditions.py`    | Reads and merges the NG3K, 425 DX News and Club Log DXpedition lists |
+| `dxagent/dxpeditions.py`    | Reads and merges the NG3K, 425 DX News, Club Log and DXQSL DXpedition lists |
 | `dxagent/lotw.py`           | LoTW user list, login test and confirmation download |
 | `dxagent/alerts.py`         | Console line, colours, pop-up, cooldown, alert history |
 | `dxagent/queries.py`        | Station grid, DXpedition list and DXCC standing, shared by the commands and the dashboard |
@@ -3459,7 +3487,7 @@ downloaded goes to `data/` and can be deleted at any time; it is downloaded agai
 |-----------------------------------------------|--------------------|----------------|
 | `data/cty.csv`                                | country-files.com  | daily (checked every 6 hours, also while DX Agent runs) |
 | `data/MASTER.SCP`                             | supercheckpartial.com | monthly, with DX Agent's logbook |
-| `data/dxped-ng3k.json`, `dxped-425dxn.json`, `dxped-clublog.json` | NG3K, 425 DX News, Club Log | every 6 hours |
+| `data/dxped-ng3k.json`, `dxped-425dxn.json`, `dxped-clublog.json`, `dxped-dxqsl.json` | NG3K, 425 DX News, Club Log, DXQSL | every 6 hours |
 | `data/clublog-mostwanted.json`                | Club Log Most Wanted | daily        |
 | `data/livestreams.json`                       | Club Log livestreams | every 90 seconds |
 | `data/lotw-user-activity.csv`                 | ARRL LoTW          | daily          |
@@ -3557,7 +3585,7 @@ example (shortened):
   frequency) can be misread; the digital part is shown with `?`.
 - **Announced dates are approximate.** A DXpedition alerts from one day before its start
   date. When its announced end has passed, DX Agent reads its sources (NG3K, 425 DX News, Club
-  Log) again right away, before it leaves the list: if one extended it, it stays with the new
+  Log, DXQSL) again right away, before it leaves the list: if one extended it, it stays with the new
   date; if they still say it's over, it leaves the DXpeditions tab and the alerts. While the
   sources can't be read, it stays (they are tried again every 30 minutes), at most two days
   past its end. A new UTC day works out again which ones are on.

@@ -452,7 +452,9 @@ with your radio and the WinKey, sits under all three (section 13).
   more types. Clicking one opens the dashboard at that station.
 
 **Watchlist:** calls you always want to hear about, even if they add nothing. Wildcards work,
-for example `VP8*`. Edit it in Settings or with the ☆ in the Station tab. **Ignore** does the
+for example `VP8*`. Edit it in Settings or with the ☆ in the Station tab; following a call with the ☆ turns its alerts
+already in the list into **WATCHLIST**, and unfollowing it takes out the ones that were there only
+for that. **Ignore** does the
 opposite: those calls never alert (nor in ITS HOUR), and a right click on a row → **Never alert on this call** adds
 one without opening Settings. In the filters, **WATCHLIST** with another type shows only the
 calls you follow that are also that type: **WATCHLIST** + **NEW SLOT** is your watchlist on a band
@@ -902,7 +904,7 @@ don't count on the new band.
 ![The DXpeditions tab](images/dxpeditions.en.png)
 
 The **DXpeditions** tab shows the active ones and those starting in the next 30 days,
-gathered from NG3K, 425 DX News and Club Log.
+gathered from NG3K, 425 DX News, Club Log and DXQSL's DX Calendar.
 
 - Each card says what it adds: **ATNO**, **Not confirmed**, or how many bands you have (for
   example "3 of 10 bands").
@@ -1114,7 +1116,14 @@ DX Agent can keep your log itself, instead of reading your logger's file: Settin
   the Log view's **Actions** tab (with All, you pick which callsign). Only that callsign's QSOs go in,
   a QSO already there is skipped, and one the file brings twice (same call, minute, band and mode)
   goes in once. A backup is made first, and one every day (the last 10, in
-  `data\backups`).
+  `data\backups`). With more than one callsign, when the file brings QSOs that don't say which one
+  made them (no STATION_CALLSIGN), they are shown grouped by operator before the import and you pick
+  which logbook each group goes to, or to leave it out.
+- **QSOs under the wrong callsign:** the Log view filters by operator and station, and **Move to:**
+  takes the QSOs shown to another of your callsigns, with a backup first.
+- **Empty…**, beside each callsign in Settings → Log, deletes all its QSOs after asking, with a
+  backup first (import it and they come back). The other, synced copy deletes them too. For a
+  callsign other than your main one, it also offers to remove it from your callsigns.
 - **To go back to a backup**, import its `.zip` the same way: the QSOs that are missing come back
   in.
 - **Backups in the cloud:** Settings → Log → **Backups** picks the folder (**Browse…**, or the

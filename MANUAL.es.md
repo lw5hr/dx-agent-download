@@ -485,7 +485,8 @@ y, con el logbook de DX Agent, tu log (sección 13). Con el logbook, debajo de l
 
 **Lista de seguimiento:** indicativos que querés que te avisen siempre que salgan, aunque no
 te sumen nada. Admite comodines, por ejemplo `VP8*`. Se edita en Configuración o con la ☆ de
-la pestaña Estación. **Ignorar** hace lo contrario: esos indicativos nunca alertan (tampoco en SU HORA), y se carga
+la pestaña Estación; al seguir un indicativo con la ☆, sus alertas que ya están en la lista pasan a
+**SIGUIENDO**, y al dejar de seguirlo salen las que estaban solo por eso. **Ignorar** hace lo contrario: esos indicativos nunca alertan (tampoco en SU HORA), y se carga
 también con clic derecho en una fila de la lista → **No avisar más por este indicativo**. En los
 filtros, **SIGUIENDO** junto con otro tipo muestra solo los que seguís que además son de ese
 tipo: **SIGUIENDO** + **BANDA+MODO** son tus indicativos en seguimiento en una banda y modo que
@@ -956,7 +957,7 @@ no cuentan en la banda nueva.
 ![La pestaña DXpediciones](images/dxpeditions.es.png)
 
 La pestaña **DXpediciones** muestra las activas y las que empiezan en los próximos 30 días,
-reunidas de NG3K, 425 DX News y Club Log.
+reunidas de NG3K, 425 DX News, Club Log y el calendario DX de DXQSL.
 
 - Cada tarjeta dice qué te suma: **ATNO**, **No confirmado** o cuántas bandas tenés (por
   ejemplo "3 de 10 bandas").
@@ -1179,7 +1180,14 @@ en Configuración → **Log**.
   **Importar QSOs…** en la pestaña **Acciones** de la vista Log (con Todos, elegís en qué indicativo). Solo entran los
   QSOs de ese indicativo, lo que ya está se saltea, y un QSO que el archivo trae dos veces (mismo
   indicativo, minuto, banda y modo) entra una sola vez. Antes se hace un backup, y uno por día (los
-  últimos 10, en `data\backups`).
+  últimos 10, en `data\backups`). Si tenés más de un indicativo y el archivo trae QSOs que no dicen
+  con cuál se hicieron (sin STATION_CALLSIGN), antes de importar se muestran agrupados por operador y
+  elegís a qué logbook va cada grupo, o si queda afuera.
+- **QSOs en el indicativo equivocado:** la vista Log filtra por operador y por estación, y **Pasar a:**
+  lleva los QSOs que se ven a otro de tus indicativos, con un backup antes.
+- **Vaciar…**, al lado de cada indicativo en Configuración → Log, borra todos sus QSOs después de
+  preguntar, con un backup antes (si lo importás, vuelven). La otra copia sincronizada también los
+  borra. Si no es tu indicativo principal, además te ofrece quitarlo de tus indicativos.
 - **Para volver a un backup**, importá su `.zip` de la misma forma: los QSOs que falten vuelven a
   entrar.
 - **Backups en la nube:** Configuración → Log → **Backups** elige la carpeta (**Buscar…**, o los
