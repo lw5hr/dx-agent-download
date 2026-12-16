@@ -88,9 +88,15 @@ la lista, **Mostrar ahora** corta el silencio, y al terminar la tira muestra la 
 entró. A la tira llegan las de prioridad 1 y 2, las aperturas de VHF y las de la prioridad del nivel
 de avisos cuando es mayor, sin las repetidas.
 
-A la derecha, cada fuente con su punto (verde si está en línea, ámbar si conecta, rojo si cayó,
-gris si está apagada) y su cuenta de spots. Un clic en una fuente filtra la lista por ella y otro clic
-la saca, como en el panel; el nombre del estado solo aparece cuando algo anda mal. El clima espacial
+A la derecha van las fuentes, como en la tira del panel: cada una con su punto cuadrado (verde si
+está en línea, ámbar si conecta, rojo si cayó, gris si está apagada), su nombre y su cuenta de spots
+con separador de miles. El estado en palabras está en el tooltip. Un clic en una fuente filtra la lista
+por ella y otro clic la saca, como en el panel; la elegida queda subrayada. VHF suma ☄ MS durante una
+lluvia de meteoros y ≋ TROPO cuando hay conducto troposférico (≋ TROPO? si puede estar formándose).
+Al final va **DXped**, con las DXpediciones activas y, una vez abierta la vista Expediciones, cuántas
+están en el aire; un clic abre esa vista. Si la alerta y las fuentes no entran juntas en la línea, las
+fuentes pasan a una línea propia debajo, y si tampoco entran ahí siguen en la siguiente: ninguna queda
+escondida. El clima espacial
 ya no va en la tira: está en su recuadro del frente, al lado del reloj, con SFI, SN, A y K en cuatro
 columnas, A y K con el color de su estado y un `—` cuando el dato es viejo. Con K 5 o más el borde se
 pone rojo.
@@ -135,8 +141,9 @@ acciones sobre la alerta elegida, y Limpiar lista.
 Los encabezados de la lista ordenan, como en el panel: un clic ordena por esa columna, otro la invierte y
 un tercero vuelve a lo más nuevo arriba. La flecha marca la columna elegida (UTC muestra ▼ mientras va lo
 más nuevo arriba). Una fila que no tiene nada en esa columna queda al final en los dos sentidos, las que
-empatan siguen con lo más nuevo arriba y las fijadas se quedan arriba de todo. La ventana recuerda el
-orden entre aperturas. Ordenada por kHz, cada banda abre con su propia línea, con el color y el nombre de
+empatan siguen con lo más nuevo arriba y las fijadas se quedan arriba de todo. Lo más nuevo se mide por la
+hora en que entró la alerta, no por la del último spot: una estación que se vuelve a spotear actualiza
+su fila sin moverla, igual que en el panel. La ventana recuerda el orden entre aperturas. Ordenada por kHz, cada banda abre con su propia línea, con el color y el nombre de
 la banda, como en el panel: las estaciones de una banda quedan juntas y se ve dónde termina una sin leer la
 columna. Ahí las fijadas no suben: cada una se queda en su banda, en el lugar que le toca por frecuencia.
 
@@ -157,21 +164,29 @@ con una casilla por columna (el indicativo siempre se muestra, **Mostrar todas**
 recuerda entre aperturas.
 
 Los filtros son teclas. La banda, el modo y el continente van cada uno en su tecla, con la cuenta de
-estaciones que mostraría y una barra de 4 px al pie, del color del suyo y tan larga como su parte de
-la actividad del grupo (una estación sola ya se ve). La tecla elegida lleva el borde de su color sobre
-el tinte del acento. **Te falta** es una fila de códigos, como en el panel: `ATN` sobre el acento,
-`DXF` sobre el verde, y los demás con el borde del color que les toca, lleno, cortado o punteado
-según el caso; el nombre entero está en el globo, y cuando hay uno elegido los otros se ven tenues y
-tachados.
+estaciones que mostraría y una barra de 2 px en el borde de abajo, del color del suyo y tan larga
+como su parte de la actividad del grupo (una estación sola ya se ve). Los modos son los grupos que seguís (CW, fonía,
+digital) y, con los modos digitales activados en Configuración, también FT8, FT4 y RTTY por separado;
+las bandas son las que alertás. La tecla elegida lleva el borde de su color sobre el tinte del acento.
+Bandas y modos entran en una sola línea en una ventana de unos 1000 px de ancho.
+**Te falta** es una fila de códigos solos, como en el panel: `ATN` sobre el acento, `DXF` sobre el verde, y
+los demás con el borde del color que les toca, lleno, cortado o punteado según el caso; el nombre
+entero está en el globo, y cuando hay uno elegido los otros se ven tenues. Están todos los
+tipos que seguís en Configuración: DXPED FALTA, CONFIRMAR y YA TENGO, banda, modo y slot nuevos,
+WATCHLIST, grid, prefijo e indicativo nuevos, **TE ESCUCHAN**, MARATÓN, ACTIVIDAD, 50-144 MHz y
+VENTANAS.
 
-Debajo, en la fila que abre **Más filtros**, hay más: los **continentes** (cualquiera de los elegidos),
+**Más filtros**, al lado de la búsqueda, abre un menú encima de la lista con los tipos de alerta que no
+tienen código, los **continentes** (cualquiera de los elegidos),
 **Ocultar confirmados** (saca las
 estaciones cuya entidad ya tenés confirmada en esa banda y modo; un grid o prefijo nuevo, o un país o zona
 del Marathon que te falta, se queda) y **Solo LoTW** (los que subieron en los últimos 12 meses y todas las
 DXpediciones). Tu propio indicativo y las aperturas de VHF pasan siempre por estos tres. **Limpiar filtros**
-los limpia, y lo que Configuración esconde (continente, ocultar confirmados, LoTW) también se esconde acá.
+los limpia, y lo que Configuración esconde o apaga (continente, ocultar confirmados, LoTW, tipos en el
+engranaje, bandas y modos) también se esconde o se apaga acá.
 La tecla **Más filtros** dice cuántos de los suyos están puestos y prende su LED cuando hay alguno, así
-que uno elegido ahí no se olvida con la fila cerrada; otro clic la cierra.
+que uno elegido ahí no se olvida con el menú cerrado. El menú se cierra con otro clic en la tecla, con un
+clic afuera o con Esc, y la ventana siempre arranca con el menú cerrado.
 Tres filtros más los aplica el agente: **Solo cerca tuyo** (las estaciones que oyó alguien cerca, filas de
 spots incluidas), **Actividad** (un menú con cualquier activación o un programa: POTA, SOTA, IOTA, WWFF...,
 que suma los otros spots de esas activaciones) y **Solo este indicativo**, que se pide con el botón de la
@@ -293,7 +308,9 @@ El **formulario de QSO** está en el dock **QSO**, abajo. Al hacer clic en una a
 indicativo, la frecuencia y el modo, y los RST siguen al modo; la fecha y la hora (UTC) van con el
 reloj hasta que las escribís. Guarda en el log del agente, el que elegís en Ajustes → Log. La
 respuesta dice qué sumó (una banda nueva, un modo nuevo, un ATNO). Un QSO a medio escribir no se
-pierde al cambiar de tema.
+pierde al cambiar de tema. Si escribís un indicativo a mano, la ficha, la Grilla, Este indicativo,
+el mapa y el log siguen esa estación sin pisar la frecuencia ni el modo que cargaste, también al
+guardar con Enter o con Guardar.
 
 Arriba del formulario hay una línea con la estación, la fecha y la hora UTC con las que se va a
 guardar el QSO: las del formulario si las tiene, y si no las del reloj. Se escribe solo cuando cambia
@@ -434,7 +451,8 @@ formulario y marcada en la propia tabla; con el teclado, arriba y abajo recorren
 elige. Si usás el logbook propio de DX Agent (y no un archivo ADIF), cada fila muestra la casilla,
 el lápiz para editar el QSO en el formulario de abajo (**Guardar cambios**, **Borrar** y
 **Cancelar**) y la cruz para borrarlo con confirmación, y al guardar o borrar la tabla se actualiza
-sola. Con el logbook propio, arriba de la tabla están los botones de subida y bajada (**Subir a
+sola. También se actualiza sola cuando llega un QSO desde otro programa por UDP o de otra copia, sin
+tener que ordenar las columnas. Con el logbook propio, arriba de la tabla están los botones de subida y bajada (**Subir a
 LoTW**, **Bajar de LoTW**, **Subir a Club Log**, **Subir a QRZ** y **Bajar de QRZ**), como en el
 panel: cada uno aparece solo si su servicio está configurado (TQSL y la ubicación de estación, el
 email y la contraseña de Club Log, o la clave de QRZ.com del indicativo), y si no está listo queda
@@ -448,7 +466,10 @@ encima, y la que falló queda hasta que la cerrás con la ✕. La bajada de LoTW
 que confirmaron, con su banda y modo, cuántos quedaron afuera y el botón **Verlos en el log**, que
 deja puesto el filtro de la última bajada. Al terminar un trabajo la tabla se vuelve a pedir sola;
 si terminó mientras mirabas otra vista, la barra de estado lo cuenta y el log se actualiza al
-volver. Si el agente no deja arrancar el trabajo, el motivo queda en una caja roja. **Duplicados**
+volver. Si el agente no deja arrancar el trabajo, el motivo queda en una caja roja. **Pasar a** aparece
+solo con más de un indicativo y si lo prendés en Configuración → Log → **La vista Log** → Pasar a
+otro indicativo (`[logbook] move`, viene apagado, como en el panel): con QSOs tildados, un botón
+por indicativo los pasa a su logbook. **Duplicados**
 aparece solo si lo prendés en Configuración → Log → **Duplicados** (viene apagado, como en el
 panel) y abre la sección del
 panel en una ventana aparte: los QSOs que el log tiene más de una vez, agrupados por indicativo,
@@ -568,6 +589,14 @@ tamaño y su lugar para la próxima vez. Es el mismo mapa: pinta lo que la venta
 nada nuevo al agente, así que el ritmo de las capas no cambia. Mientras está aparte, la página del
 mapa dice dónde está y tiene el botón para traerlo; cerrar esa ventana hace lo mismo. Si el programa
 se cierra con el mapa aparte, la próxima vez abre así.
+
+Al lado de esos dos botones está **Guardar en PDF…**: guarda el mapa en un PDF del tamaño que
+tiene el lienzo en ese momento, tal como se ve en pantalla (la proyección, el zoom y el encuadre,
+las capas y la estación elegida con su camino), sin el puntero ni la tarjeta de la grilla. Se
+dibuja con las mismas formas y letras que la ventana, así que se ve nítido al hacer zoom. Abre
+la ventana de guardado con el nombre `dx-agent-mapa-AAAAMMDD-HHMMZ.pdf` (UTC), y la barra de
+estado dice dónde quedó o por qué no se pudo guardar. Anda también con el mapa en su propia
+ventana.
 
 Sobre el mundo se ve el lado de noche y el borde entre el día y la noche, la grisalla. La posición del
 sol se calcula con la misma cuenta que usa el panel, así los dos coinciden, y el mapa la rehace cada

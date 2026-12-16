@@ -231,8 +231,9 @@ demás. Las bajadas que terminan en un instante no se muestran.
 **Clásico** es el que describe este manual y el que viene por defecto. **Transceptor** convierte la
 cabecera en un panel frontal con la radio, el reloj UTC y el clima espacial; debajo, una franja
 muestra la última alerta que suena (la flecha abre las últimas 20); los filtros van compactos, cada
-banda y cada modo con su cuenta de spots y una barra de actividad, y **Más filtros** abre su segunda
-línea; el panel de estación suma la pestaña **Propagación**, y los botones de arriba y las pestañas
+banda y cada modo con su cuenta de spots y una barra de actividad, **Te falta** con el código de tres
+letras de cada tipo de alerta (el nombre entero aparece al pasar el cursor), y **Más filtros**, al
+lado de la búsqueda, abre un menú con el resto; el panel de estación suma la pestaña **Propagación**, y los botones de arriba y las pestañas
 Lista, Mapa, Log y Bandmap tienen cada uno su color y su ícono. Los filtros, las alertas y las
 acciones son los mismos con los dos aspectos. El detalle está en la
 [documentación](docs/DOCUMENTACION.md).
@@ -957,7 +958,9 @@ no cuentan en la banda nueva.
 ![La pestaña DXpediciones](images/dxpeditions.es.png)
 
 La pestaña **DXpediciones** muestra las activas y las que empiezan en los próximos 30 días,
-reunidas de NG3K, 425 DX News, Club Log y el calendario DX de DXQSL.
+reunidas de NG3K, 425 DX News, Club Log y el calendario DX de DXQSL. Las que DXQSL anuncia sin fecha
+se listan aparte, en **Anunciadas sin fecha**, y no alertan ni salen en el mapa hasta que una fuente
+da sus fechas.
 
 - Cada tarjeta dice qué te suma: **ATNO**, **No confirmado** o cuántas bandas tenés (por
   ejemplo "3 de 10 bandas").
@@ -1038,6 +1041,8 @@ Clic en **Mapa** (al lado de **Lista**). Los filtros valen igual que en la lista
 - Un punto se atenúa a los 10 minutos del último spot de la estación y más a los 30: un punto
   atenuado es donde estuvo, no donde está. Pasando el mouse se ve hace cuánto.
 - La zona sombreada es donde es de noche (su borde es la línea gris).
+- **Guardar el mapa en PDF** (el botón al lado de los controles del mapa, o Ctrl+P) lo guarda tal
+  como se ve; la ventana de escritorio tiene **Guardar en PDF…** en la barra del mapa.
 - Al elegir una estación se dibuja la ruta desde tu QTH, con rumbo y distancia, y los
   receptores que la escucharon.
 - **Clic en un país** (o cerca de una isla chica): la pestaña Estación lo muestra como cuando
@@ -1184,7 +1189,8 @@ en Configuración → **Log**.
   con cuál se hicieron (sin STATION_CALLSIGN), antes de importar se muestran agrupados por operador y
   elegís a qué logbook va cada grupo, o si queda afuera.
 - **QSOs en el indicativo equivocado:** la vista Log filtra por operador y por estación, y **Pasar a:**
-  lleva los QSOs que se ven a otro de tus indicativos, con un backup antes.
+  lleva los QSOs que se ven a otro de tus indicativos, con un backup antes. Su barra viene apagada:
+  prendé **Pasar a otro indicativo** en Configuración → Log.
 - **Vaciar…**, al lado de cada indicativo en Configuración → Log, borra todos sus QSOs después de
   preguntar, con un backup antes (si lo importás, vuelven). La otra copia sincronizada también los
   borra. Si no es tu indicativo principal, además te ofrece quitarlo de tus indicativos.

@@ -86,9 +86,15 @@ silence, and when it ends the strip shows the latest alert that came in. The str
 and 2 alerts, VHF openings, and those at the notices' level when it is higher, without the repeated
 ones.
 
-At the right, each feed with its dot (green when online, amber while connecting, red when down, grey
-when off) and its spot count. Click a feed to filter the list to it and click it again to take it
-off, as in the panel; the state word only shows when something is wrong. The space weather is no
+At the right go the feeds, as on the panel's strip: each with its square dot (green when online,
+amber while connecting, red when down, grey when off), its name and its spot count with the thousands
+apart. The state in words is in the tooltip. Click a feed to filter the list to it and click it again
+to take it off, as in the panel; the picked one is underlined. VHF adds ☄ MS during a meteor shower
+and ≋ TROPO when there is a tropospheric duct (≋ TROPO? when one may be forming). Last comes
+**DXped**, with the active DXpeditions and, once the Expeditions view has been opened, how many are on
+the air; a click opens that view. When the alert and the feeds don't fit on one line together, the
+feeds go to a line of their own below, and on to the next one if they still don't fit: none is ever
+hidden. The space weather is no
 longer in the strip: it has its own box in the front, beside the clock, with SFI, SN, A and K in four
 columns, A and K in the colour of their state and a `—` when the value is stale. At K 5 or more the
 border turns red.
@@ -133,7 +139,8 @@ actions on the selected alert, and Clear list.
 The list's headers sort, as the dashboard's do: a click sorts by that column, another reverses it and a
 third goes back to newest first. The arrow marks the column picked (UTC shows ▼ while it is newest
 first). A row with nothing in that column goes last both ways, rows that tie stay newest first and the
-pinned ones stay on top. The window remembers the order between runs. Sorted by kHz, each band opens with
+pinned ones stay on top. Newest goes by when the alert came in, not by its latest spot: a station spotted
+again updates its row without moving it, as on the dashboard. The window remembers the order between runs. Sorted by kHz, each band opens with
 a line of its own, in the band's colour and with its name, as the dashboard's does: the stations of a band
 stay together and the end of one is seen without reading the column. There the pinned rows do not go up:
 each one stays in its band, in its place by frequency.
@@ -154,21 +161,28 @@ alert's and the country's are folded into two others, as in the panel. What you 
 **What you need** cell, in a box of its own, and the country goes under the call, in the same cell.
 
 The filters are keys. A band, a mode group and a continent each get their own key, with the count of
-stations it would show and a 4 px bar at its foot, in its colour and as long as its share of the
-group's activity (a single station already shows). The key that is on carries the border of its
-colour over the accent's wash. **You need** is a row of codes, as in the panel: `ATN` on the accent,
-`DXF` on the green, and the rest with the border of the colour they belong to, filled, dashed or
-dotted as the case may be; the whole name is in the tooltip, and when one is picked the others read
-faint and struck through.
+stations it would show and a 2 px bar on its bottom edge, in its colour and as long as its share of the
+group's activity (a single station already shows). The modes are the groups you follow (CW, phone,
+digital) and, with digital modes on in Settings, FT8, FT4 and RTTY on their own; the bands are the ones
+you alert on. The key that is on carries the border of its colour over the accent's wash. The bands and
+the modes fit on one line in a window about 1000 px wide. **You need**
+is a row of codes alone, as in the panel: `ATN` on the accent, `DXF` on the green, and the rest with the
+border of the colour they belong to, filled, dashed or dotted as the case may be; the whole name is in
+the tooltip, and when one is picked the others read faint. Every type followed in
+Settings is there: DXPED NEED, CFM and HAVE, new band, mode and slot, WATCHLIST, new grid, prefix and
+call, **YOU'RE HEARD**, MARATHON, ACTIVITY, 50-144 MHz and WINDOWS.
 
-Under it, in the row the **More filters** key opens, there is more: the **continents** (any of those picked),
+**More filters**, next to the search, opens a menu over the list with the alert types that have no
+code, the **continents** (any of those picked),
 **Hide confirmed** (drops the stations whose
 country you already have confirmed on that band and mode; a new grid square or prefix, or a Marathon
 country or zone you still need, stays) and **Only LoTW** (those that uploaded in the last 12 months, and
 every DXpedition). Your own call and the VHF openings always get through these three. **Clear filters**
-clears them, and what Settings hides (continent, hide confirmed, LoTW) is hidden here too. The **More
+clears them, and what Settings hides or turns off (continent, hide confirmed, LoTW, the types in the
+gear, bands and modes) is hidden or turned off here too. The **More
 filters** key says how many of its own are on and lights its LED while any is, so one picked there is
-not forgotten with the row closed; another click closes it. Three more
+not forgotten with the menu closed. The menu closes with another click on the key, a click outside it
+or Esc, and the window always opens with it closed. Three more
 filters are the agent's: **Near you only** (the stations someone heard nearby, spot rows included),
 **Activity** (a menu with any activation or one program: POTA, SOTA, IOTA, WWFF..., which adds those
 activations' other spots) and **Only this call**, set with the button in the station card or from the
@@ -283,7 +297,9 @@ only from the PC where the agent runs.
 The **QSO form** is in the **QSO** dock, at the bottom. Picking an alert fills the call, the frequency and the mode,
 and the RSTs follow the mode; the UTC date and time follow the clock until you type them. It logs
 into the agent's own logbook, the one chosen in Settings → Log. The answer says what it added (a new
-band, a new mode, an ATNO). A QSO half typed survives a theme change.
+band, a new mode, an ATNO). A QSO half typed survives a theme change. When you type a call by
+hand, the card, the Grid, This call, the map and the log follow that station without overwriting
+the frequency or mode you typed, including when you save with Enter or Save.
 
 Above the form there is a line with the station, the date and the UTC time the QSO will be saved
 with: the form's when it has them, the clock's when not. It is written only when what it says
@@ -412,7 +428,9 @@ answer, the view says so instead of going blank. A click on a QSO leaves its sta
 the form and marked in the table itself; with the keyboard, up and down go through the rows and Enter
 picks. When using DX Agent's own logbook (not an ADIF file), each row shows the tick, the pencil to
 load the QSO into the bottom form (**Save changes**, **Delete**, **Cancel**) and the cross to delete
-it with confirmation, and the table refreshes itself after saving or deleting. With the logbook, the
+it with confirmation, and the table refreshes itself after saving or deleting. It also refreshes by
+itself when a QSO arrives from another program over UDP or from another copy, with no need to sort
+the columns. With the logbook, the
 upload and download buttons sit above the table (**Upload to LoTW**, **Download from LoTW**, **Upload
 to Club Log**, **Upload to QRZ** and **Download from QRZ**), as in the panel: each shows only when
 its service is set up (TQSL and the station location, Club Log's email and password, or the
@@ -426,7 +444,10 @@ minute unless the pointer is on it, and one that failed stays until you close it
 download lists the callsigns that confirmed, with band and mode, how many were left out and a **Show
 them in the log** button that sets the last download's filter. When a job ends the table is asked for
 again; if it ended while you were on another view, the status bar says so and the log refreshes when
-you come back. If the agent refuses to start the job, the reason stays in a red box. **Duplicates**
+you come back. If the agent refuses to start the job, the reason stays in a red box. **Move to**
+shows only with more than one callsign and when it is turned on in Settings → Log → **The Log
+view** → Move to another callsign (`[logbook] move`, off by default, as in the panel): with QSOs
+ticked, a button per callsign moves them to its logbook. **Duplicates**
 shows only when it is turned on in Settings → Log → **Duplicates** (it is off by default, as in
 the panel) and opens the panel's section in a window of its own: the QSOs
 the log holds more than once, grouped by call, minute and band, with how many are left over in each
@@ -545,6 +566,13 @@ keeps its size and place for the next run. It is the same map: it paints what th
 and asks the agent for nothing new, so the layers keep their pace. While it is apart, the map's page
 says where it went and carries the button to bring it back, and closing that window does the same. If
 the program is closed with the map apart, the next run opens it that way.
+
+Next to those two buttons is **Save PDF…**: it saves the map as a PDF the size of the canvas at
+that moment, exactly as it looks on screen (the projection, zoom and framing, the layers and the
+selected station with its path), without the pointer or the grid card. It is drawn with the
+same shapes and words as the window, so it stays sharp when zoomed in. It opens the save dialog
+named `dx-agent-mapa-YYYYMMDD-HHMMZ.pdf` (UTC), and the status bar says where it went or why it
+could not be saved. It also works with the map in its own window.
 
 Over the world, the night side and the edge where day meets night, the greyline. The sun's place is
 worked out with the same maths the panel uses, so both agree, and the map rebuilds it once a minute

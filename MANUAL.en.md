@@ -220,7 +220,8 @@ sunspot number, the ionosondes...), a small pill next to the version says which:
 **Classic** is the one this manual describes, and the default. **Transceiver** turns the header into
 a front panel with the radio, the UTC clock and the space weather; a strip under it shows the last
 alert that beeps (the arrow opens the last 20); the filters go compact, each band and mode with its
-spot count and an activity bar, and **More filters** opens their second line; the station panel gains
+spot count and an activity bar, **You need** with each alert type's three-letter code (the whole name
+on hover), and **More filters**, beside the search, opens a menu with the rest; the station panel gains
 a **Propagation** tab; and the buttons at the top and the List, Map, Log and Bandmap tabs each have a
 colour and an icon. Filters, alerts and actions are the same in both looks. The details are in the
 [documentation](docs/DOCUMENTATION.md).
@@ -904,7 +905,9 @@ don't count on the new band.
 ![The DXpeditions tab](images/dxpeditions.en.png)
 
 The **DXpeditions** tab shows the active ones and those starting in the next 30 days,
-gathered from NG3K, 425 DX News, Club Log and DXQSL's DX Calendar.
+gathered from NG3K, 425 DX News, Club Log and DXQSL's DX Calendar. The ones DXQSL announces without
+dates are listed apart, under **No date announced**: they don't alert or show on the map until a
+source gives their dates.
 
 - Each card says what it adds: **ATNO**, **Not confirmed**, or how many bands you have (for
   example "3 of 10 bands").
@@ -981,6 +984,8 @@ Click **Map** (next to **List**). The filters work the same as in the list.
 - A dot fades 10 minutes after the station's last spot and more after 30: a faded dot is where
   it was, not where it is. Hover it to see how long ago.
 - The shaded area is where it's night (its edge is the grey line).
+- **Save the map as a PDF** (the button beside the map's controls, or Ctrl+P) saves it exactly as
+  shown; the desktop window has **Save PDF…** in its map bar.
 - Picking a station draws the path from your QTH, with heading and distance, and the receivers
   that heard it.
 - **Click a country** (or near a small island): the Station tab shows it as a lookup does: its
@@ -1120,7 +1125,8 @@ DX Agent can keep your log itself, instead of reading your logger's file: Settin
   made them (no STATION_CALLSIGN), they are shown grouped by operator before the import and you pick
   which logbook each group goes to, or to leave it out.
 - **QSOs under the wrong callsign:** the Log view filters by operator and station, and **Move to:**
-  takes the QSOs shown to another of your callsigns, with a backup first.
+  takes the QSOs shown to another of your callsigns, with a backup first. Its bar is off by default:
+  turn on **Move to another callsign** in Settings → Log.
 - **Empty…**, beside each callsign in Settings → Log, deletes all its QSOs after asking, with a
   backup first (import it and they come back). The other, synced copy deletes them too. For a
   callsign other than your main one, it also offers to remove it from your callsigns.

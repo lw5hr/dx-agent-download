@@ -340,18 +340,19 @@ arriba. Si en el mapa plegás todo, la lista queda como estaba. La primera vez, 
 como tenías todo hasta ahora.
 
 Los controles de la lista van compactos, cada grupo con su nombre a la izquierda. En la primera línea
-están **Banda** y **Modo**: cada tecla muestra su nombre y su cuenta de spots, y debajo una barra corta
-que se llena con la actividad, en el color de la banda o del modo. Le siguen **Más filtros**, la búsqueda y Limpiar filtros, que queda a la vista con Más filtros abierto
-o cerrado. Más filtros abre una segunda línea con **Continente** (también con cuenta y barra), **Ver**
-(cerca tuyo, ocultar confirmadas, solo LoTW), las alertas 50-144 MHz y Su hora, Actividad y el ⚙. El botón dice cuántos de esos filtros están puestos, así no se pierden con la línea
-cerrada, y el panel se acuerda de si la dejaste abierta. **Lo que te falta** lleva cada tipo de alerta
-con un código de tres letras (ATN, DXF, BND, MOD, GRD, PFX...) que el cursor traduce al pasar; elegir
-uno filtra como siempre, y mientras haya alguno elegido los demás se tachan. Los filtros, las cuentas y
-las alertas son los mismos.
+están **Banda** y **Modo**: cada tecla muestra su nombre y su cuenta de spots, con una barra fina en el
+borde de abajo que se llena con la actividad, en el color de la banda o del modo. En la segunda está
+**Lo que te falta**: cada tipo de alerta es su código de tres letras (ATN, DXF, BND, MOD, GRD, PFX...)
+con su cuenta, y el nombre entero aparece al pasar el cursor. Elegir uno filtra como siempre, y mientras
+haya alguno elegido los demás se apagan.
 
 Debajo de los controles, separadas por una línea, van las pestañas Lista, Mapa y Log, cada una con su ícono
-en un color propio que también subraya la abierta, la cuenta de filas
-y Limpiar lista, justo arriba de la tabla. En la tabla, el código de cada alerta abre la columna de lo
+en un color propio que también subraya la abierta, **Más filtros**, la búsqueda, Limpiar filtros, la
+cuenta de filas y Limpiar lista, justo arriba de la tabla. Más filtros abre un menú con **Alerta** (50-144
+MHz y Su hora), **Continente** (también con cuenta y barra), **Ver** (cerca tuyo, ocultar confirmadas,
+solo LoTW), **Actividad** y el ⚙, que se cierra con un clic afuera o con Esc. El botón dice cuántos de
+esos filtros están puestos, así no se pierden con el menú cerrado. Los filtros, las cuentas y las
+alertas son los mismos. En la tabla, el código de cada alerta abre la columna de lo
 que te falta, el país va al lado del indicativo, la banda es un cuadradito de su color con su número, el
 modo va como texto, los kHz van en el color de acento y VOACAP suma un medidor de diez segmentos, en
 verde desde el 60 % y en el acento por debajo (todos apagados cuando VOACAP no tiene cifra). La fila
@@ -551,7 +552,10 @@ teclado, la tecla de menú (o Mayús+F10) sobre un encabezado abre la misma list
 **Qué cambia en una fila.** Las filas nuevas destellan. Un spot más nuevo de la misma
 estación, banda y modo actualiza la fila aunque no avise, porque la misma alerta no se repite:
 cambia la hora, la frecuencia, el modo y quién la escuchó (**×N**). Así la fila muestra dónde
-está la estación ahora, y el botón Sintonizar va ahí.
+está la estación ahora, y el botón Sintonizar va ahí. La fila no se mueve: la lista pone arriba
+lo que entró último, por la hora de la alerta y no por la del último spot. Así las alertas nuevas
+no quedan debajo de las estaciones que el RBN vuelve a spotear a cada rato. La ventana de
+escritorio y la API usan el mismo orden.
 
 **Antigüedad.** Las filas se atenúan a los 10 minutos del último spot de la estación, y más a
 los 30. Al pasar el mouse se ve la antigüedad y la hora de la alerta. Con **Quitar de la lista
@@ -628,7 +632,7 @@ Ventanas).
 
 #### Pestaña DXpediciones
 
-Muestra las DXpediciones activas y las que empiezan en los próximos 30 días. Cada una lleva
+Muestra las DXpediciones activas y las que empiezan en los próximos 30 días, más abajo las anunciadas sin fecha. Cada una lleva
 una etiqueta: **ATNO**, **No confirmado** o cuántas bandas tenés, por ejemplo «1 de 10
 bandas»: turquesa si son menos de la mitad, violeta si son la mitad o más pero no todas, y
 gris solo cuando tenés el país en todas tus bandas.
@@ -1396,6 +1400,11 @@ mismas alertas en un mapa del mundo. Los filtros valen para las dos vistas.
   Son los límites entre unidades: donde el de una unidad es toda costa, como en una isla, no se
   dibuja, porque esa costa ya está. La fuente tampoco trae Sudán del Sur ni Palestina. En la vista
   azimutal solo se dibujan las fronteras de los países.
+- El botón de **imprimir**, debajo de los del zoom, guarda el mapa en PDF tal como está en
+  pantalla: la misma proyección, el zoom y el encuadre, las capas, la estación elegida con su
+  camino y la leyenda, sin los controles ni el tooltip. La página mide lo que el mapa en ese
+  momento y se abre con el "Guardar como PDF" del navegador; Ctrl+P desde la vista Mapa hace lo
+  mismo. El archivo se propone como `dx-agent-mapa-AAAAMMDD-HHMMZ.pdf` (UTC).
 - Un link directo al mapa: `http://localhost:8073/?view=map`.
 
 #### Tu DXCC en el mapa
@@ -1639,7 +1648,8 @@ filtro, ese manda para esa respuesta.
 Sin `since` cada respuesta trae la lista de ese momento. Con `since`, la hora de la última fila que
 leíste, trae solo lo nuevo, así se pregunta cada tanto sin repetir. La respuesta trae `count`,
 `now`, los `filters` que se aplicaron, si hubo filtros del panel (`panel`) y `spots`: las filas que
-la lista mostraría, las más nuevas primero y las fijadas arriba. Cada fila es la que usa el panel,
+la lista mostraría, las más nuevas primero (por la hora en que entró cada alerta) y las fijadas
+arriba. Cada fila es la que usa el panel,
 con indicativo, frecuencia, banda, modo, país, continente, SNR, quién la escuchó, hora, qué te
 falta (`need`), si se escucha cerca tuyo (`reach`) y LoTW; las de alerta traen además la latitud y
 la longitud para el mapa.
@@ -2124,7 +2134,7 @@ es de antes, DXQSL se activa ahí:
 | **NG3K ADXO** | El calendario más conocido de operaciones anunciadas, con fechas, ruta de QSL y notas |
 | **425 DX News** | El calendario del boletín semanal italiano: muchas operaciones que NG3K todavía no lista. Quedan afuera los indicativos especiales y de aniversario |
 | **Club Log** | Las expediciones que están subiendo su log a Club Log ahora (un log actualizado en los últimos 3 días cuenta como en el aire), el link para buscar tus QSOs en el log y pedir la QSL por OQRS, y el puesto en el **Most Wanted** de DXCC |
-| **DXQSL** | El calendario DX de dxqsl.com, que se actualiza cada pocas horas: suele tener operaciones cortas o recién anunciadas que las otras todavía no listan, con la ruta de QSL, las bandas, los modos y el link a su nota. Quedan afuera los indicativos especiales y de aniversario |
+| **DXQSL** | El calendario DX de dxqsl.com, que se actualiza cada pocas horas: suele tener operaciones cortas o recién anunciadas que las otras todavía no listan, con la ruta de QSL, las bandas, los modos y el link a su nota. También suma las operaciones que dxqsl.com anuncia sin fechas (las de las últimas tres semanas que no están en su calendario): se listan aparte como **Anunciadas sin fecha**, no cuentan como activas ni avisan hasta que algún día tengan fechas. Quedan afuera los indicativos especiales y de aniversario |
 
 Si el mismo indicativo está en más de una fuente, la ruta de QSL y las notas salen primero de
 NG3K, después de 425 DX News y por último de DXQSL, y la operación dura hasta la última fecha que dé cualquiera de
@@ -3158,12 +3168,13 @@ necesitan archivo: cada uno tiene su logbook.
   en todos los QSOs. Los que mandás a otro indicativo entran en su logbook en la misma importación,
   y cada QSO queda con su `STATION_CALLSIGN`. **Exportar ADIF** también lo escribe en los QSOs que
   no lo tienen, así el archivo dice de quién es cada uno.
-- **Pasar a**, en la barra de la vista Log (con más de un indicativo), lleva los QSOs tildados, o
-  todos los que listan los filtros, al logbook de otro indicativo: es para arreglar un archivo que
-  ya entró mezclado. En los filtros, **Operador** y **Estación** buscan por `OPERATOR` y por
-  `STATION_CALLSIGN` (el indicativo exacto; `-` lista los que no lo tienen). Cada QSO queda con ese
-  indicativo como el de la estación, antes se hace un backup del logbook del que salen, y si
-  sincronizás con otra copia, el cambio viaja como un borrado.
+- **Pasar a**, en la barra de la vista Log, lleva los QSOs tildados, o todos los que listan los
+  filtros, al logbook de otro indicativo: es para arreglar un archivo que ya entró mezclado. Viene
+  apagado y se prende en Configuración → Log → **La vista Log** (`[logbook] move`), con más de un
+  indicativo: así no ocupa lugar si no lo usás. En los filtros, **Operador** y **Estación** buscan
+  por `OPERATOR` y por `STATION_CALLSIGN` (el indicativo exacto; `-` lista los que no lo tienen).
+  Cada QSO queda con ese indicativo como el de la estación, antes se hace un backup del logbook del
+  que salen, y si sincronizás con otra copia, el cambio viaja como un borrado.
 - **Vaciar**, al lado de cada indicativo en Configuración → Log, borra todos los QSOs de su
   logbook: sirve para empezarlo de cero después de un import equivocado. Antes pregunta, con la
   cantidad de QSOs, y hace un backup (`log-<INDICATIVO>-…-before-clear.zip`) en la carpeta de
@@ -4009,7 +4020,8 @@ están en pantalla se mantienen.
 | Calendario ADXO de NG3K | DXpediciones anunciadas | https://www.ng3k.com/Misc/adxo.html |
 | Calendario de 425 DX News | DXpediciones anunciadas | https://www.425dxn.org/index.php?op=wcal |
 | Club Log | DXpediciones subiendo su log ahora, sus logs y OQRS, Most Wanted de DXCC | https://clublog.org/expeditions.php |
-| Calendario DX de DXQSL (iCal) | DXpediciones anunciadas | https://dxqsl.com/dx-calendar/ |
+| Calendario DX de DXQSL (iCal) | DXpediciones anunciadas con fechas | https://dxqsl.com/dx-calendar/ |
+| Noticias DX de DXQSL (API de WordPress) | DXpediciones anunciadas sin fechas | https://dxqsl.com/wp-json/wp/v2/dx_news |
 | Club Log livestreams | Qué estaciones están subiendo su log ahora y cuándo fue su último QSO | https://clublog.org/livestreams.php |
 | Actividad de usuarios de LoTW (ARRL) | Quién sube a LoTW | https://lotw.arrl.org/lotw-user-activity.csv |
 | Informe de LoTW (ARRL) | Tus confirmaciones | https://lotw.arrl.org/lotwuser/lotwreport.adi |
@@ -4188,7 +4200,7 @@ hace falta.
 |-----------------------------------------------|----------------------|----------------|
 | `data/cty.csv`                                | country-files.com    | cada día (se revisa cada 6 horas, también con DX Agent abierto) |
 | `data/MASTER.SCP`                             | supercheckpartial.com | cada mes, con el logbook de DX Agent |
-| `data/dxped-ng3k.json`, `dxped-425dxn.json`, `dxped-clublog.json`, `dxped-dxqsl.json` | NG3K, 425 DX News, Club Log, DXQSL | cada 6 horas |
+| `data/dxped-ng3k.json`, `dxped-425dxn.json`, `dxped-clublog.json`, `dxped-dxqsl.json`, `dxped-dxqsl-news.json` | NG3K, 425 DX News, Club Log, DXQSL | cada 6 horas |
 | `data/clublog-mostwanted.json`                | Most Wanted de Club Log | cada día    |
 | `data/livestreams.json`                       | Club Log livestreams | cada 90 segundos |
 | `data/lotw-user-activity.csv`                 | ARRL LoTW            | cada día       |
