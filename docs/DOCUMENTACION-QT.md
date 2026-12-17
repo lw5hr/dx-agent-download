@@ -22,9 +22,10 @@ muestra sin navegador: es un cliente más del agente, como el teléfono, y lee `
 - En el paquete `-qt`, doble clic en **`start-dx-agent-window.bat`** (`create-shortcut.bat` le arma
   además un acceso directo con el ícono, "DX Agent window"); desde el código,
   `python -m dxagent.qt`. Encuentra sola el puerto y el token en tu carpeta de DX Agent, y si DX Agent
-  no está corriendo lo arranca primero (#359): en segundo plano y sin abrir el navegador, con un aviso
-  de "Arrancando DX Agent…" mientras lo espera, hasta un minuto. Si no contesta, la ventana lo dice y
-  dice dónde está su log (`data/dx-agent.log`). El agente sigue corriendo cuando cerrás la ventana,
+  no está corriendo lo arranca primero (#359): en segundo plano y sin abrir el navegador. Mientras lo
+  espera, hasta un minuto, muestra en el medio de la pantalla un aviso con la versión, qué hace DX Agent
+  y quiénes colaboran, y abajo "Arrancando DX Agent…" con los segundos que van (#412). Si no
+  contesta, la ventana lo dice y dice dónde está su log (`data/dx-agent.log`). El agente sigue corriendo cuando cerrás la ventana,
   como cuando lo arranca `start-dx-agent.bat`, y lo para el botón Parar del panel. Si DX Agent está
   corriendo pero arrancó sin la ventana (un paquete normal, o antes de instalar PySide6), no hay token
   para ella: la ventana pregunta si lo arranca de nuevo desde su carpeta, y si decís que sí lo para
@@ -271,8 +272,9 @@ del camino va en negrita, una esquina marcada quiere decir que esa hora anda mej
 cuadro vacío es una banda para la que VOACAP no da número a esa distancia. El globo de cada celda trae la
 chance, el SNR que se necesita y el que hay, la MUF y el rumbo. Abajo dice con qué se calculó (tu potencia,
 antena y ruido, y el SSN) y qué ionosondas la corrigieron. Las 24 horas se piden una vez por estación y
-hora: elegir la misma otra vez en los diez minutos siguientes no vuelve a pedirlas, y el panel que no está a
-la vista no las pide. **Quién la oye** dice, en la banda del camino, si la estación se escuchó cerca tuyo
+hora: elegir la misma otra vez en los diez minutos siguientes no vuelve a pedirlas. Se piden mientras la
+ficha o este panel estén a la vista: la ficha también las usa para marcar en los rumbos el paso que
+VOACAP da por mejor. **Quién la oye** dice, en la banda del camino, si la estación se escuchó cerca tuyo
 (RBN, cluster, WSJT-X), en qué otras bandas sí, y lista los receptores del más cercano al más lejano. Con
 **Consultar PSKReporter** pedís los receptores de FT8 y FT4 (el agente permite una consulta cada cinco
 minutos); con PSKReporter en vivo no hace falta el botón: el panel dice desde cuándo se sigue la estación y
@@ -347,7 +349,9 @@ ESMON y ESMOF escritos en el indicativo lo prenden y lo apagan.
 
 La pestaña **Ventanas** está al lado de la Estación: los países que te faltan, con su puesto en el
 Most Wanted de Club Log, sus 24 horas en una línea de barras con la hora en curso marcada, y cuántas
-horas se escuchó cada uno. Se ordenan por nombre o por ese puesto. Al hacer clic en uno se abre su
+horas se escuchó cada uno. Arriba se elige entre **Faltan** y **Todos** (los escuchados, trabajados o
+no, como en el panel), y se ordenan por nombre, por ese puesto o por esta hora. La lista trae todos
+los países que el agente tiene contados, no solo los primeros. Al hacer clic en uno se abre su
 detalle, como en el panel: sus bandas por las 24 horas en una grilla (cuanto más marcada la celda,
 más veces se escuchó cerca tuyo), y debajo la banda con su modo, las veces y su mejor hora, con
 **Volver a la lista**. La ventana le pregunta al agente
@@ -367,10 +371,10 @@ radio da el S-metro, va debajo, con su escala hasta S9 y +20, +40 y +60. La vent
 `radio` del agente (`/api/v1/events`), así que todo esto se mueve con el dial y no espera a la próxima
 consulta; si la conexión se corta, se reconecta sola.
 
-El panel de la izquierda es la **radio**, que ahora tiene solo sus bandas: veinte teclas, con la de la
-banda en la que está marcada con el borde del acento, y un clic mueve la radio. Con flrig y su
+Arriba del panel **Controles**, a la izquierda, están las teclas de banda de la radio: veinte, con la
+de la banda en la que está marcada con el borde del acento, y un clic mueve la radio. Con flrig y su
 protección de TX en «block», la radio se muestra pero no se mueve desde acá, igual que en el panel; si
-no hay radio configurada o no contesta, el panel lo dice y no desaparece. Al hacer clic en una alerta
+no hay radio configurada o no contesta, el panel lo dice una sola vez y no desaparece. Al hacer clic en una alerta
 la radio va al spot, como en el panel.
 
 El **WinKey** vive en el dock **CW**, al lado del formulario, donde lo tiene el panel. Su cabecera lleva **−** y **+** con la velocidad, el botón **ESM** y, al lado, lo que va a
@@ -386,7 +390,7 @@ frente o por qué no se pudo. Cada estación que elegís en la lista, el mapa o 
 formulario del keyer, como desde el panel: solo las de CW y SSB, una vez por estación, modo y
 frecuencia, y mientras el keyer esté abierto.
 
-Debajo de la radio va el panel **Controles**, armado como el RX Controls de AetherSDR. Arriba están
+Debajo de las teclas de banda, en el mismo panel, siguen los controles, armados como el RX Controls de AetherSDR. Arriba están
 el modo, el paso de la rueda (**STEP**) y la antena. Después, el filtro de recepción dibujado como en
 la radio, en el color del slice, con los anchos que se usan en ese modo; arrastrando un borde del
 dibujo, o con la rueda sobre él, lo abrís o lo cerrás. Siguen el volumen y el balance, con **Silencio**, el AGC y su umbral, el squelch,
@@ -505,9 +509,14 @@ a abrirlo desde **Ver**, incluso después de reiniciar la ventana.
 La ventana se acuerda de cómo la dejaste: al cerrarla guarda el tamaño, dónde quedó cada panel
 (movido, flotado, cerrado o tabificado) y el diseño en uso, y al abrirla los repone. **Ver →
 Restablecer ventanas** la vuelve al arreglo con el que abre: Estación y Ventanas a la derecha, el
-formulario del QSO abajo con el bandmap al lado, y Radio, Controles y Filtros del log uno debajo del
-otro a la izquierda (los filtros, cuando la vista es la del log), con el diseño Concurso y el tamaño
-de fábrica. Trae también los paneles que flotan en otra pantalla.
+formulario del QSO abajo con el bandmap al lado, y Controles con los Filtros del log debajo, a la
+izquierda (los filtros, cuando la vista es la del log; Controles se queda con el alto que muestra, como
+mucho media columna), con el diseño Concurso y el tamaño de fábrica. Trae también los paneles que flotan en otra pantalla.
+
+Cada panel se agarra por su barra de título: los seis puntos de la izquierda y el cursor de mano
+marcan de dónde. Con el panel flotando, el botón de las dos ventanas cambia a **Volver a su lugar** y
+lo devuelve a donde estaba; el doble clic en el título hace lo mismo. Los paneles de la derecha se
+pueden angostar hasta 260 px.
 
 Cada panel flota solo: se pueden apilar en pestañas adentro de la ventana, pero no se arrastra un
 grupo de pestañas entero afuera. Para sacar uno del grupo, tirá de su pestaña hacia afuera de la

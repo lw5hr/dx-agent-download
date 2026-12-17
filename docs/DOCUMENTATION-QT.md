@@ -21,9 +21,10 @@ browser: it is one more client of the agent, like the phone, and reads `/api/v1`
 - In the `-qt` package, double-click **`start-dx-agent-window.bat`** (`create-shortcut.bat` also
   makes it a shortcut with the icon, "DX Agent window"); from the code, run
   `python -m dxagent.qt`. It finds the port and the token in your DX Agent folder by itself, and if
-  DX Agent isn't running it starts it first (#359): in the background and without the browser, with
-  a "Starting DX Agent…" notice while it waits for it, up to a minute. If it doesn't answer, the window
-  says so and where its log is (`data/dx-agent.log`). The agent keeps running after the window closes,
+  DX Agent isn't running it starts it first (#359): in the background and without the browser. While
+  it waits for it, up to a minute, a notice in the middle of the screen shows the version, what DX Agent
+  does and who works on it, with "Starting DX Agent…" and the seconds so far at the bottom (#412). If
+  it doesn't answer, the window says so and where its log is (`data/dx-agent.log`). The agent keeps running after the window closes,
   as when `start-dx-agent.bat` starts it, and the dashboard's Stop stops it. If DX Agent is running
   but was started without the window (a plain package, or before PySide6 was installed), there is no
   token for it: the window asks whether to start it again from its own folder, and if you say yes it
@@ -262,7 +263,8 @@ marked corner means that hour is better by the long path, and an empty frame is 
 for at that distance. A cell's tooltip carries the chance, the SNR needed and had, the MUF and the bearing.
 Under it, what it was worked out with (your power, antenna and noise, and the SSN) and which ionosondes
 corrected it. The 24 hours are asked once per station and hour: picking the same one again within ten
-minutes does not ask again, and a panel out of sight does not ask. **Who hears it** says, on the band of
+minutes does not ask again. They are asked while the card or this panel is in sight: the card needs them
+too to mark, in the beam headings, the way VOACAP says is better. **Who hears it** says, on the band of
 the path, whether the station was heard near you (RBN, cluster, WSJT-X), on which other bands it was, and
 lists the receivers from the nearest to the furthest. **Check PSKReporter** asks for the FT8 and FT4
 receivers (the agent allows one query every five minutes); with PSKReporter live the button is not needed:
@@ -335,7 +337,9 @@ it on and off.
 
 The **Ventanas** tab sits beside the station: the countries you miss, with their place in Club Log's
 Most Wanted, their 24 hours as a row of bars with the hour now marked, and how many hours each one
-was heard. They sort by name or by that place. A click on one opens its detail, as in the panel: its
+was heard. **Needed** and **All** (the countries heard, worked or not, as in the panel) pick which
+list it shows, and they sort by name, by that place or by this hour. The list carries every country
+the agent has counted, not just the first ones. A click on one opens its detail, as in the panel: its
 bands by the 24 hours in a grid (the darker the cell, the more often it was heard near you), and under
 it the band with its mode, the times and its best hour, with **Back to the list**. The window asks the agent when you open the tab, and
 then once a minute while it is on screen: on the agent's side the count takes a second.
@@ -353,10 +357,10 @@ scale up to S9 and +20, +40 and +60. The window follows the agent's `radio` even
 (`/api/v1/events`), so all of this moves with the dial instead of waiting for the next poll; if the
 connection drops, it connects again by itself.
 
-The left dock is the **radio**, which now holds only its band keys: twenty of them, the one the radio
-is on edged in the accent, and a click moves the radio. With flrig and its TX guard on "block", the
+On top of the **Controls** dock, on the left, are the radio's band keys: twenty of them, the one the
+radio is on edged in the accent, and a click moves the radio. With flrig and its TX guard on "block", the
 radio is shown but not moved from here, as in the panel; with no radio set up or one that isn't
-answering, the dock says so instead of going blank. Picking an alert puts the radio on the spot, as in
+answering, the dock says so once instead of going blank. Picking an alert puts the radio on the spot, as in
 the panel.
 
 The **WinKey** lives in the **CW** dock, beside the form, where the panel has it. Its head carries **−** and **+** with the speed, the **ESM** button and, beside it, what Enter
@@ -372,7 +376,7 @@ the front or why it couldn't. Each station you pick in the list, the map or the 
 keyer's QSO form, as from the dashboard: CW and SSB ones only, once per station, mode and frequency,
 and only while the keyer is open.
 
-Below the radio is the **Controls** dock, laid out like AetherSDR's RX Controls. On top, the mode,
+Below the band keys, in the same dock, come the controls, laid out like AetherSDR's RX Controls. On top, the mode,
 the wheel's step (**STEP**) and the antenna. Then the receive filter, drawn as the radio draws it in
 the slice colour, with the widths used in that mode; dragging an edge of the drawing, or the wheel on
 it, widens or narrows it. Then
@@ -484,9 +488,15 @@ for the session, and the window remembers whether it was on.
 The window remembers how you left it: closing it keeps the size, where each dock is (moved,
 floated, closed or tabbed) and the design in use, and opening it brings them back. **View → Reset
 windows** puts it back the way it opens: Station and Windows on the right, the QSO form below with
-the bandmap beside it, and Radio, Controls and the log's Filters one under another on the left (the
-filters, when the view is the log's), with the Concurso design and the factory size. It also brings
+the bandmap beside it, and Controls with the log's Filters under it on the left (the filters, when
+the view is the log's; Controls keeps the height of what it shows, half the column at most), with the
+Concurso design and the factory size. It also brings
 back the docks floating on another screen.
+
+Each dock is grabbed by its title bar: the six dots on its left and the open hand mark where. While
+the dock floats, the two-windows button turns into **Back to its place** and puts it back where it
+was; a double click on the title does the same. The right column's docks can be narrowed down to
+260 px.
 
 Each dock floats on its own: they can be stacked in tabs inside the window, but a whole tab group is
 not dragged out. To take one out of its group, pull its tab out of the bar, or drag its title bar.

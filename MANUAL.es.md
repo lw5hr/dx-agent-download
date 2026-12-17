@@ -413,7 +413,7 @@ y, con el logbook de DX Agent, tu log (sección 13). Con el logbook, debajo de l
 | **MODO NUEVO** | País trabajado, pero no en este modo (CW, fonía, digital) | activada |
 | **SIGUIENDO** | Un indicativo de tu lista de seguimiento | activada |
 | **BANDA+MODO** | País no trabajado en esta combinación de banda y modo | desactivada |
-| **GRID NUEVO** | Un grid que no trabajaste en esta banda, en cualquier modo (VUCC, FFMA). Solo avisan los spots que dicen el locator: los decodes de tu WSJT-X y FT8/FT4 de la RBN (sección 10) | desactivada |
+| **GRID NUEVO** | Un grid que no trabajaste en esta banda, en cualquier modo (VUCC, FFMA). Solo avisan los spots que dicen el locator: los decodes de tu WSJT-X y FT8/FT4 de la RBN (sección 10). Una estación que trabajaste en esa banda en las últimas 24 horas no avisa, y un QSO sin grid (Fox/Hound) toma el que dijeron sus spots | desactivada |
 | **PREFIJO NUEVO** | Un prefijo que nunca trabajaste, en ninguna banda ni modo, como los cuenta el diploma CQ WPX (LU1ABC: LU1; N8BJQ/KH9: KH9). Muchas menos que INDICATIVO NUEVO | desactivada |
 | **INDICATIVO NUEVO** | Este indicativo exacto no está en tu log (genera muchísimas alertas) | desactivada |
 | **ACTIVIDAD** | Una activación de POTA, SOTA, WWFF, IOTA o COTA en una referencia que no trabajaste en esa banda (sección 9) | desactivada |

@@ -1581,7 +1581,10 @@ que tu programa guardó sin locator no cuenta para ningún grid.
 Para que te avise cuando sale un grid nuevo, marcá **Grid nuevo** en **Avisarme de** en la
 configuración (desactivada por defecto): una alerta **GRID NUEVO** por una estación en un grid
 que no trabajaste en esa banda, en cualquier modo. Solo pueden avisar los spots que dicen el
-locator: los decodes de tu WSJT-X y los spots de FT8/FT4 de la RBN, no los del DX cluster.
+locator: los decodes de tu WSJT-X y los spots de FT8/FT4 de la RBN, no los del DX cluster. Una
+estación que trabajaste en esa banda en las últimas 24 horas no avisa, aunque su QSO no tenga el
+grid o tenga otro (el del callbook, por ejemplo). Pasado ese día vuelve a avisar, por si un rover
+cambió de cuadro.
 
 **Zonas** (el menú: ninguna, CQ o ITU) muestra los bordes y números de las zonas en cualquier
 vista, con DXCC o sin nada.
@@ -3792,6 +3795,15 @@ QSOs se suman al archivo hasta que el siguiente backup los trae. Los que llegan 
 se guardan en `data/dxagent.db`: si cerrás DX Agent antes de que tu programa de log escriba su
 archivo, no se pierden. En el próximo arranque vuelven a contar, y cada uno se borra cuando el
 log releído ya lo tiene (como máximo 2.000, durante 30 días).
+
+Un QSO que llega sin grid (en Fox/Hound, por ejemplo, el Fox no manda su locator en el
+intercambio) toma el que dijeron los spots de esa estación en esa banda, hasta dos horas antes o
+después del QSO: los decodes de tu WSJT-X, los spots FT8/FT4 de RBN o PSKReporter, o su alerta.
+Así no vuelve a aparecer como GRID NUEVO en la banda donde la acabás de trabajar. Con el logbook
+de DX Agent ese grid se guarda en el QSO antes que el del callbook, que en una DXpedición suele ser
+el de la casa del operador; el del callbook solo lo afina cuando cae en el mismo cuadro. Con otro
+programa de log cuenta hasta que el backup trae el QSO, y desde ahí vale el grid que tenga tu log
+(igual, durante 24 horas esa estación no avisa GRID NUEVO en esa banda).
 
 **Log4OM 2** no necesita nada: DX Agent lee los QSOs posteriores al backup directo de la base
 de Log4OM, cada 10 segundos (`logbook.live`). Con el log en otra computadora no aplica: esa base es

@@ -1162,7 +1162,9 @@ saved without the locator counts for no square.
 To be told when a new square is on the air, tick **New grid square** under **Alert me for** in
 Settings (off by default): a **NEW GRID** alert for a station in a square you haven't worked
 on that band, any mode. Only spots that say the locator can: your WSJT-X's decodes and RBN's
-FT8/FT4 spots, not the DX cluster's.
+FT8/FT4 spots, not the DX cluster's. A station you worked on that band in the last 24 hours
+doesn't alert, even when its QSO has no grid square or another one (its callbook's, say). After
+that day it alerts again, in case a rover moved to another square.
 
 **Zones** (the menu: none, CQ or ITU) shows the zones' borders and numbers in any view, DXCC
 or none.
@@ -3103,6 +3105,15 @@ the next backup has them. Those that came over UDP are also kept in `data/dxagen
 closing DX Agent before your logger writes its file doesn't lose them: at the next start
 they count again, and each one goes once the log read again has it (at most 2,000, for 30
 days).
+
+A QSO that comes without a grid square (in Fox/Hound, for one, the Fox doesn't send its locator
+in the exchange) takes the one the station's spots said on that band, up to two hours before or
+after the QSO: your WSJT-X's decodes, RBN's or PSKReporter's FT8/FT4 spots, or its alert. So it
+doesn't come back as NEW GRID on the band you just worked it on. With DX Agent's logbook that grid
+is saved in the QSO ahead of the callbook's, which for a DXpedition is often the operator's home;
+the callbook's only refines it when it is in the same square. With another logger it counts until
+the backup has the QSO, and from then on the grid in your log is the one that counts (still, for
+24 hours that station doesn't alert NEW GRID on that band).
 
 **Log4OM 2** needs nothing: DX Agent reads the QSOs since the backup straight from Log4OM's
 database, every 10 seconds (`logbook.live`). With the log on another computer that doesn't

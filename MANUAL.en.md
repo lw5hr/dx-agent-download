@@ -386,7 +386,7 @@ with your radio and the WinKey, sits under all three (section 13).
 | **NEW MODE** | Country worked, but not in this mode (CW, phone, digital) | on |
 | **WATCHLIST** | A call on your watchlist | on |
 | **NEW SLOT** | Country not worked on this band and mode combination | off |
-| **NEW GRID** | A grid square not worked on this band, any mode (VUCC, FFMA). Only spots that say the locator can alert: your WSJT-X's decodes and RBN's FT8/FT4 (section 10) | off |
+| **NEW GRID** | A grid square not worked on this band, any mode (VUCC, FFMA). Only spots that say the locator can alert: your WSJT-X's decodes and RBN's FT8/FT4 (section 10). A station worked on that band in the last 24 hours doesn't alert, and a QSO with no grid square (Fox/Hound) takes the one its spots said | off |
 | **NEW PREFIX** | A prefix you have never worked, on any band or mode, as the CQ WPX award counts them (LU1ABC: LU1; N8BJQ/KH9: KH9). Far fewer than NEW CALL | off |
 | **NEW CALL** | This exact call isn't in your log (lots of alerts) | off |
 | **ACTIVITY** | A POTA, SOTA, WWFF, IOTA or COTA activation at a reference you haven't worked on that band (section 9) | off |
