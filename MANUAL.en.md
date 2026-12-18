@@ -386,12 +386,12 @@ with your radio and the WinKey, sits under all three (section 13).
 | **NEW MODE** | Country worked, but not in this mode (CW, phone, digital) | on |
 | **WATCHLIST** | A call on your watchlist | on |
 | **NEW SLOT** | Country not worked on this band and mode combination | off |
-| **NEW GRID** | A grid square not worked on this band, any mode (VUCC, FFMA). Only spots that say the locator can alert: your WSJT-X's decodes and RBN's FT8/FT4 (section 10). A station worked on that band in the last 24 hours doesn't alert, and a QSO with no grid square (Fox/Hound) takes the one its spots said | off |
+| **NEW GRID** | A grid square not worked on this band, any mode (VUCC, FFMA). Only spots that say the locator can alert: your WSJT-X's decodes and RBN's FT8/FT4 (section 10). A station worked on that band in the last 24 hours doesn't alert, and a QSO with no grid square (Fox/Hound) takes the one its spots said, or the one of your QSOs with that station on that band within 6 hours when they all give the same | off |
 | **NEW PREFIX** | A prefix you have never worked, on any band or mode, as the CQ WPX award counts them (LU1ABC: LU1; N8BJQ/KH9: KH9). Far fewer than NEW CALL | off |
 | **NEW CALL** | This exact call isn't in your log (lots of alerts) | off |
 | **ACTIVITY** | A POTA, SOTA, WWFF, IOTA or COTA activation at a reference you haven't worked on that band (section 9) | off |
 | **MARATHON** | A country or CQ zone you haven't worked yet in the CQ DX Marathon (section 11) | on, while you follow the Marathon |
-| **YOU'RE HEARD** | Your own call spotted, on any band and mode, by the cluster, the RBN or, with PSKReporter live, a PSKReporter receiver: the row is highlighted in pink and says how far away and in which country the receiver is ("heard 8,912 km away, in United States"). Click it for every receiver that heard you, on the map too | on |
+| **YOU'RE HEARD** | Your own call spotted, on any band and mode, by the cluster, the RBN or, with PSKReporter live, a PSKReporter receiver: the row is highlighted in pink and says how far away and in which country the receiver is ("heard 8,912 km away, in United States"). Click it for every receiver that heard you, on the map too, with an arc in the colour of the band it heard you on; the mouse over a receiver gives its report. On the map it is a layer: the stations the other filters leave stay | on |
 | **50 MHz**, **144 MHz** | 6 m or 2 m open around you (see VHF openings, below); highlighted in green | off |
 | **ITS HOUR** | At the top of each UTC hour, a country you need that is usually heard near you at that hour (see Ventanas, below) | on |
 
@@ -845,7 +845,7 @@ the console's room in turns, so the controls add no height and the list keeps it
   frequency; you click **Enable Tx**. With TCI, WSJT-X's slice is the one that moves, so WSJT-X
   follows a band change. The call goes straight to WSJT-X, where its Status comes from, in a blink
   (no PowerShell behind it); and if the radio is already on that dial and in that mode, it isn't
-  moved at all: only WSJT-X gets the station.
+  moved at all: only WSJT-X gets the station. With WSJT-X closed the radio still tunes, and a notice says WSJT-X didn't get the station.
 
 ## 7. Let DX Agent see your QSOs at once
 

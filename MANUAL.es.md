@@ -413,12 +413,12 @@ y, con el logbook de DX Agent, tu log (sección 13). Con el logbook, debajo de l
 | **MODO NUEVO** | País trabajado, pero no en este modo (CW, fonía, digital) | activada |
 | **SIGUIENDO** | Un indicativo de tu lista de seguimiento | activada |
 | **BANDA+MODO** | País no trabajado en esta combinación de banda y modo | desactivada |
-| **GRID NUEVO** | Un grid que no trabajaste en esta banda, en cualquier modo (VUCC, FFMA). Solo avisan los spots que dicen el locator: los decodes de tu WSJT-X y FT8/FT4 de la RBN (sección 10). Una estación que trabajaste en esa banda en las últimas 24 horas no avisa, y un QSO sin grid (Fox/Hound) toma el que dijeron sus spots | desactivada |
+| **GRID NUEVO** | Un grid que no trabajaste en esta banda, en cualquier modo (VUCC, FFMA). Solo avisan los spots que dicen el locator: los decodes de tu WSJT-X y FT8/FT4 de la RBN (sección 10). Una estación que trabajaste en esa banda en las últimas 24 horas no avisa, y un QSO sin grid (Fox/Hound) toma el que dijeron sus spots, o el de tus QSOs con esa estación en esa banda dentro de las 6 horas si todos dan el mismo | desactivada |
 | **PREFIJO NUEVO** | Un prefijo que nunca trabajaste, en ninguna banda ni modo, como los cuenta el diploma CQ WPX (LU1ABC: LU1; N8BJQ/KH9: KH9). Muchas menos que INDICATIVO NUEVO | desactivada |
 | **INDICATIVO NUEVO** | Este indicativo exacto no está en tu log (genera muchísimas alertas) | desactivada |
 | **ACTIVIDAD** | Una activación de POTA, SOTA, WWFF, IOTA o COTA en una referencia que no trabajaste en esa banda (sección 9) | desactivada |
 | **MARATHON** | Un país o una zona CQ que todavía no trabajaste en el CQ DX Marathon (sección 11) | activada, si seguís el Marathon |
-| **TE ESCUCHAN** | Spotearon tu propio indicativo, en cualquier banda y modo, en el cluster, la RBN o, con PSKReporter en vivo, un receptor de PSKReporter: la fila va resaltada en rosa y dice a qué distancia y en qué país está el receptor ("te escuchan a 8.912 km, en United States"). Al hacer clic se ven todos los receptores que te escucharon, también en el mapa | activada |
+| **TE ESCUCHAN** | Spotearon tu propio indicativo, en cualquier banda y modo, en el cluster, la RBN o, con PSKReporter en vivo, un receptor de PSKReporter: la fila va resaltada en rosa y dice a qué distancia y en qué país está el receptor ("te escuchan a 8.912 km, en United States"). Al hacer clic se ven todos los receptores que te escucharon, también en el mapa, con un arco del color de la banda en la que te escucharon; al pasar el puntero sobre un receptor se ve su reporte. En el mapa es una capa: siguen las estaciones que dejan los demás filtros | activada |
 | **50 MHz**, **144 MHz** | 6 m o 2 m abiertos a tu alrededor (ver Aperturas en VHF, más abajo); resaltada en verde | desactivada |
 | **SU HORA** | Al empezar cada hora UTC, un país que te falta y que suele escucharse cerca tuyo a esa hora (ver Ventanas, más abajo) | activada |
 
@@ -897,7 +897,7 @@ consola, así los controles no le suman alto y la lista no pierde filas.
   frecuencia de la estación; vos hacés clic en **Enable Tx**. Con TCI se mueve el slice de
   WSJT-X, así WSJT-X sigue un cambio de banda. El indicativo le llega a WSJT-X en el acto, adonde
   llega su Status (sin PowerShell atrás); y si la radio ya está en ese dial y en ese modo, no se la
-  mueve: solo WSJT-X recibe la estación.
+  mueve: solo WSJT-X recibe la estación. Con WSJT-X cerrado la radio igual sintoniza, y un aviso dice que WSJT-X no recibió la estación.
 
 ## 7. Que DX Agent vea tus QSOs al instante
 

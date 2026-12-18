@@ -234,8 +234,9 @@ celdas que la estación ocupó en los últimos quince minutos llevan un anillo: 
 chance de VOACAP en esa banda y ese modo (verde desde el 50 %, amarillo desde el 10 %), y si no hay
 número queda punteado, para que no se lea como un nivel. El anillo del último spot late. Un clic en
 una celda con anillo sintoniza la radio en el último spot de esa banda y modo, como en el panel, y el
-globo dice cuál fue y que se puede hacer clic para sintonizarlo. Con radio configurada, la Estación
-tiene su botón **Sintonizar**.
+globo dice cuál fue y que se puede hacer clic para sintonizarlo. Con dos o más slices abiertos en
+AetherSDR (o dos radios configuradas), el clic abre un menú con las teclas por slice para elegir en
+cuál sintonizarlo. Con radio configurada, la Estación tiene su botón **Sintonizar**.
 
 La ficha tiene el indicativo en la tipografía de lectura, con la estrella del seguimiento al lado;
 abajo el país, la línea del DXCC, el continente, la zona CQ y la ITU, y los badges cuadrados del rango
@@ -252,6 +253,13 @@ ninguno. Sin tu grilla en Configuración no hay rumbos que mostrar. Cierra con u
 como la tecla principal del panel, con **Spotear** al lado, y **Ver solo este indicativo** debajo, con
 los enlaces a **QRZ.com**, **HamQTH** y **DXWatch** de ese indicativo a su derecha, que abren en el
 navegador del escritorio.
+
+Con dos o más slices abiertos en AetherSDR, **Sintonizar** pasa a ser una tecla por slice, como en el
+panel: arriba la línea que dice qué se va a sintonizar y qué slice, y cada tecla con la letra del slice
+y dónde está ahora. La del slice que sintonizan las frecuencias de la lista va resaltada, TX marca el
+que transmite y la del slice que transmite en el split queda apagada, con su globo: se mueve con el
+split. Con dos radios hay una tecla por radio, o una por slice para la radio que va por TCI. Con un
+solo slice queda la tecla de siempre.
 
 **Spotear** abre una línea en la misma ficha, con la frecuencia ya puesta (la de la alerta, o la de la
 radio si la alerta no trae), el comentario de hasta treinta caracteres y la tecla de publicar; antes de
@@ -312,7 +320,9 @@ reloj hasta que las escribís. Guarda en el log del agente, el que elegís en Aj
 respuesta dice qué sumó (una banda nueva, un modo nuevo, un ATNO). Un QSO a medio escribir no se
 pierde al cambiar de tema. Si escribís un indicativo a mano, la ficha, la Grilla, Este indicativo,
 el mapa y el log siguen esa estación sin pisar la frecuencia ni el modo que cargaste, también al
-guardar con Enter o con Guardar.
+guardar con Enter o con Guardar. Con dos o más slices abiertos en AetherSDR, debajo de los campos
+aparecen las teclas por slice de la estación elegida, sin texto: sintonizás su spot en el slice que
+elegís. Con un solo slice no aparecen.
 
 Arriba del formulario hay una línea con la estación, la fecha y la hora UTC con las que se va a
 guardar el QSO: las del formulario si las tiene, y si no las del reloj. Se escribe solo cuando cambia
@@ -371,6 +381,15 @@ radio da el S-metro, va debajo, con su escala hasta S9 y +20, +40 y +60. La vent
 `radio` del agente (`/api/v1/events`), así que todo esto se mueve con el dial y no espera a la próxima
 consulta; si la conexión se corta, se reconecta sola.
 
+Con AetherSDR, cada uno de los otros slices tiene su propia línea debajo del VFO: su letra en el color
+del slice, la frecuencia (la rueda del mouse sobre una cifra la mueve en esa cifra, y un doble clic
+deja escribirla), la banda y el modo. Todo lo de esa línea manda a `/api/v1/rig/slice` y mueve ese
+slice solo, sin tocar el split ni el que sigue el formulario; la rueda sigue la misma regla que la del
+VFO: se ve al toque, sale cuando la rueda se detiene 150 ms, un pedido a la vez por slice y gana el
+último. El slice que transmite en el split tiene su línea con TX y no cambia de banda: si elegís otra,
+la barra de estado dice por qué y la línea vuelve a lo que dice la radio. Con dos radios, los slices
+son los de la radio que va por TCI.
+
 Arriba del panel **Controles**, a la izquierda, están las teclas de banda de la radio: veinte, con la
 de la banda en la que está marcada con el borde del acento, y un clic mueve la radio. Con flrig y su
 protección de TX en «block», la radio se muestra pero no se mueve desde acá, igual que en el panel; si
@@ -419,13 +438,24 @@ pile-up. El ancho del filtro de recepción se dibuja sobre el VFO, y cuando el c
 dibujo: si lo ponés en un costado la frecuencia corre para abajo y el rastro va al costado; si queda
 abajo, la frecuencia corre a lo ancho y el rastro sube. Se puede flotar y dejar en otro monitor, y la
 ventana recuerda dónde quedó. La rueda acerca y aleja, arrastrar mueve por la banda, un clic
-sintoniza la radio de ese panel y el clic derecho abre la ficha de la estación. Con el teclado, las
+sintoniza la radio de ese panel (con dos o más slices en su AetherSDR, abre un menú con la tecla de
+cada slice para elegir en cuál) y el clic derecho abre la ficha de la estación. Con el teclado, las
 flechas recorren las estaciones en el sentido en que se ve la banda, Enter sintoniza la elegida y con
 Mayús van solo por las que generaron una alerta. **Solo la lista** deja las estaciones que la lista
 muestra, y **◎** vuelve al VFO. Se le pregunta al agente cada dos segundos y solo mientras el panel
 está a la vista, nunca por cada spot. Con dos radios, un clic en el encabezado del panel, donde están
 el nombre y la frecuencia de su radio, la hace la activa: la que sigue el formulario del QSO y la que
-sintonizan las frecuencias de la lista.
+sintonizan las frecuencias de la lista. Con una radio por TCI en AetherSDR, el menú contextual del
+bandmap tiene la opción **Mostrar el espectro detrás del bandmap (beta)** para dibujar el
+panadaptador detrás de los indicativos y del VFO, sobre una escala fija respecto del piso de ruido y
+con la rampa de calor de AetherSDR (azul en el piso, verde y amarillo en el medio, rojo en las
+señales fuertes). Se pide una vez por segundo solo mientras el panel está a la vista, y si la radio
+no manda filas o está en otro modo, una línea debajo del encabezado dice por qué. Con la misma
+opción, la estela se vuelve un waterfall: lo que se escuchó en cada frecuencia en la última media
+hora, con la misma escala de tiempo que los puntos de los spots, así que cada punto cae sobre la
+señal que lo originó. El piso de ruido no se pinta, y cada columna se queda con lo más fuerte de su
+tramo, así que basta un período de FT8 para que quede marcado. La historia empieza cuando se prende
+la opción, se guarda en la ventana mientras está abierta y se borra al apagarla.
 
 La **Lista** filtra como el panel: las fichas de arriba son los tipos de alerta (ATNO, DXpedición
 que falta, banda nueva, modo nuevo, banda+momento, seguimiento, su hora), después las bandas y los
@@ -568,7 +598,8 @@ arriba. Se pide al abrir la vista y cada cinco minutos mientras está a la vista
 «no cambió» mientras no registres un QSO, así que la misma lista no viaja de nuevo.
 
 El **mapa** es la última vista: el mundo con los colores del tema (océano, tierra, bordes y grilla
-propios de cada uno) y los spots del momento como puntos del color de su tipo, más grandes los ATNO.
+propios de cada uno) y los spots del momento como puntos del color de su tipo, más grandes los ATNO, con un borde fino
+del color del panel para que no se fundan donde hay muchos juntos.
 Los puntos crecen con el tamaño del mapa y, un poco, al acercarlo. Los que el agente ubica en el centro de su país se corren un poco para no taparse, y al pasar el
 puntero dicen que el lugar es aproximado. La rueda acerca, arrastrar mueve, y un doble clic o **Ver el mundo entero** vuelven al
 principio; de cerca aparecen los estados y las provincias. El mapa plano da la vuelta de costado: al
@@ -606,6 +637,20 @@ dibuja con las mismas formas y letras que la ventana, así que se ve nítido al 
 la ventana de guardado con el nombre `dx-agent-mapa-AAAAMMDD-HHMMZ.pdf` (UTC), y la barra de
 estado dice dónde quedó o por qué no se pudo guardar. Anda también con el mapa en su propia
 ventana.
+
+En la misma barra, después de las capas, está **Filtros**, con los filtros de la lista para
+cambiarlos sin salir del mapa. La tecla dice cuántos hay prendidos, y al lado aparece cada uno como
+en su tecla: el tipo con su código en el recuadro (B+M), la banda y el modo con su color, y el resto
+en palabras; sin ninguno dice «ninguno, se ve todo». Al tocarla se abre un menú con las bandas, los
+modos, Te falta, los demás tipos de alerta, los continentes, Ver, la Actividad y **Limpiar filtros**,
+con las mismas cuentas que en la lista. Son los mismos filtros: lo que cambies acá cambia la lista, y
+al revés. Anda igual con **Sin paneles** y con el mapa en otra ventana, donde la lista no se ve. La
+búsqueda y el filtro de un solo indicativo se cambian en la lista, pero el resumen los nombra.
+**Te escuchan** tiene su propia tecla antes de Filtros, porque en el mapa también dibuja quién te
+escucha, cada arco del color de la banda en que te escuchó (con el puntero sobre un receptor, la línea de abajo
+dice banda, modo, señal en dB, distancia, por dónde llegó el reporte y hace cuánto): prendela y apagala desde ahí, igual que en la lista. En el mapa es una capa y
+no un filtro: con ella activada siguen las estaciones que dejan los demás filtros (los otros tipos
+elegidos, o todos si no hay ninguno), mientras la lista muestra solo los spots de tu indicativo.
 
 Sobre el mundo se ve el lado de noche y el borde entre el día y la noche, la grisalla. La posición del
 sol se calcula con la misma cuenta que usa el panel, así los dos coinciden, y el mapa la rehace cada

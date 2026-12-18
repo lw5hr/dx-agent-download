@@ -234,7 +234,8 @@ was spotted on in the last fifteen minutes get a ring: it takes the colour of VO
 band and mode (green from 50 %, yellow from 10 %), and with no figure it is dotted, so it never reads
 as a level. The newest spot's ring beats. Clicking a ringed cell tunes the radio to that band and
 mode's newest spot, as on the panel, and the tooltip says which spot it was and that a click tunes
-it. With a radio set up, the Station has its **Tune** button.
+it. With two or more slices open in AetherSDR (or two radios set up), the click opens a menu of the
+slice keys to pick which one to tune. With a radio set up, the Station has its **Tune** button.
 
 The card has the call in the readout face, with the watchlist's star beside it; under it the country,
 the DXCC line with the continent, the CQ and ITU zones, and the square badges of the Most Wanted rank
@@ -249,6 +250,13 @@ says so even if VOACAP picks neither. Under 10 % neither is marked. With no grid
 are no headings to show. It closes with a rule and its buttons: **Tune** across the card, as the panel's main key, with
 **Spot it** beside it, and **Show only this call** under it, with the **QRZ.com**, **HamQTH** and
 **DXWatch** links for that call at its right, which open in the desktop's browser.
+
+With two or more slices open in AetherSDR, **Tune** becomes one key per slice, as on the panel: the
+line above says what is being tuned and to which slice, and each key carries the slice's letter and
+where it is now. The key the list's frequencies tune stands out, TX marks the one that transmits,
+and the split's transmitting slice stays disabled with its tooltip: it moves with the split. With
+two radios there is one key per radio, or one per slice for the radio on TCI. With a single slice
+the Tune key stays as it always was.
 
 **Spot it** opens a line in the card itself, with the frequency already in it (the alert's, or the
 radio's when the alert has none), a comment of up to thirty characters and the key that posts it; it
@@ -301,7 +309,9 @@ and the RSTs follow the mode; the UTC date and time follow the clock until you t
 into the agent's own logbook, the one chosen in Settings → Log. The answer says what it added (a new
 band, a new mode, an ATNO). A QSO half typed survives a theme change. When you type a call by
 hand, the card, the Grid, This call, the map and the log follow that station without overwriting
-the frequency or mode you typed, including when you save with Enter or Save.
+the frequency or mode you typed, including when you save with Enter or Save. With two or more
+slices open in AetherSDR, the slice keys of the picked station show under the fields, without the
+line: you tune its spot onto the slice you pick. With a single slice they don't show.
 
 Above the form there is a line with the station, the date and the UTC time the QSO will be saved
 with: the form's when it has them, the clock's when not. It is written only when what it says
@@ -357,6 +367,15 @@ scale up to S9 and +20, +40 and +60. The window follows the agent's `radio` even
 (`/api/v1/events`), so all of this moves with the dial instead of waiting for the next poll; if the
 connection drops, it connects again by itself.
 
+With AetherSDR, each of the other slices has a line of its own below the VFO: its letter in the
+slice's colour, the frequency (the mouse wheel on a digit moves it by that digit, and a double-click
+types it), the band and the mode. Everything on that line goes to `/api/v1/rig/slice` and moves that
+slice alone, without touching the split or the slice the form follows; its wheel follows the main
+VFO's rule: shown at once, sent once the wheel rests for 150 ms, one request at a time per slice,
+and the last one wins. The slice that transmits in the split has its line with TX and doesn't change
+band: picking another one puts the agent's reason in the status bar and the line back to what the
+radio says. With two radios, the slices are the TCI radio's.
+
 On top of the **Controls** dock, on the left, are the radio's band keys: twenty of them, the one the
 radio is on edged in the accent, and a click moves the radio. With flrig and its TX guard on "block", the
 radio is shown but not moved from here, as in the panel; with no radio set up or one that isn't
@@ -404,12 +423,24 @@ drawn over the VFO, and when a spot's comment says "UP 5" or "UP 5-10" a bracket
 listens. The panel's shape decides the drawing: on a side the frequency runs down and the trail goes
 to the side; at the bottom the frequency runs across and the trail rises. It can be floated to another
 monitor, and the window remembers where it was left. The wheel zooms, a drag moves along the band, a
-click tunes that panel's radio and a right click opens the station's card. With the keyboard, the
+click tunes that panel's radio (with two or more slices in its AetherSDR, it opens a menu with a key
+per slice to pick which one) and a right click opens the station's card. With the keyboard, the
 arrows walk the stations the way the band is drawn, Enter tunes the picked one and Shift goes only
 through the ones that made an alert. **List only** leaves the stations the list shows, and **◎** goes
 back to the VFO. The agent is asked every two seconds, and only while the panel is in view, never per
 spot. With two radios, a click on the panel's header, where its radio's name and frequency are, makes
-that radio the active one: the one the QSO form follows and the list's frequencies tune.
+that radio the active one: the one the QSO form follows and the list's frequencies tune. With a
+radio on TCI through AetherSDR, the bandmap's context menu has **Show the spectrum behind the
+bandmap (beta)** to draw the panadapter behind the calls and the VFO, on a fixed scale over the
+noise floor and with AetherSDR's heat-map ramp (blue at the floor, green and yellow in the middle,
+red on the strong signals).
+It asks once a second only while the panel is in view, and if the radio sends no rows or uses
+another mode, a line under the header says why. The same option turns the trail into a waterfall:
+what was heard on each frequency over the last half hour, on the same time scale as the spots' dots,
+so each dot lands on the signal it came from. The noise floor isn't painted, and each column keeps
+the strongest of its stretch, so a single FT8 period is enough to leave a mark. The history starts
+when the option is turned on, is kept in the window while it is open, and is cleared when it is
+turned off.
 
 The **List** filters as the panel does: the chips on top are the alert types (ATNO, DXpedition you
 need, new band, new mode, band+slot, watchlist, its hour), then the bands and the mode groups, and the
@@ -545,7 +576,8 @@ minutes while it is in sight, and the agent answers "not changed" while you log 
 list does not travel again.
 
 The **map** is the last view: the world in the theme's own colours (ocean, land, borders and grid per
-theme) with the spots of the moment as dots in their type's colour, the ATNOs bigger. The dots grow
+theme) with the spots of the moment as dots in their type's colour, the ATNOs bigger, each with a thin
+edge in the panel's colour so they don't melt together where many sit close. The dots grow
 with the size of the map and, a little, as you zoom in. The ones the
 agent places at their country's centre are nudged apart so they don't hide each other, and the
 pointer over them says the place is approximate. The wheel zooms, dragging moves, and a double click or **Whole world** goes back to the
@@ -583,6 +615,20 @@ selected station with its path), without the pointer or the grid card. It is dra
 same shapes and words as the window, so it stays sharp when zoomed in. It opens the save dialog
 named `dx-agent-mapa-YYYYMMDD-HHMMZ.pdf` (UTC), and the status bar says where it went or why it
 could not be saved. It also works with the map in its own window.
+
+In the same bar, after the layers, is **Filters**: the list's filters, to change them without leaving
+the map. The key says how many are on, and next to it each one as its key shows it: a type's code in its
+box (B+M), the band and the mode in their colours, and the rest in words; with none on it says "none,
+everything shows". It opens a menu with the bands, the modes, You need, the other alert
+types, the continents, View, Activity and **Clear filters**, with the same counts as the list. They
+are the same filters: what you change here changes the list, and the other way round. It works the
+same with **No panels** and with the map in its own window, where the list is out of sight. The search
+and the one-call filter are changed in the list, but the summary names them. **You're heard** has a
+key of its own before Filters, because on the map it also draws who hears you, each arc in the colour of the band it heard you on (with the pointer over a receiver, the line at the
+foot says band, mode, signal in dB, distance, the feed that brought the report and how long ago): turn it on and off
+there, as in the list. On the map it is a
+layer, not a filter: with it on, the stations the other filters leave stay (the other types picked,
+or all of them with none), while the list shows only the spots of your own call.
 
 Over the world, the night side and the edge where day meets night, the greyline. The sun's place is
 worked out with the same maths the panel uses, so both agree, and the map rebuilds it once a minute
