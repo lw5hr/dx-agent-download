@@ -1348,6 +1348,16 @@ search and filters as they are (none: the whole log; **All**: every callsign's l
 oldest first, with every field each QSO has, as `DXAgent-<CALL>-<date>-<time>.adi` in your browser's
 downloads.
 
+**Fill from the callbook**, in the same bar, completes the QSOs the log shows that lack a name, QTH
+or grid square (and their state and county on the way), without overwriting anything. It first uses
+what your other QSOs with the same callsign already say, with no lookup; the rest are asked to your
+callbook accounts, once per callsign and with a one-second pause, in the background. Before starting
+it says how many QSOs and callsigns there are; while it runs, the jobs' box shows the progress and a
+**Stop** button, and at the end how many were filled, how many came from your own log and how many
+callsigns no callbook knows. A callbook that refuses the login (QRZCQ without Premium, for one) is
+left out and the others go on. If it ends while you are in another view, the result shows when you
+come back to the Log. The desktop window has the same button.
+
 **A click on a QSO opens it right there**, over its row, with all its fields: **Save changes** (or Enter)
 changes it without leaving the view, **Delete** deletes it once you confirm, and Esc or a click
 outside leaves it as it was. **RX kHz** and **TX kHz** say where you listened and where you

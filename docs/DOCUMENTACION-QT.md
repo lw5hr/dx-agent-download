@@ -276,17 +276,22 @@ Otros dos paneles completan la ficha, en pestañas junto a la Grilla: **Propagac
 Propagación es la grilla de VOACAP para las próximas 24 horas UTC: una fila por banda (las que usás, según
 Configuración), una celda por hora y, en cada una, la chance de un QSO en los dos sentidos con el modo que
 elijas (CW, SSB, FT8, FT4, RTTY; al principio, el de la fila elegida). La hora actual lleva borde, la banda
-del camino va en negrita, una esquina marcada quiere decir que esa hora anda mejor por paso largo, y un
-cuadro vacío es una banda para la que VOACAP no da número a esa distancia. El globo de cada celda trae la
-chance, el SNR que se necesita y el que hay, la MUF y el rumbo. Abajo dice con qué se calculó (tu potencia,
-antena y ruido, y el SSN) y qué ionosondas la corrigieron. Las 24 horas se piden una vez por estación y
-hora: elegir la misma otra vez en los diez minutos siguientes no vuelve a pedirlas. Se piden mientras la
+del camino va en negrita, las celdas rayadas son las horas que andan mejor por paso largo, y un cuadro
+vacío es una banda para la que VOACAP no da número a esa distancia. El globo de cada celda trae la chance,
+el SNR que se necesita y el que hay, la MUF, el rumbo y de dónde salió el número de manchas de esa fila.
+Abajo dice con qué se calculó (tu potencia, antena y ruido, y el SSN) y qué ionosondas la corrigieron.
+Debajo va **VOACAP contra el aire**: cuántas veces acertó en los últimos 30 días, en total y por banda y
+por hora UTC, con las tablas plegadas que se abren en un clic; el pliegue se recuerda para la próxima
+vez. Es un solo resumen para todas las estaciones: se pide con el panel a la vista y VOACAP prendido, y
+se guarda cinco minutos. Con VOACAP apagado en Configuración → Propagación el panel lo avisa y no pide
+nada, como la pestaña del panel del navegador, que se esconde. Las 24 horas se piden una vez por estación
+y hora: elegir la misma otra vez en los diez minutos siguientes no vuelve a pedirlas. Se piden mientras la
 ficha o este panel estén a la vista: la ficha también las usa para marcar en los rumbos el paso que
 VOACAP da por mejor. **Quién la oye** dice, en la banda del camino, si la estación se escuchó cerca tuyo
 (RBN, cluster, WSJT-X), en qué otras bandas sí, y lista los receptores del más cercano al más lejano. Con
 **Consultar PSKReporter** pedís los receptores de FT8 y FT4 (el agente permite una consulta cada cinco
 minutos); con PSKReporter en vivo no hace falta el botón: el panel dice desde cuándo se sigue la estación y
-cuántos receptores van. Todavía falta la caja de cuánto acertó VOACAP.
+cuántos receptores van.
 
 Los **Ajustes** se editan en la ventana (Archivo → Configuración, o Ctrl+,), con las nueve pestañas
 de la página del panel: Estación, Log, LoTW, Alertas, Propagación, Marathon, Fuentes de spots, Radio
@@ -470,7 +475,8 @@ queda guardada durante la sesión y la ventana recuerda si estaba prendida.
 En el medio hay cuatro vistas, como el segmento del panel: **Lista**, **Log**, **Expediciones** y
 **Mapa**. El log es una sola tabla dibujada, como la línea de tiempo de Expediciones: una fila por
 QSO con su hora UTC (el año solo cuando no es el actual), el indicativo, la banda, los kHz, el modo,
-el RST, el país, la confirmación y el comentario. La columna **CFM** dice de un vistazo cómo está
+el RST, el país, el nombre, el grid, la confirmación y el comentario. En una ventana muy angosta se
+ocultan, en este orden, el comentario, el RST, el nombre, el grid y el país. La columna **CFM** dice de un vistazo cómo está
 cada QSO en LoTW, en Club Log y en QSL de papel, con los colores del panel, y la leyenda arriba de
 la tabla explica qué significa cada uno; el tooltip de la fila cuenta el QSO entero. El nombre de
 cada columna ordena por ella, el mismo nombre otra vez lo da vuelta, y la columna en uso dice para
@@ -519,6 +525,33 @@ QSOs que la vista muestra, con su búsqueda y sus filtros y con todos sus campos
 nuevo, en el archivo que elijas; si no hay ninguno, lo dice sin abrir la ventana de archivos. El
 archivo lo arma el agente y la ventana lo guarda donde elegís; al terminar, la barra de estado dice
 cuántos QSOs fueron y dónde quedó.
+
+**Importar QSOs…** está al lado de **Exportar ADIF** y hace lo mismo que el botón del panel: abre
+la ventana de archivos y agrega los QSOs del ADIF (o del .zip de un backup) al logbook del
+indicativo que muestra la vista Log; con **Todos** y más de un indicativo, antes abre un menú para
+elegir en cuál. Si el archivo trae QSOs sin STATION_CALLSIGN y tenés más de un indicativo, pregunta
+a qué logbook va lo de cada operador antes de importar. Mientras corre, la caja de trabajos de abajo
+muestra el archivo, el indicativo y cuántos QSOs van; al terminar dice cuántos entraron, cuántos ya
+estaban, los operadores que mandaste a otro logbook, los que quedaron afuera y los de otros
+indicativos, o el error, y la tabla se vuelve a pedir sola para mostrar los QSOs nuevos. Es el mismo
+camino que **Importar ADIF…** de Configuración → Tu logbook: ese botón sigue ahí y muestra el mismo
+progreso y resultado.
+
+**Completar con el callbook** está después de **Importar QSOs…** y hace lo mismo que el botón del
+panel: toma los QSOs que muestran la búsqueda y los filtros y no tienen nombre, QTH o grilla, y
+completa solo los campos vacíos (nombre, QTH, grilla y, de paso, estado y condado) con lo que
+contesten las cuentas de callbook configuradas (primero, lo que ya dicen tus otros QSOs con el mismo
+indicativo, sin consultar a nadie),
+una consulta por indicativo y con una pausa entre consultas. Antes de empezar cuenta cuántos QSOs e
+indicativos hay y te dice con qué cuentas va a consultar; si no hay ninguna, te ofrece abrir
+Configuración → Log, y si no hay nada para completar lo dice ahí mismo. Mientras corre, la caja de
+trabajos muestra cuántos QSOs se completaron y el paso en que va, con el botón **Frenar**; al
+terminar dice cuántos quedaron completos y cuántos indicativos no conoce ningún callbook, y qué
+callbook quedó afuera y por qué (un login rechazado o una cuota lo dejan afuera y los demás siguen),
+o el error si no quedó ninguno, y la tabla se vuelve a pedir sola. Lo que ya estaba
+escrito no se pisa. Si el trabajo se arrancó en el panel, o terminó mientras mirabas otra vista o
+con la ventana cerrada, al abrir el Log la caja sigue el progreso o muestra el resultado una sola
+vez, y la tabla trae los datos nuevos.
 
 Si esta copia sincroniza con otra, arriba de la tabla hay un botón **Sincronizar copias**, al lado de
 los demás: manda lo tuyo y trae lo de la otra, y mientras corre queda ocupado. Su tooltip dice cuándo

@@ -266,18 +266,22 @@ off and its tooltip says where to set it up.
 Two more panels complete the card, in tabs beside the Grid: **Propagation** and **Who hears it**.
 Propagation is VOACAP's grid for the next 24 UTC hours: a row per band (the ones you use, from Settings), a
 cell per hour and, in each, the chance of a QSO both ways for the mode you choose (CW, SSB, FT8, FT4, RTTY;
-the mode of the picked row at first). The current hour has an outline, the band of the path is in bold, a
-marked corner means that hour is better by the long path, and an empty frame is a band VOACAP has no figure
-for at that distance. A cell's tooltip carries the chance, the SNR needed and had, the MUF and the bearing.
-Under it, what it was worked out with (your power, antenna and noise, and the SSN) and which ionosondes
-corrected it. The 24 hours are asked once per station and hour: picking the same one again within ten
-minutes does not ask again. They are asked while the card or this panel is in sight: the card needs them
-too to mark, in the beam headings, the way VOACAP says is better. **Who hears it** says, on the band of
-the path, whether the station was heard near you (RBN, cluster, WSJT-X), on which other bands it was, and
-lists the receivers from the nearest to the furthest. **Check PSKReporter** asks for the FT8 and FT4
-receivers (the agent allows one query every five minutes); with PSKReporter live the button is not needed:
-the panel says since when the station is followed and how many receivers so far. Still missing: the box on
-how right VOACAP has been.
+the mode of the picked row at first). The current hour has an outline, the band of the path is in bold,
+striped cells mean that hour is better by the long path, and an empty frame is a band VOACAP has no figure
+for at that distance. A cell's tooltip carries the chance, the SNR needed and had, the MUF, the bearing
+and where that row's sunspot number came from. Under it, what it was worked out with (your power, antenna
+and noise, and the SSN) and which ionosondes corrected it. Below that is **VOACAP against the air**: how
+often it was right over the last 30 days, as a whole and by band and UTC hour, with the tables folded and
+a click away; the fold is kept for the next run. It is one summary for every station: it is asked with
+the panel in sight and VOACAP on, and kept for five minutes. With VOACAP off in Settings → Propagation
+the panel says so and asks for nothing, as the browser panel hides its tab. The 24 hours are asked once
+per station and hour: picking the same one again within ten minutes does not ask again. They are asked
+while the card or this panel is in sight: the card needs them too to mark, in the beam headings, the way
+VOACAP says is better. **Who hears it** says, on the band of the path, whether the station was heard near
+you (RBN, cluster, WSJT-X), on which other bands it was, and lists the receivers from the nearest to the
+furthest. **Check PSKReporter** asks for the FT8 and FT4 receivers (the agent allows one query every five
+minutes); with PSKReporter live the button is not needed: the panel says since when the station is
+followed and how many receivers so far.
 
 **Settings** are edited in the window (File → Settings, or Ctrl+,), with the nine tabs of the
 panel's page: Station, Log, LoTW, Alerts, Propagation, Marathon, Spot sources, Radio and Other.
@@ -450,7 +454,8 @@ everything shows, and **Clear filters** unsets them all. The search waits for a 
 The middle has five views, as the panel's segment: **List**, **Log**, **Expeditions**, **References**
 (which shows with an Activity picked in the filters) and **Map**. The
 log is one painted table, as Expeditions' timeline: a row per QSO with its UTC (the year only when it
-isn't this one), call, band, kHz, mode, RST, country, confirmation and comment. The **CFM** column
+isn't this one), call, band, kHz, mode, RST, country, name, grid, confirmation and comment. On a very narrow window the
+comment, the RST, the name, the grid and the country are hidden, in that order. The **CFM** column
 says at a glance how each QSO stands in LoTW, Club Log and paper QSL, in the panel's colours, and the
 legend above the table explains each one; the row's tooltip tells the whole QSO. A column's name
 orders by it, the same name again turns it around, and the column in use says which way; the header
@@ -496,6 +501,30 @@ card, and the log table shows the card in its column. **Export ADIF** saves the 
 with its search and filters and every field, oldest first, into the file you pick; with none it says
 so without opening the file window. The agent builds the file and the window saves it where you say;
 when it ends, the status bar says how many QSOs went and where the file is.
+
+**Import QSOs…** sits next to **Export ADIF** and does what the panel's button does: it opens the
+file window and adds the ADIF's QSOs (or a backup's .zip) to the logbook of the callsign the Log
+shows; with **All** and more than one callsign, it first opens a menu to pick which one. When the
+file has QSOs without STATION_CALLSIGN and you have more than one callsign, it asks which logbook
+each operator's QSOs go to before importing. While it runs, the jobs' box below shows the file, the
+callsign and how many QSOs so far; when it ends it says how many went in, how many were already
+there, the operators sent to another logbook, those left out and those of other callsigns, or the
+error, and the table asks for the new QSOs by itself. It is the same path as **Import ADIF…** in
+Settings → Your logbook: that button stays there and shows the same progress and result.
+
+**Fill from the callbook** sits after **Import QSOs…** and does what the panel's button does: it
+takes the QSOs the search and filters show that lack a name, QTH or grid and fills only the empty
+fields —name, QTH, grid, and state and county on the way— with what the configured callbook
+accounts answer (first what your other QSOs with the same callsign already say, with no lookup), one lookup per callsign and with a
+pause between lookups. Before starting it counts how many QSOs and callsigns there are and says
+which accounts it will ask; with none it offers to open Settings → Log, and with nothing to fill it
+says so right there. While it runs, the jobs' box shows how many QSOs were filled and which step it
+is on, with the **Stop** button; when it ends it says how many were completed and how many callsigns
+no callbook knows, and which callbook was left out and why (a refused login or a quota leaves one
+out and the others go on), or the error if none was left, and the table asks for
+the QSOs again by itself. What was already written is not overwritten. If the job was started from
+the panel, or ended while another view was in sight or the window was closed, opening the Log
+follows its progress or shows the result once, and the table brings the new data.
 
 If this copy syncs with another one, a **Sync copies** button sits above the table, next to the rest:
 it sends yours and brings in the other's, and it stays busy while it runs. Its tooltip says when the

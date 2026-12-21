@@ -1421,6 +1421,16 @@ el log, con su búsqueda y sus filtros como están (sin filtros: el log entero; 
 de todos tus indicativos juntos), del más viejo al más nuevo, con todos los campos de cada QSO, como
 `DXAgent-<INDICATIVO>-<fecha>-<hora>.adi` en las descargas del navegador.
 
+**Completar con el callbook**, en la misma barra, completa los QSOs que muestra el log y no tienen
+nombre, QTH o grid (y de paso su estado y su condado), sin pisar nada. Primero usa lo que ya dicen
+tus otros QSOs con el mismo indicativo, sin consultar a nadie; el resto se lo pregunta a tus cuentas
+de callbook, una vez por indicativo y con una pausa de un segundo, en segundo plano. Antes de
+empezar te dice cuántos QSOs e indicativos hay; mientras corre, la caja de trabajos muestra el
+progreso y el botón **Frenar**, y al final cuántos se completaron, cuántos salieron de tu propio log
+y cuántos indicativos no conoce ningún callbook. Si un callbook rechaza el login (QRZCQ sin Premium,
+por ejemplo), queda afuera y los demás siguen. Si termina mientras estás en otra vista, el resultado
+aparece cuando volvés al Log. La ventana de escritorio tiene el mismo botón.
+
 **Un clic en un QSO lo abre ahí mismo**, sobre su fila, con todos sus campos: **Guardar cambios** (o Enter)
 lo cambia sin salir de la vista, **Borrar** lo borra después de confirmar, y Esc o un clic afuera lo
 deja como estaba. **RX kHz** y **TX kHz** dicen dónde escuchaste y dónde transmitiste, acá y en el

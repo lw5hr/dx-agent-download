@@ -3171,6 +3171,29 @@ necesitan archivo: cada uno tiene su logbook.
   en todos los QSOs. Los que mandás a otro indicativo entran en su logbook en la misma importación,
   y cada QSO queda con su `STATION_CALLSIGN`. **Exportar ADIF** también lo escribe en los QSOs que
   no lo tienen, así el archivo dice de quién es cada uno.
+- **Completar con el callbook**, en la barra de la vista Log (y en la ventana): completa `NAME`,
+  `QTH`, `GRIDSQUARE`, `STATE` y `CNTY` de los QSOs que dejan la búsqueda y los filtros, con los
+  callbooks configurados en Configuración → Log. Antes de empezar dice cuántos QSOs y cuántos
+  indicativos va a consultar y con qué cuentas; si no hay cuentas, lo avisa y abre Configuración.
+  Solo llena las casillas vacías y no pisa nada: un grid de 4 caracteres que vino del intercambio
+  queda como está. Entran solo los QSOs sin nombre, QTH o grid; el estado y el condado se completan
+  de paso, pero no hacen entrar a un QSO por sí solos (están vacíos en casi todos los QSOs de fuera
+  de EE. UU., y se consultaría el log entero cada vez). Primero usa lo que ya dicen tus otros
+  QSOs con el mismo indicativo, en cualquiera de tus logbooks, sin consultar a nadie y sin pausa:
+  cada campo sale del QSO más nuevo que lo tiene. De un indicativo portátil o móvil (/P, /M, /MM,
+  /AM) toma solo el nombre, porque el QTH y el grid se mueven con él. El resultado dice cuántos
+  QSOs se completaron con datos de tu propio log. Hace una consulta por indicativo, con una pausa de un segundo entre consultas de
+  red, en segundo plano y con un botón para frenarlo; el progreso y el resultado salen en la caja
+  de trabajos, con cuántos QSOs se completaron y cuántos indicativos no conoce ningún callbook. Las
+  respuestas de esa tanda se guardan aparte del caché del formulario. Si un callbook rechaza el login
+  o llega a su cuota, queda afuera por el resto de la tanda y los demás siguen; el resultado dice
+  cuál fue y por qué (QRZCQ, por ejemplo, solo contesta a los programas con una cuenta Premium). El
+  trabajo se frena solo cuando no queda ningún callbook. Si te vas de la vista Log o recargás la
+  página mientras corre, al volver la caja sigue mostrando el progreso; si terminó sin que lo
+  vieras, al volver te muestra el resultado una sola vez. Como solo completa campos que no están en
+  la lista que se vuelve a subir (indicativo, fecha, hora, banda, frecuencia y modo), esos QSOs no
+  se marcan para subir de nuevo a LoTW, Club Log ni QRZ.com; si sincronizás con otra copia, el
+  cambio viaja por el diario como cualquier edición.
 - **Pasar a**, en la barra de la vista Log, lleva los QSOs tildados, o todos los que listan los
   filtros, al logbook de otro indicativo: es para arreglar un archivo que ya entró mezclado. Viene
   apagado y se prende en Configuración → Log → **La vista Log** (`[logbook] move`), con más de un
@@ -3530,7 +3553,8 @@ necesitan archivo: cada uno tiene su logbook.
   que conoce el indicativo. Lo que le falte a su respuesta, como el QTH o el grid de QRZ.com sin
   suscripción, lo completan los siguientes.
 - Se consultan cuando elegís una estación o la clickeás en la vista Log, una vez por indicativo
-  mientras DX Agent está abierto, en memoria y nunca en disco. Su nombre, QTH y grid llenan los del
+  mientras DX Agent está abierto, en memoria y nunca en disco. También los consulta **Completar con
+  el callbook** en la vista Log, uno por indicativo y con una pausa entre consultas. Su nombre, QTH y grid llenan los del
   formulario que estén vacíos, y el grid de 4 caracteres de un spot pasa a ser el de 6 del callbook
   cuando coinciden; el recuadro dice de qué callbook vino.
 Al editar un QSO

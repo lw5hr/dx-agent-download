@@ -2577,6 +2577,28 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
   Those you send to another callsign go into its logbook in the same import, and each QSO keeps
   its `STATION_CALLSIGN`. **Export ADIF** writes it too on the QSOs that don't have it, so the
   file says whose each one is.
+- **Fill from the callbook**, in the Log view's bar (and in the window): fills `NAME`, `QTH`,
+  `GRIDSQUARE`, `STATE` and `CNTY` of the QSOs the search and filters leave, with the callbooks set
+  up in Settings → Log. Before starting it says how many QSOs and callsigns it will look up and
+  which accounts it uses; with no account it says so and opens Settings. It only fills empty boxes
+  and never overwrites: a 4-character grid from the exchange stays as it is. Only QSOs without a
+  name, QTH or grid square go in; their state and county are filled on the way, but never bring a
+  QSO in by themselves (they are empty in almost every QSO outside the US, and the whole log would
+  be looked up each time). What your other QSOs with the same callsign already say, in any of your
+  logbooks, is used first, with no lookup and no pause: the newest QSO that has each field. A
+  portable or mobile callsign (/P, /M, /MM, /AM) only takes the name from them, since its QTH and
+  grid move with it. The result says how many QSOs came from your own log. It makes one lookup
+  per callsign, with a one-second pause between network lookups, in the background and with a stop
+  button; the progress and the result show in the jobs' box, with how many QSOs were filled and how
+  many callsigns no callbook knows. The answers of that run are kept apart from the form's cache. A
+  callbook that refuses the login or hits its quota is left out for the rest of the run and the
+  others go on; the result says which one and why (QRZCQ, for one, only answers programs with a
+  Premium account). The job stops only when no callbook is left. If you leave the Log view or
+  reload the page while it runs, the box goes on with its progress when you come back; if it ended
+  out of sight, coming back shows the result once. Since it only fills
+  fields outside the ones an edit uploads again (callsign, date, time, band, frequency and mode),
+  those QSOs aren't marked to upload again to LoTW, Club Log or QRZ.com; if you sync with another
+  copy, the change travels in the journal as any edit does.
 - **Move to**, in the Log view's bar, takes the ticked QSOs, or every one the filters list, to
   another callsign's logbook: it fixes a file that went in mixed. It comes off and is turned on in
   Settings → Log → **The Log view** (`[logbook] move`), with more than one callsign: so it takes no
@@ -2853,7 +2875,8 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
   **Ask first** before the others (HamQTH, say, without a QRZ.com subscription:
   `first = "hamqth"` in `[callbook]`), and the first that knows the call answers; what its answer lacks (no QTH or grid square from QRZ.com without
   its subscription) the next ones fill in. They are asked when you pick a station or click it in the Log view, once per call
-  while DX Agent runs (kept in memory, never on disk). Its name, QTH and grid square fill
+  while DX Agent runs (kept in memory, never on disk). The Log's **Fill from the callbook** asks them
+  too, one lookup per callsign and with a pause between lookups. Its name, QTH and grid square fill
   the form's empty ones (a spot's 4-character grid square becomes the callbook's 6 when they
   agree); the box says which callbook it came from. Editing a QSO too: only its empty fields,
   highlighted and named, kept when you Save changes. A session is reused until the service
