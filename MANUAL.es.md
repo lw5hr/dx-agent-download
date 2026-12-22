@@ -766,7 +766,10 @@ derecha dice si funcionó.
 **Controles**, al lado de los últimos QSO de la consola, abre los controles de recepción de la
 radio activa por TCI o por Hamlib: el filtro (se arrastra desde los bordes o se mueve con la rueda),
 el volumen, el AGC, el squelch, el RIT y el XIT, NB, NR, ANF, el bloqueo del VFO, el modo y la antena.
-Lo que tu radio no permite mover por CAT queda en gris, y al pasar el mouse dice por qué. En el
+Lo que tu radio no permite mover por CAT queda en gris, y al pasar el mouse dice por qué; mientras la
+radio transmite, las teclas y las listas de banda también quedan en gris. El balance L/R tiene una
+marca en el medio, y con doble clic se centra. Con AetherSDR v26.12.4 o posterior, el AGC solo toma
+Off, Med y Fast por TCI: Slow no se puede poner desde DX Agent, y lo dice. En el
 aspecto Transceptor, **Cargar un QSO** y **Controles** son dos pestañas que se turnan el lugar de la
 consola, así los controles no le suman alto y la lista no pierde filas.
 
@@ -1234,7 +1237,9 @@ que está tu radio (por OmniRig, Hamlib o TCI). **En split** aparece una casilla
 al lado de kHz con donde transmitís; si la radio no lo dice, toma los kHz donde escuchás. Ahí podés
 escribir una frecuencia, o cuánto más arriba o abajo, como se dice en un pileup (`+1`, `up 1.5`,
 `dn 2`). El QSO queda con donde transmitiste y donde recibiste. La fecha y la hora
-siguen al reloj hasta que las escribís, así el QSO queda con la hora en que lo guardás. Un
+siguen al reloj hasta que las escribís, así el QSO queda con la hora en que lo guardás. Escribir una
+frecuencia deja de seguir a la radio hasta la próxima estación; elegir un modo deja de seguir solo el
+modo de la radio, y la frecuencia la sigue igual. Un
 indicativo escrito a mano muestra su estación cuando dejás de escribir, también en la pestaña
 Estación (sin cambiar de pestaña). **QSY:** una frecuencia en kHz en el indicativo (`14025`,
 `7012.5`) y Enter sintoniza ahí la radio activa, sin guardar nada. **Esc** en el indicativo lo
@@ -1242,7 +1247,7 @@ borra, y con él lo que DX Agent había completado para esa estación. **Guardar
 pestaña Estación) lo guarda y dice qué te suma ("banda nueva"). El RST se completa solo: 59 en
 fonía, 599 en CW. Si tenés más de un indicativo, **Tu indicativo** elige en qué logbook va. Además
 tiene **Nombre**, **QTH**, grid, **Referencias** (parque, cumbre, isla) y **Comentario**; **Ahora**
-pone la fecha y la hora del momento y **Limpiar** vacía el formulario. Al lado de **Indicativo** ves
+pone la fecha y la hora del momento y vuelve a tomar la frecuencia y el modo de la radio, y **Limpiar** vacía el formulario. Al lado de **Indicativo** ves
 el país de la estación, en rojo si es un ATNO, con la ✓ o la ✗ del DX Marathon cuando su lista lo
 dice. **Tab** va Indicativo → RST enviado → RST recibido → **Guardar QSO** (Shift+Tab al revés); en
 el indicativo, la sugerencia de Super Check Partial toma el Tab primero. Su estación aparece en la

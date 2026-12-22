@@ -602,6 +602,10 @@ Radio → Tune through **TCI**. DX Agent then keeps one connection open (the hea
   station in DX Agent's Station tab.
 - If AetherSDR is closed or restarted, DX Agent connects again by itself and puts the spots
   back. AetherSDR on another computer: its address in **Address**.
+- **AGC in Controls.** Since v26.12.4 AetherSDR takes only Off, Med and Fast over TCI: the
+  radio's Slow can't be set from another program, and DX Agent says so instead of sending it.
+  With an older AetherSDR, which still takes it, Slow works as before. DX Agent tells which one it
+  is by how AetherSDR reports the AGC when it connects.
 
 **WSJT-X.** Settings → Radio → tick **Also send the call to WSJT-X**, and in WSJT-X tick
 Settings → Reporting → **Accept UDP requests**. DX Agent must also receive a recent UDP Status
@@ -2682,9 +2686,11 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
   radio on it** through Hamlib, OmniRig, or flrig (with its guard on) where supported, after checking PTT (in split
   through Hamlib or flrig, VFO B's line has its mode list instead). **The band and
   mode lists** also check PTT: a band returns to its last frequency and mode
-  (`data/radio-bands.json`), or an appropriate default; a mode keeps the frequency. Typing in the frequency or the mode stops following the
-  radio until the next station. The date and time follow the clock (in blue) until you type
-  them, so the QSO is logged at the time you save it; **Now** follows the clock again. A call
+  (`data/radio-bands.json`), or an appropriate default; a mode keeps the frequency. Typing in the frequency stops following the
+  radio until the next station; picking a mode stops following only the radio's mode, and the
+  frequency still follows it. The date and time follow the clock (in blue) until you type
+  them, so the QSO is logged at the time you save it. **Now** follows the clock again and takes
+  the radio's frequency and mode again. A call
   typed in: once you stop typing, its station shows in the side panel's **Actions** tab, under the
   filters (callbook, worked grid, earlier QSOs) and what
   DX Agent filled for the one before (name, QTH, grid square, references) goes; what you typed
@@ -2707,7 +2713,7 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
   (cty.csv; the ITU zone from the grid square when the country has several), your grid square and callsign.
 - **Controls**, beside **Latest QSOs**, unfolds the active radio's receive controls, as the desktop
   window's Controls dock has them: the filter drawn as the radio draws it (drag an edge, use the wheel
-  or the arrow keys to widen or narrow it, or pick one of the mode's widths), volume, balance and mute, AGC and its threshold, the
+  or the arrow keys to widen or narrow it, or pick one of the mode's widths), volume, balance (with a centre mark and double-click to centre it) and mute, AGC and its threshold, the
   squelch and its level, RIT and XIT with their offset (**0** puts it back to zero), NB, NR, ANF, the
   VFO lock, the mode and the antenna. They work through TCI and Hamlib (rigctld): what your radio can't
   move by CAT is greyed out, and its tooltip says why. Through TCI each change comes on its own; through

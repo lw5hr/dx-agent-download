@@ -967,6 +967,10 @@ un indicador **TCI**: verde mientras está conectado, con la cantidad de spots e
   en la pestaña Estación de DX Agent.
 - Si AetherSDR se cierra o se reinicia, DX Agent se vuelve a conectar solo y vuelve a poner los
   spots. Si AetherSDR está en otra computadora, poné su dirección en **Dirección**.
+- **El AGC en Controles.** Desde la v26.12.4, AetherSDR toma por TCI solo Off, Med y Fast: el
+  Slow de la radio no se puede poner desde otro programa, y DX Agent lo dice en vez de mandarlo.
+  Con un AetherSDR anterior, que todavía lo toma, Slow anda como siempre. DX Agent se da cuenta de
+  cuál es por cómo AetherSDR le informa el AGC al conectarse.
 
 **WSJT-X.** En Configuración → Radio marcá **Mandar también el indicativo a WSJT-X**, y en
 WSJT-X marcá Settings → Reporting → **Accept UDP requests**. DX Agent también tiene que recibir
@@ -3301,9 +3305,10 @@ necesitan archivo: cada uno tiene su logbook.
 - **Las listas de banda y modo** también comprueban el PTT: una banda vuelve a su última
   frecuencia y modo (`data/radio-bands.json`), o a un valor apropiado por defecto, y un modo
   conserva la frecuencia.
-- Escribir la frecuencia o el modo deja de seguir la radio hasta la próxima estación. La fecha y
-  la hora siguen al reloj, en azul, hasta que las escribas, así el QSO queda con la hora en que lo
-  guardás; **Ahora** las vuelve a poner en hora.
+- Escribir la frecuencia deja de seguir la radio hasta la próxima estación. Elegir un modo deja de
+  seguir solo el modo de la radio, y la frecuencia la sigue igual. La fecha y la hora siguen al
+  reloj, en azul, hasta que las escribas, así el QSO queda con la hora en que lo guardás.
+  **Ahora** las vuelve a poner en hora y toma otra vez la frecuencia y el modo de la radio.
 - **Un indicativo escrito a mano**: cuando dejás de escribir aparece su estación en el tab
   **Acciones** del costado, debajo de los filtros (callbook, cuadro de trabajadas, QSOs
   anteriores), y se va lo que DX Agent había llenado para la anterior (nombre, QTH, grid,
@@ -3332,7 +3337,7 @@ necesitan archivo: cada uno tiene su logbook.
   activa, como el panel Controles de la ventana de escritorio: el filtro dibujado como en la radio
   (arrastrando un borde, con la rueda o con las flechas lo abrís y lo cerrás, o elegís uno de los
   anchos del modo), el volumen, el
-  balance y el silencio, el AGC y su umbral, el squelch y su nivel, el RIT y el XIT con su
+  balance (con marca en el medio y doble clic para centrarlo) y el silencio, el AGC y su umbral, el squelch y su nivel, el RIT y el XIT con su
   desplazamiento (el **0** lo vuelve a cero), NB, NR, ANF, el bloqueo del VFO, el modo y la antena.
   Andan por TCI y por Hamlib (rigctld): lo que tu radio no permite mover por CAT queda en gris, y al
   pasar el mouse dice por qué. Por TCI cada cambio llega solo; por Hamlib, DX Agent pregunta los

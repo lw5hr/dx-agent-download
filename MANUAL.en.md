@@ -722,7 +722,9 @@ top right says whether it worked.
 **Controls**, beside the console's latest QSOs, opens the active radio's receive controls through
 TCI or Hamlib: the filter (drag its edges or use the wheel), volume, AGC, squelch, RIT and XIT, NB,
 NR, ANF, the VFO lock, the mode and the antenna. What your radio can't move by CAT is greyed out, and
-its tooltip says why. On the Transceiver look, **Log a QSO** and **Controls** are two tabs that take
+its tooltip says why; while the radio transmits, the band keys and lists are greyed out too. The L/R
+balance has a centre mark, and a double-click centres it. With AetherSDR v26.12.4 or newer, the AGC
+takes only Off, Med and Fast over TCI: Slow can't be set from DX Agent, and it says so. On the Transceiver look, **Log a QSO** and **Controls** are two tabs that take
 the console's room in turns, so the controls add no height and the list keeps its rows.
 
 | Program | What to do in the program | Mode too? |
@@ -1170,7 +1172,9 @@ is on (through OmniRig, Hamlib or TCI). **In split**, a **TX kHz (split)** box s
 where you transmit; if the radio doesn't say it, it takes the kHz you listen on. You can type a
 frequency there, or how far up or down it is, as a pileup says it (`+1`, `up 1.5`, `dn 2`). The QSO
 is logged where you transmitted and where you received. The date and time follow
-the clock until you type them, so the QSO is logged at the time you save it. A call typed by hand
+the clock until you type them, so the QSO is logged at the time you save it. Typing a frequency
+stops following the radio until the next station; picking a mode stops following only the radio's
+mode, and the frequency still follows it. A call typed by hand
 shows its station once you stop typing, in the Station tab too (without changing tabs). **QSY:** a
 frequency in kHz in the call field (`14025`, `7012.5`) and Enter tunes the active radio there,
 logging nothing. **Esc** in the call clears it, and what DX Agent filled for
@@ -1178,7 +1182,7 @@ that station. **Log QSO** (there or in the Station tab) saves it and says what i
 ("new band"). The RST is filled for you: 59 on phone, 599 on CW. With more than one callsign,
 **Your call** picks which logbook it goes into. It also has **Name**, **QTH**, grid square,
 **References** (park, summit, island) and **Comment**; **Now** sets the date and time to this
-moment and **Clear** empties the form. Beside **Call** you see the station's country, in red for an
+moment and takes the radio's frequency and mode again, and **Clear** empties the form. Beside **Call** you see the station's country, in red for an
 ATNO, with the DX Marathon's ✓ or ✗ when its list says so. **Tab** goes Call → RST sent → RST
 received → **Log QSO** (Shift+Tab back); in the call box, Super Check Partial's suggestion takes
 Tab first. Its station shows in the side panel's **Actions** tab:

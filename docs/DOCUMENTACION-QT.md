@@ -417,7 +417,7 @@ frecuencia, y mientras el keyer esté abierto.
 Debajo de las teclas de banda, en el mismo panel, siguen los controles, armados como el RX Controls de AetherSDR. Arriba están
 el modo, el paso de la rueda (**STEP**) y la antena. Después, el filtro de recepción dibujado como en
 la radio, en el color del slice, con los anchos que se usan en ese modo; arrastrando un borde del
-dibujo, o con la rueda sobre él, lo abrís o lo cerrás. Siguen el volumen y el balance, con **Silencio**, el AGC y su umbral, el squelch,
+dibujo, o con la rueda sobre él, lo abrís o lo cerrás. Siguen el volumen y el balance (con marca en el medio y doble clic para centrarlo), con **Silencio**, el AGC y su umbral, el squelch,
 RIT y XIT con su corrimiento, y NB, NR, ANF y el bloqueo del VFO. Los controles están siempre: lo que
 la radio no deja mover por CAT queda en gris, y el tooltip lo dice. Con TCI (una Flex a través de
 AetherSDR, Thetis o ExpertSDR) se mueve todo menos la antena, y lo que cambiás en el programa aparece
@@ -589,6 +589,12 @@ el cuerpo queda arriba, abajo o al lado, según el borde más cercano. Un panel 
 pantalla, o que queda en un monitor que desconectaste, vuelve solo a una pantalla con la barra a la
 vista, para que siempre lo puedas agarrar.
 
+Un panel que acoplás conserva el tamaño que le diste mientras flotaba. En una columna de los costados
+conserva el ancho, y también el alto si comparte la columna con otros paneles; abajo conserva el alto,
+y también el ancho si comparte la fila. Si queda solo en su columna, ocupa todo el alto, porque no hay
+otro panel que se quede con el resto. Cuando sacás o cerrás un panel, los demás conservan su tamaño y
+el lugar que deja pasa al centro.
+
 Si acomodás los paneles de una forma que no entra en la pantalla (por ejemplo, el bandmap y el
 formulario del QSO apilados en una columna angosta), la barra de estado lo avisa con los píxeles que
 faltan, y **Ver → Restablecer ventanas** los vuelve a acomodar. El bandmap tiene su propia barra de
@@ -693,8 +699,8 @@ en los claros, solo el tinte, como en el panel.
 Arriba del mapa están las capas de diploma, **DXCC**, **WAZ**, **ITU**, **WAS** y **Grillas**, y se ve
 una por vez: un clic la prende, otro la apaga, y la que dejaste prendida vuelve la próxima vez que
 abras la ventana. Cada entidad, zona, estado o cuadrado trabajado se pinta con los tres colores del
-panel (confirmado, trabajado y sin trabajar), y a la derecha de la leyenda va la cuenta del diploma,
-por ejemplo «2 confirmadas · 3 trabajadas · de 340». Debajo de los botones, dos menús eligen qué cuenta,
+panel (confirmado, trabajado y sin trabajar), y al lado de los botones va la cuenta del diploma, por
+ejemplo «2 confirmadas · 3 trabajadas · de 340». Debajo de los botones, dos menús eligen qué cuenta,
 como la barra de diplomas del panel, y cada diploma recuerda los suyos:
 
 - **DXCC:** Mixto, Fonía, CW, Digi, Satélite y Challenge.

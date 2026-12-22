@@ -403,7 +403,7 @@ Below the band keys, in the same dock, come the controls, laid out like AetherSD
 the wheel's step (**STEP**) and the antenna. Then the receive filter, drawn as the radio draws it in
 the slice colour, with the widths used in that mode; dragging an edge of the drawing, or the wheel on
 it, widens or narrows it. Then
-the volume and the balance, with **Mute**, the AGC and its threshold, the squelch, RIT and XIT with
+the volume and the balance (with a centre mark and double-click to centre it), with **Mute**, the AGC and its threshold, the squelch, RIT and XIT with
 their offset, and NB, NR, ANF and the VFO lock. The controls are always there: whatever the radio
 can't move by CAT is greyed out, and its tooltip says so. With TCI (a Flex through AetherSDR, Thetis
 or ExpertSDR) everything but the antenna moves, and what you change in the program shows up at once.
@@ -565,6 +565,12 @@ goes in as a tab, and with the pointer on its body it goes above, below or besid
 edge. A floating dock dropped with its title bar off the screen, or left on a monitor
 you unplugged, comes back to a screen with its title bar in sight, so you can always grab it.
 
+A dock you drop into the window keeps the size you gave it while it floated. In a side column it keeps
+its width, and its height too when other docks share the column; at the bottom it keeps its height,
+and its width too when it shares the row. Alone in its column it takes the whole height, since no
+other dock is there to take the rest. When you float or close a dock, the others keep their size and
+the room it leaves goes to the middle.
+
 If the docks are arranged in a way that doesn't fit the screen (the bandmap and the QSO form stacked
 in a narrow column, for instance), the status bar says so with the pixels missing, and **View → Reset
 windows** puts them back. The bandmap scrolls on its own when it is short of height.
@@ -667,7 +673,7 @@ light ones only the tint, as in the panel.
 Above the map are the award layers, **DXCC**, **WAZ**, **ITU**, **WAS** and **Grids**, and one is on at
 a time: a click turns one on, another turns it off, and the one left on comes back the next time the
 window opens. Every entity, zone, state or square you worked is painted in the panel's three colours
-(confirmed, worked and not worked), and the award's count sits at the right of the legend, for instance
+(confirmed, worked and not worked), and the award's count sits next to the buttons, for instance
 "2 confirmed · 3 worked · of 340". Under the buttons, two menus pick what counts, as the panel's award
 bar, and each award remembers its own:
 
