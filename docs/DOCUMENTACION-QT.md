@@ -55,7 +55,8 @@ abre de nuevo con él, y `--lang` manda en esa corrida. Los mensajes del agente 
 salió, un control que la radio no tomó) se muestran en ese idioma, con las mismas traducciones que
 usa el panel. El tema abre la lista de temas con el actual tildado. El sonido prende o apaga el
 pitido de las alertas importantes, y suena una vez al prenderlo.
-Detener pregunta antes, como en el panel.
+Detener pregunta antes, como en el panel. Cada acceso tiene el color que le da el panel, en el ícono
+y en el borde cuando pasás el mouse.
 
 **Acerca de** abre la misma ventana que el panel: la marca, la versión y el autor con su enlace a
 QRZ.com, la descripción de DX Agent, los colaboradores con su rol, los aportantes, las formas de
@@ -228,7 +229,8 @@ clic en ella (o **Abrir el panel en el navegador**, en Archivo) abre el panel.
 
 La estación no es un solo panel: la **Estación** (el indicativo, el país y lo que tenés), la **Grilla**
 de bandas y modos y **Este indicativo** (lo que ese indicativo ya tiene) son tres paneles, cada uno
-para llevar a donde quieras. La grilla se dibuja según el ancho que tenga, así que en un panel angosto
+para llevar a donde quieras. Si tu log tiene QSOs con ese indicativo cargados con el DXCC de otro
+país, Este indicativo lo avisa abajo, como el panel. La grilla se dibuja según el ancho que tenga, así que en un panel angosto
 entran todas las bandas en vez de cortarse, y el globo de cada celda dice qué QSOs la hicieron. Las
 celdas que la estación ocupó en los últimos quince minutos llevan un anillo: toma el color de la
 chance de VOACAP en esa banda y ese modo (verde desde el 50 %, amarillo desde el 10 %), y si no hay
@@ -402,7 +404,8 @@ no hay radio configurada o no contesta, el panel lo dice una sola vez y no desap
 la radio va al spot, como en el panel.
 
 El **WinKey** vive en el dock **CW**, al lado del formulario, donde lo tiene el panel. Su cabecera lleva **−** y **+** con la velocidad, el botón **ESM** y, al lado, lo que va a
-hacer Enter en el formulario; después sus mensajes y **Parar**. El mensaje que sale se ve debajo: lo
+hacer Enter en el formulario; después sus mensajes y **Parar**, con el cuadrado y la marca **ESC** del panel (si el dock se
+angosta, esos dos se esconden y la palabra queda entera). El mensaje que sale se ve debajo: lo
 que el WinKey ya mandó en el color de acento y lo que falta tenue, hasta que termina (o lo que dura a
 esa velocidad, si el WinKey no avisa letra por letra). La ventana sigue los eventos `cw` del agente,
 así que una velocidad o un ESM cambiados desde otro panel se ven acá en el acto.
@@ -465,15 +468,16 @@ la opción, se guarda en la ventana mientras está abierta y se borra al apagarl
 La **Lista** filtra como el panel: las fichas de arriba son los tipos de alerta (ATNO, DXpedición
 que falta, banda nueva, modo nuevo, banda+momento, seguimiento, su hora), después las bandas y los
 grupos de modo, y el buscador. Lo que está tildado viaja al agente en el mismo pedido que hace el
-panel; sin nada tildado se ve todo, y **Limpiar filtros** los saca todos. El buscador espera una
-pausa antes de preguntar.
+panel; sin nada tildado se ve todo, y **Limpiar filtros** los saca todos. El buscador toma un
+indicativo, un país o un grid, como el del panel, y espera una pausa antes de preguntar.
 
 En **Mapa**, la casilla **Admin-1** de la barra muestra los límites de provincias, estados y
 regiones al acercar desde 6×. La primera vez que se prende, el agente descarga 21 MB; la capa
 queda guardada durante la sesión y la ventana recuerda si estaba prendida.
 
 En el medio hay cuatro vistas, como el segmento del panel: **Lista**, **Log**, **Expediciones** y
-**Mapa**. El log es una sola tabla dibujada, como la línea de tiempo de Expediciones: una fila por
+**Mapa**. Cada pestaña lleva su ícono y su color, y la elegida se subraya con ese color, como en el
+panel. El log es una sola tabla dibujada, como la línea de tiempo de Expediciones: una fila por
 QSO con su hora UTC (el año solo cuando no es el actual), el indicativo, la banda, los kHz, el modo,
 el RST, el país, el nombre, el grid, la confirmación y el comentario. En una ventana muy angosta se
 ocultan, en este orden, el comentario, el RST, el nombre, el grid y el país. La columna **CFM** dice de un vistazo cómo está
@@ -640,7 +644,14 @@ El **mapa** es la última vista: el mundo con los colores del tema (océano, tie
 propios de cada uno) y los spots del momento como puntos del color de su tipo, más grandes los ATNO, con un borde fino
 del color del panel para que no se fundan donde hay muchos juntos.
 Los puntos crecen con el tamaño del mapa y, un poco, al acercarlo. Los que el agente ubica en el centro de su país se corren un poco para no taparse, y al pasar el
-puntero dicen que el lugar es aproximado. La rueda acerca, arrastrar mueve, y un doble clic o **Ver el mundo entero** vuelven al
+puntero dicen que el lugar es aproximado. Como en el panel, un spot de 10 minutos o más se ve más
+tenue y uno de 30 o más, todavía más, salvo el elegido. Una estación en un parque o en una cumbre
+se dibuja en ese lugar. Con un filtro de **Actividad** elegido, el parque es un pino, la cumbre una
+montaña y cualquier otro lugar un cuadrado, en rojo si no trabajaste la referencia, en ámbar si la
+trabajaste y en verde si la tenés confirmada; las activaciones que no dieron alerta también van, en
+gris, o en ámbar si serían una referencia nueva. La estación elegida trae los receptores que la
+escucharon, en verde los cercanos y en gris los lejanos, según las bandas y los modos elegidos.
+La rueda acerca, arrastrar mueve, y un doble clic o **Ver el mundo entero** vuelven al
 principio; de cerca aparecen los estados y las provincias. El mapa plano da la vuelta de costado: al
 arrastrarlo pasa la línea de cambio de fecha y sigue, como el del panel, y arriba y abajo frena en
 los polos. El nombre del punto se dibuja cuando importa (el elegido, los ATNO, las DXpediciones) y para
@@ -649,16 +660,17 @@ y si los contornos no se pudieron traer, también. El cuerpo de 3 MB se pide una
 al cambiar de tema el mapa se pinta con lo que ya tenía. Al hacer clic en un punto pasa lo mismo que
 al hacer clic en la lista: la estación va a la ficha, al formulario y a la radio. El puntero sobre un
 punto dice indicativo, frecuencia, banda, modo y país, y aclara cuando el lugar es el centro del país
-y no su grilla.
+y no su grilla; en un parque o una cumbre suma la referencia y, con una Actividad elegida, si la
+trabajaste.
 
 Un clic en tierra, donde no hay ningún spot, elige el país de debajo y lo abre en la ficha de la
 estación, con el nombre, la grilla y el rumbo y la distancia a su centro. Si el punto no cae en
 ningún contorno, como una isla chica o un arrecife, elige la entidad cuyo centro está a menos de 2,2
-grados. Sirve en las dos proyecciones, y un arrastre no elige nada.
+grados. Sirve en las tres proyecciones, y un arrastre no elige nada.
 
 Cuando la estación se elige fuera del mapa, desde la lista, el bandmap o WSJT-X, la vista va hasta
 ella por el camino corto si quedó fuera; si ya se ve, no se mueve, y un clic en el mismo mapa nunca
-la mueve. En la azimutal la vista sigue centrada en tu QTH.
+la mueve. En la azimutal la vista sigue centrada en tu QTH, y el globo sigue mirando a donde lo dejaste.
 
 Al final de esa barra hay dos botones. **Sin paneles** deja el mapa en toda la ventana, sin los
 paneles ni el encabezado; el mismo botón, o **Esc**, los devuelve como estaban: los paneles cerrados
@@ -722,7 +734,7 @@ las muestra y no se puede cambiar hasta que apagues el diploma. Las líneas vien
 prenderlas no le pide nada al agente.
 
 La leyenda, entre la barra y el mapa, dice qué significa cada cosa dibujada: los colores del diploma (o
-su escala), los puntos de las alertas, tus referencias, APRS, los receptores que te escuchan, tu QTH y la
+su escala), los puntos de las alertas, las DXpediciones, tus referencias, APRS, los receptores que te escuchan, tu QTH y la
 noche. Cada parte aparece solo mientras lo que explica está en el mapa. La flechita de la izquierda la
 pliega y deja solo la palabra «Leyenda», y la próxima vez abre plegada.
 
@@ -742,6 +754,17 @@ Al lado de las capas hay un selector de **Referencias**: ninguna, los parques (P
 capa y cada cinco minutos, solo con el mapa a la vista, y el agente contesta «no cambió» mientras no
 registres un QSO.
 
+Después viene el selector de **DXpediciones**, como el del panel: ninguna, las que están en el aire
+(la opción con la que arranca), las que te faltan o todas, y la elección queda para la próxima vez.
+Cada una va como un rombo en su lugar, del color de su alerta si tuvo una en los últimos 15 minutos y,
+si no, del de su estado (ATNO, sin confirmar, pocas bandas, casi todas o todas), con borde verde si
+la spotearon en los últimos 15 minutos. Si hay varias en el mismo lugar se reparten en un anillo
+chico, y arriba quedan las que están en el aire o te faltan. El nombre aparece cuando te falta, es
+ATNO, está sin confirmar o en el aire, o al acercarte; el puntero dice el indicativo, el país y las
+fechas, y un clic la elige como cualquier spot. La estación elegida tiene su rombo aunque el selector
+diga otra cosa, y una alerta suya ubicada en el centro del país no se dibuja dos veces. La lista es la
+misma que usa la vista DXpediciones, y se pide cada minuto solo con el mapa a la vista.
+
 Con APRS prendido en Ajustes aparece otro selector, **APRS** o **APRS + móviles**: las estaciones
 cerca tuyo (iGates, digipeaters y fijas, y los móviles si los pedís) y los enlaces RF directos de los
 últimos minutos, cada uno con el color de su distancia. Un día normal son líneas cortas y apagadas; en
@@ -749,7 +772,7 @@ una apertura aparecen las largas, más claras y más gruesas. El puntero sobre u
 indicativo, qué es y su nota, y sobre un enlace, las dos puntas, los kilómetros y las recepciones. Se
 pide cada 15 segundos con el mapa a la vista, nunca por paquete.
 
-El selector de proyección elige entre **Rectangular** y **Azimutal**. La azimutal es la del panel:
+El selector de proyección elige entre **Rectangular**, **Azimutal** y **Globo**. La azimutal es la del panel:
 el mundo entero centrado en tu QTH, con el norte arriba. El rumbo a una estación es el ángulo y la
 distancia es el radio, así que el camino corto es una recta desde el centro, y el borde del disco es
 tu antípoda. Hay un círculo cada 2.500 km (con la distancia escrita cada 5.000) y un rayo cada 30
@@ -759,9 +782,18 @@ lo dice cuando no la tiene. Las capas, la noche, las referencias, el APRS, las g
 provincias y los receptores se pintan igual: cada vez que cambiás de proyección se vuelven a cortar
 en el hilo de trabajo, sin pedirle nada al agente.
 
+El globo también es el del panel: la Tierra vista desde el espacio, con tu QTH en el centro y solo la
+mitad que mira hacia vos. Lo que queda del otro lado no se dibuja ni se puede elegir. Hay un meridiano y
+un paralelo cada 30 grados. Si lo arrastrás, gira: mientras lo movés se dibujan los contornos
+simplificados, la noche y las marcas, y al soltarlo se vuelven a cortar el mundo y todas las capas para
+donde quedó mirando. Las flechas lo giran de a 10 grados, y el doble clic (o la tecla 0) lo vuelve a
+poner de frente a tu QTH. Con el puntero sobre el globo, el círculo máximo desde tu QTH hasta ese punto
+se dibuja como una curva, y al lado van el rumbo y los kilómetros, medidos siempre desde tu QTH aunque
+el globo mire a otro lado. También necesita tu grilla.
+
 La noche y la línea gris se pintan como en el panel: el lado oscuro con su borde, y se rearman cada
 minuto. En la azimutal la noche es el círculo a 90 grados del sol, y cuando tu QTH está de día rodea
-el borde del disco.
+el borde del disco. En el globo se ve la parte de la noche que cae en la mitad visible.
 
 Sobre el mapa van los nombres, como en el panel: el prefijo de cada país, en gris apagado y solo
 donde el país tiene lugar para escribirlo (al acercarte aparecen los chicos), los números de las zonas
@@ -771,7 +803,7 @@ encima de otro: el del país más grande gana y el otro espera a que te acerques
 con la capa, nunca por spot, y la cuenta de cuáles entran se guarda mientras el mapa no se mueva.
 
 Al elegir una estación, el mapa dibuja el camino corto desde tu QTH a su marca: el círculo máximo en
-línea de puntos de color de acento, que en la azimutal es una recta desde el centro. Arriba a la
+línea de puntos de color de acento, que en la azimutal es una recta desde el centro y en el globo una curva. Arriba a la
 izquierda van el indicativo, el rumbo del paso corto, el del paso largo y la distancia, como la caja
 del panel al lado de la barra de diplomas. Alcanza también a una estación que no está en la lista
 (escrita a mano, o vista en WSJT-X), con el lugar que le da su ficha.

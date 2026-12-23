@@ -394,7 +394,9 @@ Los filtros van en tres filas separadas por una línea: arriba el tipo de alerta
 continente y la búsqueda.
 
 El cuadro de búsqueda toma un indicativo o un país, escrito en castellano o en inglés, con
-tildes o sin ellas: **Estados Unidos**, **Japon** o **United States**. **Continente** deja las
+tildes o sin ellas: **Estados Unidos**, **Japon** o **United States**. También toma un grid
+(**FN**, **FN42** o **FN42aa**) y deja las estaciones cuyo spot trae un cuadrado dentro de ese: las
+decodificaciones de FT8 y FT4, PSKReporter o un grid en el comentario del cluster. **Continente** deja las
 estaciones de los continentes elegidos (AF, AN, AS, EU, NA, OC, SA), para quedarte con hacia
 donde apunta tu antena. Tu propio indicativo spoteado se ve siempre.
 
@@ -577,7 +579,12 @@ Debajo está dónde trabajaste ese indicativo exacto, una fila por modo como lo 
 (FT8, FT4, SSB…), en las mismas columnas: ✓ verde confirmado, ✓ ámbar trabajado y **NEW** para
 una banda y modo que todavía son nuevos para el país. Si nunca lo trabajaste, la tabla aparece
 igual, con una fila para CW, fonía y digital y solo los NEW, y el título dice que no está en tu
-log. Siguen el estado de LoTW, los datos de
+log.
+
+Si tu log tiene QSOs con ese indicativo cargados con el DXCC de otro país, debajo de la tabla un
+aviso dice cuántos son y para qué país cuentan. Esos QSOs no suman para el país del indicativo: por
+eso la tabla puede mostrar ✓ y la grilla del país seguir vacía, y una alerta llamarlo modo nuevo.
+Si es un error, corregí el DXCC en tu logger. Siguen el estado de LoTW, los datos de
 la DXpedición, quién lo escucha más cerca tuyo, un botón **Consultar PSKReporter** (o, en
 vivo, los receptores que la reportan a medida que llegan), los botones **Ver solo** este
 indicativo, **Ventanas** y **Spotear**, sus últimos spots y los enlaces a QRZ.com, HamQTH
@@ -1333,8 +1340,12 @@ Qué cuenta, según las reglas:
 - **Indicativos.** El principal, o los que marques en la tarjeta (hasta 2, ver Varios
   indicativos).
 - **Bandas y modos.** De 160 a 6 m; sin satélites, repetidoras ni enlaces por internet; sin /MM
-  ni /AM. Modos: todos, o solo CW, fonía o digital, o la clase **Classic** del Sprint (CW y
-  fonía).
+  ni /AM. Modos: todos, o solo CW, fonía o digital, o **Classic**, en el año y en el Sprint: CW y
+  SSB, sin AM ni FM.
+- **Indicativos del Reino Unido.** Uno sin letra de región (G0ABC, M3QRS) cuenta como Inglaterra,
+  esté donde esté, como pide el reglamento, aunque cty.csv o tu logger digan Gales o Escocia. Uno
+  con prefijo de región sigue contando para esa región: GD5ABC para la Isla de Man, MW3QRS o
+  GW/G0ABC para Gales.
 - El Marathon anual es el año UTC en curso; hasta el 5 de enero, el plazo para mandar el log,
   sigue siendo el del año anterior. DX Agent no envía tu participación: subí tu ADIF en
   [entry.dxmarathon.com](https://entry.dxmarathon.com).
@@ -1642,7 +1653,7 @@ filtro, ese manda para esa respuesta.
 | `modes=CW,DIGI,FT8` | esos modos, por grupo (CW, PHONE, DIGI) o por modo |
 | `conts=EU,NA` | esos continentes |
 | `call=3Y0J` | una estación sola, escrita como sea (`PD9DX/TF` encuentra `TF/PD9DX`) |
-| `q=3y` | la búsqueda de la barra: por indicativo o por país, en inglés |
+| `q=3y` | la búsqueda de la barra: por indicativo, por país (en inglés) o por el grid que trae el spot (`q=FN42`) |
 | `act=POTA` (o `any`) | las activaciones de ese programa, o cualquiera |
 | `types=ATNO,NEW+BAND` | esos tipos de alerta |
 | `feed=rbn-ft8` | una fuente: `cluster`, `rbn-cw`, `rbn-ft8`, `psk`, `wsjtx`, `vhf`, `tci` |
@@ -1953,7 +1964,7 @@ de DX Agent).
 #### CQ DX Marathon
 
 Seguirlo o no; el anual o el Sprint, con las fechas del Sprint; los modos que cuentan (todos, CW,
-fonía, digital, o Classic: CW y fonía); y las alertas por país nuevo y por zona nueva del
+fonía, digital, o Classic: CW y SSB); y las alertas por país nuevo y por zona nueva del
 Marathon.
 
 #### Aperturas en VHF
@@ -2992,7 +3003,7 @@ Todo lo de la página de configuración se guarda en `config.toml`, en tu carpet
 | marathon    | `enabled`                   | `false`                                           | Seguir el CQ DX Marathon (una pestaña Marathon y alertas MARATHON) |
 | marathon    | `event`                     | `year`                                            | `year` (del 1 de enero al 31 de diciembre) o `sprint` |
 | marathon    | `sprint_start` / `sprint_end` | `2026-10-17` / `2026-10-26`                     | Primer y último día del Sprint (UTC) |
-| marathon    | `category`                  | `all`                                             | Modos que cuentan: `all`, `CW`, `PHONE`, `DIGI` o `classic` (CW y fonía) |
+| marathon    | `category`                  | `all`                                             | Modos que cuentan: `all`, `CW`, `PHONE`, `DIGI` o `classic` (CW y SSB) |
 | marathon    | `alert_countries` / `alert_zones` | `true` / `true`                             | Avisar por un país / una zona CQ todavía no trabajados en el Marathon |
 | marathon    | `calls`                     | `[]` (= tu indicativo principal)                  | Tus indicativos cuyos QSOs suman, hasta 2 |
 | vhf         | `near` / `self`             | `false` / `false`                                 | Aperturas en VHF: las estaciones cerca tuyo que escuchan lejos / las estaciones que te escuchan (ver Aperturas en VHF) |

@@ -245,7 +245,8 @@ colour and an icon. Filters, alerts and actions are the same in both looks. The 
 - **Hide confirmed:** hides what you already have confirmed on that band and mode;
 - **Only LoTW:** only stations that uploaded to LoTW in the last 12 months, and every DXpedition,
   LoTW announced or not;
-- a **search** box for a callsign or country;
+- a **search** box for a callsign, a country or a grid square (**FN**, **FN42**: the stations whose spot
+  carries a square inside it);
 - **Clear filters** shows everything again. Your browser remembers the filters.
 - **⚙** (next to Clear filters, or Settings → **Filters above the list**): which of Band, Mode, the search box,
   Continent, Near you only, Hide confirmed, Only LoTW and Activity show. A hidden one is turned off. The alert types,
@@ -324,7 +325,9 @@ station:
   for when, where and who spotted it (any cell also shows this hour's chance and the next 24 hours
   in a strip); **click it to tune there** (with a radio set up, section 6). With no spot for 15 minutes, the ring goes. A ring on
   an empty cell: it's on the air on a band you need;
-- whether you worked that exact call, its LoTW status and, for a DXpedition, its details;
+- whether you worked that exact call, its LoTW status and, for a DXpedition, its details; if your
+  log puts QSOs of that call in another country (their DXCC field), a warning says so and how to fix
+  it, since they count for that other country;
 - when the station said its grid locator on the air (your WSJT-X, RBN's FT8/FT4), its **grid
   square** and where you stand with it on the band it was spotted on: "Grid DN39 · 20 m: NEW
   GRID", or confirmed, and the other bands you worked it on. The band × mode grid above is the
@@ -537,7 +540,7 @@ with no sound or notice. The map uses the same filters as the list: one marker p
 | **Band**, **Mode** | Those bands and modes (CW, phone, digital) |
 | **Alert type** (ATNO, NEW BAND…) | Those types. Only the ones ticked in **Alert me for** appear. WATCHLIST with another type: the calls you follow that are that type too |
 | **50-144 MHz** | The VHF openings, and their paths on the map |
-| **Search** | A call or a country, also by its name in the dashboard's language ("Estados Unidos", "Japon", accents or not) |
+| **Search** | A call or a country, also by its name in the dashboard's language ("Estados Unidos", "Japon", accents or not), or a grid square the spot carries (FN, FN42) |
 | **Only** *call* | One station; TF/X and X/TF count as the same |
 | **Continent** | The stations on that continent |
 | **Activity** | Activations: POTA, SOTA, WWFF, IOTA… |
@@ -1067,7 +1070,7 @@ CQ zone you work: in the year (January 1 to December 31) or in the **Sprint**, t
 October. To follow it: Settings → **CQ DX Marathon** → **Track the countries and CQ zones I
 work**; pick the year or the Sprint (with its dates), the modes your entry counts (all, one, or
 **Classic**: CW and SSB) and, if you have several callsigns, which ones count (up to 2, as the
-rules allow).
+rules allow). A UK call with no region letter (G0ABC, M3QRS) counts as England, as the 2027 rules say.
 
 - **The Marathon tab** (next to DXpeditions) shows the period, your score (countries + zones),
   the 40 CQ zones (green = worked) and the countries: **Worked**, with the QSO that counts (click

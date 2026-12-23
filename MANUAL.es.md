@@ -258,7 +258,8 @@ acciones son los mismos con los dos aspectos. El detalle está en la
 - **Ocultar confirmados:** saca lo que ya tenés confirmado en esa banda y modo;
 - **Solo LoTW:** solo las estaciones que subieron a LoTW en los últimos 12 meses y todas las
   DXpediciones, anuncien LoTW o no;
-- un cuadro de **búsqueda** por indicativo o país;
+- un cuadro de **búsqueda** por indicativo, país o grid (**FN**, **FN42**: las estaciones cuyo spot
+  trae un cuadrado dentro de ese);
 - **Limpiar filtros** vuelve a mostrar todo. El navegador recuerda los filtros.
 - **⚙** (junto a Limpiar filtros, o Configuración → **Filtros sobre la lista**): cuáles de Banda, Modo, el buscador,
   Continente, Solo cerca tuyo, Ocultar confirmados, Solo LoTW y Actividad se ven. Uno oculto queda apagado. Los tipos de
@@ -348,7 +349,9 @@ frecuencia) se abre la estación:
   ahí** (con una radio configurada, sección 6). Sin spots durante 15
   minutos, el anillo se apaga. Un anillo sobre un cuadro vacío: está en el aire en una banda que
   te falta;
-- si ya trabajaste ese indicativo exacto, su estado de LoTW y, si es una DXpedición, sus datos;
+- si ya trabajaste ese indicativo exacto, su estado de LoTW y, si es una DXpedición, sus datos; si tu
+  log pone QSO de ese indicativo en otro país (su campo DXCC), un aviso lo dice y explica cómo
+  corregirlo, porque cuentan para ese otro país;
 - si la estación dijo su grid locator en el aire (tu WSJT-X, FT8/FT4 de la RBN), su **grid** y cómo
   lo tenés en la banda en que la spotearon: "Grid DN39 · 20 m: GRID NUEVO", o confirmado, y en qué
   otras bandas lo trabajaste. La grilla banda × modo de arriba es la del país; esta fila es la del
@@ -571,7 +574,7 @@ estación.
 | **Banda**, **Modo** | Esas bandas y esos modos (CW, fonía, digital) |
 | **Tipo de alerta** (ATNO, BANDA NUEVA…) | Esos tipos. Solo aparecen los que marcaste en **Avisarme de**. SIGUIENDO junto con otro tipo: los que seguís que además son de ese tipo |
 | **50-144 MHz** | Las aperturas en VHF, y sus caminos en el mapa |
-| **Búsqueda** | Un indicativo o un país, también por su nombre en castellano: «Estados Unidos», «Japon», con o sin acento |
+| **Búsqueda** | Un indicativo o un país, también por su nombre en castellano: «Estados Unidos», «Japon», con o sin acento, o el grid que trae el spot (FN, FN42) |
 | **Solo** *indicativo* | Una sola estación; TF/X y X/TF cuentan como la misma |
 | **Continente** | Las estaciones de ese continente |
 | **Actividad** | Las activaciones: POTA, SOTA, WWFF, IOTA… |
@@ -1129,7 +1132,8 @@ que trabajás: en el año (del 1 de enero al 31 de diciembre) o en el **Sprint**
 octubre. Para seguirlo: Configuración → **CQ DX Marathon** → **Seguir los países y zonas CQ que
 trabajo**; elegí el anual o el Sprint (con sus fechas), los modos que cuenta tu participación
 (todos, uno solo, o **Classic**: CW y SSB) y, si tenés varios indicativos, cuáles suman (hasta 2,
-como permiten las reglas).
+como permiten las reglas). Un indicativo del Reino Unido sin letra de región (G0ABC, M3QRS) cuenta
+como Inglaterra, como dicen las reglas 2027.
 
 - **La pestaña Marathon** (al lado de DXpediciones) muestra el período, tu puntaje (países +
   zonas), las 40 zonas CQ (en verde, las trabajadas) y los países: **Trabajados**, con el QSO

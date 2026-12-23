@@ -53,7 +53,8 @@ goes to the next one (EN, ES, PT, FR, IT); it is kept and the window opens again
 wins for that run. The agent's messages (a Tune that didn't go out, a control the radio didn't take)
 show in that language, with the same translations the panel uses. Theme opens the list of themes with
 the current one ticked. Sound turns the beep for important alerts on or off, with one beep when it
-goes on. Stop asks first, as the panel does.
+goes on. Stop asks first, as the panel does. Each shortcut has the panel's colour, on its icon and
+on its border when the mouse is over it.
 
 **About** opens the same window as the panel: the mark, the version and the author with his QRZ.com
 link, what DX Agent does, the collaborators with their roles, the supporters, the ways to support it
@@ -228,7 +229,8 @@ for that run.
 
 The station is not one panel: the **Station** (its call, its country and what you have), the **Grid**
 of bands and modes and **This call** (what that call already has) are three panels, each one to move
-where it suits. The grid is painted to the width it is given, so a narrow dock still shows every band
+where it suits. When your log has QSOs with that call carrying another country's DXCC, This call says
+so at the bottom, as the panel does. The grid is painted to the width it is given, so a narrow dock still shows every band
 instead of cutting the last ones, and a cell's tooltip says which QSOs made it. The slots the station
 was spotted on in the last fifteen minutes get a ring: it takes the colour of VOACAP's chance on that
 band and mode (green from 50 %, yellow from 10 %), and with no figure it is dotted, so it never reads
@@ -387,7 +389,8 @@ answering, the dock says so once instead of going blank. Picking an alert puts t
 the panel.
 
 The **WinKey** lives in the **CW** dock, beside the form, where the panel has it. Its head carries **−** and **+** with the speed, the **ESM** button and, beside it, what Enter
-will do in the form; then its messages and **Stop**. The message going out shows below: what the
+will do in the form; then its messages and **Stop**, with the panel's square and **ESC** tag (when the dock gets narrow,
+those two hide and the word stays whole). The message going out shows below: what the
 WinKey already keyed in the accent colour and the rest faint, until it ends (or as long as it lasts at
 that speed, when the WinKey doesn't echo each character). The window follows the agent's `cw` events,
 so a speed or an ESM changed from another dashboard shows here at once.
@@ -449,10 +452,12 @@ turned off.
 The **List** filters as the panel does: the chips on top are the alert types (ATNO, DXpedition you
 need, new band, new mode, band+slot, watchlist, its hour), then the bands and the mode groups, and the
 search. What is picked travels to the agent in the same request the panel makes; with nothing picked
-everything shows, and **Clear filters** unsets them all. The search waits for a pause before asking.
+everything shows, and **Clear filters** unsets them all. The search takes a call, a country or a grid
+square, as the panel's, and waits for a pause before asking.
 
 The middle has five views, as the panel's segment: **List**, **Log**, **Expeditions**, **References**
-(which shows with an Activity picked in the filters) and **Map**. The
+(which shows with an Activity picked in the filters) and **Map**. Each tab carries its icon and
+colour, and the picked one is underlined in that colour, as on the panel. The
 log is one painted table, as Expeditions' timeline: a row per QSO with its UTC (the year only when it
 isn't this one), call, band, kHz, mode, RST, country, name, grid, confirmation and comment. On a very narrow window the
 comment, the RST, the name, the grid and the country are hidden, in that order. The **CFM** column
@@ -615,7 +620,13 @@ theme) with the spots of the moment as dots in their type's colour, the ATNOs bi
 edge in the panel's colour so they don't melt together where many sit close. The dots grow
 with the size of the map and, a little, as you zoom in. The ones the
 agent places at their country's centre are nudged apart so they don't hide each other, and the
-pointer over them says the place is approximate. The wheel zooms, dragging moves, and a double click or **Whole world** goes back to the
+pointer over them says the place is approximate. As on the panel, a spot of 10 minutes or more is
+drawn fainter and one of 30 or more fainter still, except the one picked. A station in a park or on
+a summit is drawn there. With an **Activity** filter picked, the park is a pine tree, the summit a
+mountain and any other place a square, red when you haven't worked the reference, amber when you
+have and green when it is confirmed; the activations that made no alert show too, in grey, or in
+amber when they would be a new reference. The station picked brings the receivers that heard it,
+green when near and grey when far, as the band and mode chips leave them. The wheel zooms, dragging moves, and a double click or **Whole world** goes back to the
 start; zoomed in, the states and provinces appear. The flat map wraps around sideways: dragging it
 past the date line keeps going, as the panel's does, and up and down it stops at the poles. A dot's
 name is drawn where it matters (the picked one, the ATNOs, the DXpeditions) and for everyone once
@@ -624,16 +635,18 @@ above says how many spots it is showing, says so when there are none, and also w
 could not be fetched. The 3 MB body is asked for once and kept: a theme change paints it from what the
 window already had. Clicking a dot does what clicking the list does: the station goes to the card, the
 form and the radio. The pointer over a dot says call, frequency, band, mode and country, and says when
-the place is the country's centre rather than its grid.
+the place is the country's centre rather than its grid; in a park or on a summit it adds the
+reference and, with an Activity picked, whether you worked it.
 
 A click on land with no spot picks the country underneath and opens it in the station card, with its
 name, its grid and the bearing and distance to its centre. If the point falls in no outline, such as
-a small island or a reef, it picks the entity whose centre is within 2.2 degrees. It works in both
+a small island or a reef, it picks the entity whose centre is within 2.2 degrees. It works in all three
 projections, and a drag picks nothing.
 
 When the station is picked outside the map, from the list, the bandmap or WSJT-X, the view goes to it
 the short way when it is out of sight; if it is already in view it stays put, and a click on the map
-itself never moves it. In the azimuthal view the view stays centred on your QTH.
+itself never moves it. In the azimuthal view the view stays centred on your QTH, and the globe keeps facing
+where you left it.
 
 At the end of that bar there are two buttons. **No panels** leaves the map on the whole window, with
 the docks and the header out of the way; the same button, or **Esc**, brings them back as they were:
@@ -695,7 +708,7 @@ be changed until the award goes off. The lines come with the map's outlines, so 
 nothing of the agent.
 
 The legend, between the bar and the map, says what each thing drawn means: the award's colours (or its
-scale), the alerts' dots, your references, APRS, the receivers that hear you, your QTH and the night.
+scale), the alerts' dots, the DXpeditions, your references, APRS, the receivers that hear you, your QTH and the night.
 Each part shows only while what it explains is on the map. The small arrow at its left folds it down to
 the word "Legend", and it opens folded the next time.
 
@@ -715,6 +728,16 @@ and the pointer says its code, its name and where it stands. They are asked when
 on and every five minutes, only with the map in view, and the agent answers "not changed" while you
 log no QSO.
 
+Then comes the **DXpeditions** select, as the panel's: none, those on the air (the default), those
+you need or all, and the choice is kept for the next run. Each one is a diamond at its place, in the
+colour of its alert when it had one in the last 15 minutes and otherwise in its status' (ATNO, not
+confirmed, few bands, most or all), edged in green when it was spotted in the last 15 minutes.
+Several at one place spread on a small ring, with those on the air or needed on top. Its name shows
+when you need it, it is an ATNO, not confirmed or on the air, or once you zoom in; the pointer says
+its call, country and dates, and a click picks it like any spot. The station picked has its diamond
+whatever the select says, and an alert of its placed at the country's centre is not drawn twice. The
+list is the one the DXpeditions view uses, asked every minute only with the map in view.
+
 With APRS on in Settings another select appears, **APRS** or **APRS + mobiles**: the stations near you
 (iGates, digipeaters and fixed ones, and the mobiles if you ask for them) and the direct RF links of the
 last minutes, each in the colour of its distance. A normal day has short, dim lines; in an opening the
@@ -722,7 +745,7 @@ long ones show, lighter and thicker. The pointer over a station says its call, w
 and over a link the two ends, the kilometres and the receptions. It is asked every 15 s with the map in
 view, never per packet.
 
-The projection select picks **Rectangular** or **Azimuthal**. The azimuthal one is the panel's:
+The projection select picks **Rectangular**, **Azimuthal** or **Globe**. The azimuthal one is the panel's:
 the whole world centred on your QTH, north up. A station's bearing is the angle and its distance the
 radius, so the short path is a straight line from the middle, and the edge of the disc is your
 antipode. There is a circle every 2,500 km (with the distance written every 5,000) and a spoke every
@@ -732,9 +755,19 @@ your grid square, and the select says so when there is none. The layers, the nig
 APRS, the live grids, the provinces and the receivers are painted the same: every time you change
 the projection they are cut again in the worker thread, without asking the agent for anything.
 
+The globe is the panel's too: the Earth seen from space, with your QTH in the middle and only the half
+that faces you. What lies on the far side is neither drawn nor picked. There is a meridian and a
+parallel every 30 degrees. Dragging turns the globe: while it moves it draws the simplified outlines,
+the night and the marks, and letting go cuts the world and every layer again for where it faces. The
+arrow keys turn it 10 degrees at a time, and a double click (or the 0 key) turns it back to your QTH.
+With the pointer over the globe, the great circle from your QTH to that point is drawn as a curve, with
+the bearing and the kilometres beside it, always measured from your QTH even when the globe faces
+somewhere else. It needs your grid square as well.
+
 The night side and the greyline are painted as the panel paints them, rebuilt every minute. In the
 azimuthal view the night is the circle 90 degrees from the sun, and when it is day at your QTH it
-wraps around the edge of the disc.
+wraps around the edge of the disc. On the globe you see the part of the night that falls on the visible
+half.
 
 The map writes the names, as the panel does: every country's prefix, in a faint grey and only
 where the country has room for it (zooming in brings out the small ones), the numbers of the CQ or ITU
@@ -744,7 +777,8 @@ country keeps its own and the other waits for a closer zoom. They are built with
 layer, never per spot, and which of them fit is kept while the map does not move.
 
 Picking a station draws the short path from your QTH to its mark: the great circle dashed in the
-accent colour, which in the azimuthal view is a straight line from the middle. Its call, the short
+accent colour, which in the azimuthal view is a straight line from the middle and on the globe a curve.
+Its call, the short
 path's heading, the long path's and the distance sit at the top left, as the panel's box beside the
 award bar says them. It reaches a station that is not in the list too (typed, or heard in WSJT-X),
 with the place its card gives it.
