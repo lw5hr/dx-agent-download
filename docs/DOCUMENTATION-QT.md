@@ -35,10 +35,28 @@ browser: it is one more client of the agent, like the phone, and reads `/api/v1`
 
 What it has: the alert list with its columns and the "what you need" sentence, the station card with
 its band × mode grid (the per-mode rows of #243 included), the header with your log and the space
-weather, and the status bar. Its panels dock, stack, float and close, and four layouts are kept by
-activity (Contest, DXpedition, Map, Listening); the one called Map also opens the map in the middle.
-The **Layouts** menu changes them: each one shows and hides docks, and the one you pick stays when
-the window closes. **Contest** is the layout the window opens with, not a separate view.
+weather, and the status bar. Its panels dock, stack, float and close, and there are four layouts by
+activity (DX Hunter, DXpedition, Map, Listening), picked from the **Layouts** menu. Each one opens
+with its own panels:
+
+- **DX Hunter**, the one the window opens with: Controls, Station, Grid, This call, the QSO form with
+  History and CW, and the bandmap.
+- **DXpedition**: the same, with Club Log, Propagation and Who hears it instead of This call.
+- **Map**: the map in the middle, with Station and Grid.
+- **Listening**: Controls, Windows, Propagation, Who hears it and the bandmap.
+
+All of them have the Radio, On air and sources and the filters in their place, in the left column.
+Each layout remembers how you left it: move, close or float a panel and you find it so when you come
+back to that layout, and the one in use stays when the window closes. The menu ticks the layout in
+use. A layout saved under the old name, Concurso, opens as DX Hunter.
+
+At the top, the front has three parts: your callsign with the log's totals on the left, the clock,
+the space weather and the buttons on the right, and the radio in the middle. The two sides stay put.
+The **Radio** and, under it, **On air and sources** (the latest alert and the spot sources) are docks
+like the others: they move, float (to another monitor, say) and close from their title bar, and come
+back from **View** or with any layout. The list's filters are a dock too, **List filters**, in the left
+column and in the same place as the Log's filters: they show with the List and the Map, and hide with
+the other views. Closed, it stays closed until **View** opens it again, after a restart too.
 
 The window has the panel's **Transceiver** look (#331) and no other: every corner is square, the
 themes are the panel's twelve plus *auto*, and colour is for the data (the band, the mode, the
@@ -166,8 +184,8 @@ The filters are keys. A band, a mode group and a continent each get their own ke
 stations it would show and a 2 px bar on its bottom edge, in its colour and as long as its share of the
 group's activity (a single station already shows). The modes are the groups you follow (CW, phone,
 digital) and, with digital modes on in Settings, FT8, FT4 and RTTY on their own; the bands are the ones
-you alert on. The key that is on carries the border of its colour over the accent's wash. The bands and
-the modes fit on one line in a window about 1000 px wide. **You need**
+you alert on. The key that is on carries the border of its colour over the accent's wash. In the left column the
+keys break into lines by the width you give the dock. **You need**
 is a row of codes alone, as in the panel: `ATN` on the accent, `DXF` on the green, and the rest with the
 border of the colour they belong to, filled, dashed or dotted as the case may be; the whole name is in
 the tooltip, and when one is picked the others read faint. Every type followed in
@@ -259,6 +277,19 @@ where it is now. The key the list's frequencies tune stands out, TX marks the on
 and the split's transmitting slice stays disabled with its tooltip: it moves with the split. With
 two radios there is one key per radio, or one per slice for the radio on TCI. With a single slice
 the Tune key stays as it always was.
+
+The web panel's DXpedition box is a panel of its own here, **Club Log**, in a tab beside the Grid, as
+Propagation and Who hears it. The DXpedition design shows it, or **View → Club Log**, and it moves,
+floats and closes by itself. With no station picked it says so, and the same when the station is
+neither a DXpedition nor streaming its log live to Club Log. When it is, it carries its dates (or how
+many days until it starts), the QSL route, the sources that announced it and the announcement's note. Under them it says whether you are in their
+Club Log log, with the band × mode grid: **✓** where you already are and **•** where they have been on
+and you haven't, and how many of each. It warns about QSOs in your log that aren't in theirs (a busted
+call, a QSO they didn't log or haven't uploaded yet) and about those in theirs that aren't in yours.
+While they upload their log live, a line says when it last moved, with the link to the livestream.
+It asks Club Log only while the panel is in sight, and the answer is kept for ten minutes;
+**Refresh** asks again, right after you work them for instance. With no log on Club Log, it gives Club Log's log search and the station's own website.
+At the bottom are the links to their log and OQRS on Club Log, with the date of the last upload.
 
 **Spot it** opens a line in the card itself, with the frequency already in it (the alert's, or the
 radio's when the alert has none), a comment of up to thirty characters and the key that posts it; it
@@ -360,7 +391,7 @@ bands by the 24 hours in a grid (the darker the cell, the more often it was hear
 it the band with its mode, the times and its best hour, with **Back to the list**. The window asks the agent when you open the tab, and
 then once a minute while it is on screen: on the agent's side the count takes a second.
 
-The radio is in the middle of the front, laid out as AetherSDR's VFO flag. Its header has the VFO's
+The radio is a dock of its own, **Radio**, which opens in the middle of the front, laid out as AetherSDR's VFO flag. Its header has the VFO's
 letter in its slice colour, the mode and the band, and
 on the right **SPLIT** and **TX**: SPLIT is dim when off and says how far you transmit when on, and a
 click turns it on or off; TX turns red while the radio transmits. Below it, the frequency, large, as
@@ -552,11 +583,12 @@ for the session, and the window remembers whether it was on.
 
 The window remembers how you left it: closing it keeps the size, where each dock is (moved,
 floated, closed or tabbed) and the design in use, and opening it brings them back. **View → Reset
-windows** puts it back the way it opens: Station and Windows on the right, the QSO form below with
-the bandmap beside it, and Controls with the log's Filters under it on the left (the filters, when
-the view is the log's; Controls keeps the height of what it shows, half the column at most), with the
-Concurso design and the factory size. It also brings
-back the docks floating on another screen.
+windows** puts the layout in use back the way it opens: the Radio between the front's two sides and On air and
+sources under them, Station and Windows on the right, the QSO form below with the bandmap beside it,
+and Controls with the filters under it on the left (the list's with the List and the Map, the Log's
+with the Log; Controls keeps the height of what it shows, half the column at most), and the window
+at the factory size. The other layouts stay as you left them, and the rest of the settings are not
+touched. It also brings back the docks floating on another screen.
 
 Each dock is grabbed by its title bar: the six dots on its left and the open hand mark where. While
 the dock floats, the two-windows button turns into **Back to its place** and puts it back where it

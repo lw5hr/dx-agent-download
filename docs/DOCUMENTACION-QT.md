@@ -37,9 +37,28 @@ muestra sin navegador: es un cliente más del agente, como el teléfono, y lee `
 Lo que ya tiene: la lista de alertas con sus columnas y el texto de qué te falta, la ficha de la
 estación con la grilla banda × modo (con el desglose por modo de la #243), el encabezado con tu log
 y el clima espacial, y la barra de estado. Los paneles se acoplan, se apilan, se flotan y se cierran,
-y hay cuatro diseños guardados por actividad (Concurso, DXpedición, Mapa, Escucha). Se cambian desde
-el menú **Diseños**: cada uno muestra y esconde paneles, y el que elijas queda al cerrar la ventana.
-**Concurso** es el diseño con el que abre, no una vista aparte.
+y hay cuatro diseños por actividad (DX Hunter, DXpedición, Mapa, Escucha), que se eligen desde el
+menú **Diseños**. Cada uno abre con sus paneles:
+
+- **DX Hunter**, con el que abre la ventana: Controles, Estación, Grilla, Este indicativo, el QSO con
+  el Historial y el CW, y el bandmap.
+- **DXpedición**: lo mismo, pero con Club Log, Propagación y Quién la oye en lugar de Este indicativo.
+- **Mapa**: el mapa en el medio, con la Estación y la Grilla.
+- **Escucha**: Controles, Ventanas, Propagación, Quién la oye y el bandmap.
+
+En todos están la Radio, En aire y fuentes y los filtros en su lugar, en la columna izquierda. Cada
+diseño se acuerda de cómo lo dejaste: si movés, cerrás o flotás un panel, al volver a ese diseño lo
+encontrás así, y el que estés usando queda al cerrar la ventana. El menú marca el diseño en uso. Un
+diseño guardado con el nombre viejo, Concurso, abre como DX Hunter.
+
+Arriba, el frente tiene tres partes: a la izquierda tu indicativo con los totales del log, a la
+derecha el reloj, el clima espacial y los botones, y en el medio la radio. Los dos costados quedan
+fijos. La **Radio** y, debajo, **En aire y fuentes** (la última alerta y las fuentes de spots) son
+paneles como los demás: se mueven, se flotan (por ejemplo, a otro monitor) y se cierran desde su
+barra, y vuelven desde **Ver** o con cualquier diseño. Los filtros de la lista también son un panel,
+**Filtros de la lista**, en la columna izquierda y en el mismo lugar que los filtros del Log: aparecen
+con la Lista y el Mapa, y se esconden con las otras vistas. Si lo cerrás, queda cerrado hasta volver a
+abrirlo desde **Ver**, incluso después de reiniciar la ventana.
 
 La ventana tiene el aspecto **Transceptor** del panel (#331), y no hay otro: las esquinas son rectas,
 los temas son los doce del panel más *auto*, y el color es para el dato (la banda, el modo, el
@@ -170,7 +189,7 @@ estaciones que mostraría y una barra de 2 px en el borde de abajo, del color de
 como su parte de la actividad del grupo (una estación sola ya se ve). Los modos son los grupos que seguís (CW, fonía,
 digital) y, con los modos digitales activados en Configuración, también FT8, FT4 y RTTY por separado;
 las bandas son las que alertás. La tecla elegida lleva el borde de su color sobre el tinte del acento.
-Bandas y modos entran en una sola línea en una ventana de unos 1000 px de ancho.
+En la columna izquierda, las teclas parten la línea según el ancho que le des al panel.
 **Te falta** es una fila de códigos solos, como en el panel: `ATN` sobre el acento, `DXF` sobre el verde, y
 los demás con el borde del color que les toca, lleno, cortado o punteado según el caso; el nombre
 entero está en el globo, y cuando hay uno elegido los otros se ven tenues. Están todos los
@@ -262,6 +281,19 @@ y dónde está ahora. La del slice que sintonizan las frecuencias de la lista va
 que transmite y la del slice que transmite en el split queda apagada, con su globo: se mueve con el
 split. Con dos radios hay una tecla por radio, o una por slice para la radio que va por TCI. Con un
 solo slice queda la tecla de siempre.
+
+El recuadro de la DXpedición del panel web acá es un panel aparte, **Club Log**, en una pestaña junto a la
+Grilla, como Propagación y Quién la oye. Lo muestra el diseño DXpedición, o **Ver → Club Log**, y se
+mueve, se flota y se cierra por separado. Sin estación elegida lo dice, y lo mismo si la estación no es
+una DXpedición ni está subiendo su log en vivo a Club Log. Si lo es, trae las fechas (o cuántos días
+faltan para que empiece), la vía de QSL, las fuentes que la anunciaron y la nota del anuncio. Debajo dice si estás en su log de Club Log, con la
+grilla banda × modo: **✓** donde ya estás y **•** donde ellos salieron y vos no, y cuántos de cada uno.
+Avisa los QSOs que están en tu log y no en el de ellos (un indicativo mal copiado, un QSO que no
+anotaron o que todavía no subieron) y los que están en el de ellos y no en el tuyo. Si están subiendo
+el log en vivo, una línea dice cuándo se movió por última vez, con el enlace al livestream. Le
+pregunta a Club Log solo con el panel a la vista, y la respuesta se guarda diez minutos; **Actualizar**
+vuelve a preguntar, por ejemplo justo después de trabajarlos. Sin log en Club Log, da la búsqueda de Club Log y la web de la
+estación. Abajo van los enlaces a su log y al OQRS en Club Log, con la fecha de la última subida.
 
 **Spotear** abre una línea en la misma ficha, con la frecuencia ya puesta (la de la alerta, o la de la
 radio si la alerta no trae), el comentario de hasta treinta caracteres y la tecla de publicar; antes de
@@ -375,7 +407,7 @@ más veces se escuchó cerca tuyo), y debajo la banda con su modo, las veces y s
 al abrir la pestaña, y después una vez por minuto mientras está a la vista: del lado del agente el
 cálculo es un segundo de conteo.
 
-La radio está en el medio del frente, armada como la bandera del VFO de AetherSDR. En la cabecera
+La radio es un panel propio, **Radio**, que abre en el medio del frente, armada como la bandera del VFO de AetherSDR. En la cabecera
 van la letra del VFO con el color de su slice, el modo y la banda, y a la derecha **SPLIT** y **TX**:
 SPLIT está tenue cuando está apagado y muestra cuánto transmitís más arriba o más abajo cuando está
 prendido, y un clic lo prende o lo apaga; TX se pone en rojo mientras la radio transmite. Abajo va la
@@ -575,10 +607,11 @@ a abrirlo desde **Ver**, incluso después de reiniciar la ventana.
 
 La ventana se acuerda de cómo la dejaste: al cerrarla guarda el tamaño, dónde quedó cada panel
 (movido, flotado, cerrado o tabificado) y el diseño en uso, y al abrirla los repone. **Ver →
-Restablecer ventanas** la vuelve al arreglo con el que abre: Estación y Ventanas a la derecha, el
-formulario del QSO abajo con el bandmap al lado, y Controles con los Filtros del log debajo, a la
-izquierda (los filtros, cuando la vista es la del log; Controles se queda con el alto que muestra, como
-mucho media columna), con el diseño Concurso y el tamaño de fábrica. Trae también los paneles que flotan en otra pantalla.
+Restablecer ventanas** vuelve el diseño en uso al arreglo con el que abre: la Radio entre los dos costados del frente
+y En aire y fuentes debajo, Estación y Ventanas a la derecha, el formulario del QSO abajo con el
+bandmap al lado, y Controles con los filtros debajo, a la izquierda (los de la lista con la Lista y el
+Mapa, los del Log con el Log; Controles se queda con el alto que muestra, como mucho media columna), y la ventana al tamaño de fábrica. Los otros diseños quedan como los
+dejaste, y el resto de las preferencias no se toca. Trae también los paneles que flotan en otra pantalla.
 
 Cada panel se agarra por su barra de título: los seis puntos de la izquierda y el cursor de mano
 marcan de dónde. Con el panel flotando, el botón de las dos ventanas cambia a **Volver a su lugar** y
