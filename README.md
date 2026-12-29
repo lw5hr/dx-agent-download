@@ -55,7 +55,7 @@ What it does:
 - **Several callsigns** (a contest call, say), each with its own log, counted together.
 - Your new QSOs counted at once: straight from Log4OM, or over UDP from N1MM Logger+,
   DXLog.net, HRD and WSJT-X.
-- **Its own logbook** (experimental): log, edit and filter your QSOs in DX Agent, upload them to
+- **Its own logbook**: log, edit and filter your QSOs in DX Agent, upload them to
   LoTW and Club Log, and see who confirmed.
 
 ---

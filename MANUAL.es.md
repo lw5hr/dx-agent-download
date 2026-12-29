@@ -21,7 +21,7 @@ Contenido:
 10. [El mapa](#10-el-mapa)
 11. [CQ DX Marathon](#11-cq-dx-marathon)
 12. [LoTW](#12-lotw)
-13. [El logbook de DX Agent (experimental)](#13-el-logbook-de-dx-agent-experimental)
+13. [El logbook de DX Agent](#13-el-logbook-de-dx-agent)
 14. [Actualizar a una versión nueva](#14-actualizar-a-una-versión-nueva)
 15. [Problemas frecuentes](#15-problemas-frecuentes)
 16. [Ayuda y contacto](#16-ayuda-y-contacto)
@@ -40,7 +40,7 @@ Contenido:
   - o tu cuenta de **LoTW**, si no tenés un archivo ADIF: DX Agent baja de ahí todos los QSOs
     que subiste;
   - o nada todavía, si estás empezando de cero: DX Agent te crea un log nuevo (sección 3);
-  - o el **logbook de DX Agent** (experimental): DX Agent lleva tu log él mismo, lo sube a LoTW,
+  - o el **logbook de DX Agent**: DX Agent lleva tu log él mismo, lo sube a LoTW,
     Club Log y QRZ.com, y baja tus confirmaciones de LoTW y QRZ.com (sección 13).
 - Opcional: tu **contraseña de LoTW**, para que DX Agent sepa qué tenés confirmado aunque tu
   programa de log no esté sincronizado.
@@ -147,7 +147,7 @@ log. Hacé clic en **Configuración** (arriba a la derecha) y completá:
    - **Tu log:** *Archivo ADIF*, *Solo LoTW* o *Empezar de cero (log nuevo)*: DX Agent crea un
      log vacío, `data\<INDICATIVO>.adi` en tu carpeta de DX Agent, y le agrega los QSOs que tus programas le mandan al
      loguearlos (WSJT-X, N1MM... ver la sección 7). Cuando empieces a usar un programa de log,
-     importá ese archivo ahí y elegí Archivo ADIF. O **Logbook de DX Agent (experimental)**, para
+     importá ese archivo ahí y elegí Archivo ADIF. O **Logbook de DX Agent**, para
      llevar tu log en DX Agent (sección 13).
    - **Ruta del log:** hacé clic en **Buscar…** y elegí el archivo. Si elegís un backup de
      Log4OM con fecha (`LW1ABC_20261016_124613_backup.adi`), DX Agent lo convierte en
@@ -1179,10 +1179,10 @@ como Inglaterra, como dicen las reglas 2027.
   indicativos: cada uno toma sus confirmaciones.
 - **Subir a LoTW** desde DX Agent: con el logbook de DX Agent (sección 13).
 
-## 13. El logbook de DX Agent (experimental)
+## 13. El logbook de DX Agent
 
 DX Agent puede llevar tu log él mismo, en vez de leer el archivo de tu programa de log:
-Configuración → Estación → **Tu log** → **Logbook de DX Agent (experimental)**. Sus opciones están
+Configuración → Estación → **Tu log** → **Logbook de DX Agent**. Sus opciones están
 en Configuración → **Log**.
 
 - **Cada uno de tus indicativos tiene su propio logbook**, con todos los campos de cada QSO. Nunca
@@ -1479,9 +1479,8 @@ configurado:
 Un QSO que editás después de subirlo queda marcado para subir de nuevo.
 
 **Si seguís usando otro programa de log a la par** (Log4OM, por ejemplo), apagá en él la subida
-automática a LoTW, Club Log y QRZ.com, así cada QSO lo sube uno solo. Mientras el logbook sea
-experimental, guardá una copia de tu log en otro lado también: los backups en la nube son una
-buena forma.
+automática a LoTW, Club Log y QRZ.com, así cada QSO lo sube uno solo. Guardá una copia de tu log
+en otro lado también: los backups en la nube son una buena forma.
 
 **El mismo log en dos PC** (desde la 1.0.0): dos copias de DX Agent, por ejemplo en la oficina y en
 casa, llevan un solo log. Se configura en Configuración → **Log** → **Otra copia de DX Agent**, de

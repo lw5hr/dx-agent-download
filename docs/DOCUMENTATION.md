@@ -2324,7 +2324,7 @@ You can also edit it by hand; restart `run` afterwards.
 |-------------|-----------------------------|---------------------------------------------------|--------------|
 | (top)       | `data_dir`                  | `data` (default)                                  | Where downloads, the alert history and the saved LoTW password are stored |
 | station     | `callsign`                  | (your call)                                       | Used to log in to the cluster and RBN |
-| station     | `log_source`                | `adif`                                            | `adif` = a file from your logger; `lotw` = every QSO you uploaded to LoTW (no ADIF file); `new` = a new log DX Agent keeps, `data/<CALL>.adi` (starting from scratch); `logbook` = DX Agent's logbook, `data/log-<CALL>.db` (experimental) |
+| station     | `log_source`                | `adif`                                            | `adif` = a file from your logger; `lotw` = every QSO you uploaded to LoTW (no ADIF file); `new` = a new log DX Agent keeps, `data/<CALL>.adi` (starting from scratch); `logbook` = DX Agent's logbook, `data/log-<CALL>.db` |
 | station     | `adif`                      | `C:/Users/you/AppData/Roaming/Log4OM2/backup/CALL_*_backup.adi` | Path or glob of your log. With a glob the newest file is used. A list of paths also works |
 | station     | `grid`                      | empty (= taken from the log)                      | Your grid square, for "near you" |
 | station     | `others`                    | `[]`                                              | Your other callsigns, each with its log: `[{call = "N1CALL", adif = ["C:/…/N1CALL.SQLite"]}]` (see Several callsigns) |
@@ -2559,10 +2559,10 @@ Log4OM...: see "Your QSOs as you log them") are written to it, once each, so the
 itself. Nothing else writes to it, and DX Agent never writes to your logger's file. It's a
 normal ADIF file: when you start using a logger, import it there and choose **ADIF file**.
 
-### DX Agent's logbook (experimental)
+### DX Agent's logbook
 
-DX Agent can keep your log itself: Settings → Station → **Your log** → **DX Agent's logbook
-(experimental)** (`log_source = "logbook"`). Its options are then in their own tab, Settings →
+DX Agent can keep your log itself: Settings → Station → **Your log** → **DX Agent's logbook**
+(`log_source = "logbook"`). Its options are then in their own tab, Settings →
 **Log**, shown only with the logbook (as the Actions tab and the Log view). Each of your callsigns has its own logbook,
 `data/log-<CALL>.db` (SQLite), with every field of every QSO, `APP_*` and your own fields
 included: nothing a logger wrote is lost. The callsigns' logbooks never mix (each will upload
@@ -2940,7 +2940,6 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
 - **QSY from the call box**, as in N1MM: a frequency in kHz typed in the call box and **Enter**
   (`14025`, `7012.5`, `3525,2`) tunes the active radio there, in the mode it is in, and empties the
   box; nothing is saved or sent, ESM on or off.
-- While the logbook is experimental, keep a copy of your log elsewhere too.
 - **External keyer**, the CW / Voice Keyer companion, a program of its own. Settings → Radio →
   **Who sends the CW** picks between DX Agent's WinKey, the external keyer and **None**. With the
   external one, the WinKey box is not drawn and its **F1** to **F10** keys send nothing: the keyer
@@ -2979,7 +2978,7 @@ as its callsign); alerts, DXCC and WAZ still count them together, as with severa
 
 Two PCs running DX Agent can carry the same log: the one at the office, which operates the station at
 home remotely, and the notebook at home. What you log, edit or delete on one gets to the other, and
-the other way round, without duplicating anything. It is part of DX Agent's logbook (experimental):
+the other way round, without duplicating anything. It is part of DX Agent's logbook:
 with an ADIF file or with LoTW as your log there is nothing to sync, and the card says so. It is set up
 in Settings → Log → **Another copy of DX Agent**, and there are two ways, which can be used together.
 
@@ -3517,7 +3516,7 @@ downloaded goes to `data/` and can be deleted at any time; it is downloaded agai
 | `dxagent/hunting.py`       | Summits, parks, islands... you have worked, band by band |
 | `dxagent/livelog.py`       | The QSOs Log4OM saved since its last backup, from its database |
 | `dxagent/udplog.py`        | QSOs other programs send over UDP as they log them (N1MM / DXLog.net XML, ADIF, WSJT-X), and what WSJT-X decodes |
-| `dxagent/qsolog.py`        | DX Agent's logbook (experimental): one SQLite file per callsign, import, backups |
+| `dxagent/qsolog.py`        | DX Agent's logbook: one SQLite file per callsign, import, backups |
 | `dxagent/qsoentry.py`      | A QSO typed in on the console's form as ADIF, an edit of one, and what a logger adds to a QSO (DXCC, zones...) |
 | `dxagent/tqsl.py`          | Uploads to LoTW through TQSL: finds it, its Station Locations, signs and uploads |
 | `dxagent/clublog.py`       | Uploads to Club Log (realtime.php, putlogs.php), one request a minute at most |
@@ -3543,7 +3542,7 @@ downloaded goes to `data/` and can be deleted at any time; it is downloaded agai
 | `data/livestreams.json`                       | Club Log livestreams | every 90 seconds |
 | `data/lotw-user-activity.csv`                 | ARRL LoTW          | daily          |
 | `data/lotw_qsls.adi` + `data/lotw_state.json` | your LoTW account  | every 12 hours |
-| `data/log-<CALL>.db`, `data/backups/`         | DX Agent's logbook (experimental) | as you log; a backup a day |
+| `data/log-<CALL>.db`, `data/backups/`         | DX Agent's logbook | as you log; a backup a day |
 | `data/lotw.secret`                            | Settings page      | when you save a password |
 | `data/telegram.secret`                        | Settings page      | when you save the bot's token |
 | `data/copies-peer.secret`                     | Settings page      | when you save the other copy's token |

@@ -21,7 +21,7 @@ Contents:
 10. [The map](#10-the-map)
 11. [CQ DX Marathon](#11-cq-dx-marathon)
 12. [LoTW](#12-lotw)
-13. [DX Agent's logbook (experimental)](#13-dx-agents-logbook-experimental)
+13. [DX Agent's logbook](#13-dx-agents-logbook)
 14. [Updating to a new version](#14-updating-to-a-new-version)
 15. [Common problems](#15-common-problems)
 16. [Help and contact](#16-help-and-contact)
@@ -40,7 +40,7 @@ Contents:
     uploaded there;
   - or nothing yet, if you're starting from scratch: DX Agent creates a new log for you
     (section 3);
-  - or **DX Agent's logbook** (experimental): DX Agent keeps your log itself, uploads it to LoTW,
+  - or **DX Agent's logbook**: DX Agent keeps your log itself, uploads it to LoTW,
     Club Log and QRZ.com, and downloads your LoTW and QRZ.com confirmations (section 13).
 - Optional: your **LoTW password**, so DX Agent knows what you have confirmed even when your
   logger isn't synced with LoTW.
@@ -141,8 +141,8 @@ yet. Click **Settings** (top right) and fill in:
    - **Your log:** an ADIF file, **LoTW only (no ADIF file)**, or **Start from scratch (a new
      log)**: DX Agent creates an empty log, `data\<CALL>.adi` in your DX Agent folder, and adds to it the QSOs your
      programs send it as you log them (WSJT-X, N1MM... see section 7). When you start using a
-     logger, import that file there and choose ADIF file. Or **DX Agent's logbook
-     (experimental)**, to keep your log in DX Agent (section 13).
+     logger, import that file there and choose ADIF file. Or **DX Agent's logbook**,
+     to keep your log in DX Agent (section 13).
    - **ADIF log:** click **Browse…** and pick the file. If you pick a dated Log4OM backup
      (`W1ABC_20261016_124613_backup.adi`), DX Agent turns it into `…/W1ABC_*_backup.adi`, so the
      newest backup is always used. **Test** shows which file it found and how many QSOs it has.
@@ -1115,10 +1115,10 @@ rules allow). A UK call with no region letter (G0ABC, M3QRS) counts as England, 
   callsign takes its own confirmations.
 - **Uploading to LoTW** from DX Agent: with DX Agent's logbook (section 13).
 
-## 13. DX Agent's logbook (experimental)
+## 13. DX Agent's logbook
 
 DX Agent can keep your log itself, instead of reading your logger's file: Settings → Station →
-**Your log** → **DX Agent's logbook (experimental)**. Its options are in Settings → **Log**.
+**Your log** → **DX Agent's logbook**. Its options are in Settings → **Log**.
 
 - **Each of your callsigns has its own logbook**, with every field of every QSO. They never mix
   (each uploads as its callsign); alerts, DXCC and WAZ still count them together.
@@ -1402,8 +1402,8 @@ on it); a red one stays until you close it. Each button shows only once its serv
 A QSO you edit after uploading it is marked to upload again.
 
 **If you keep using another logger alongside** (Log4OM, say), turn off its automatic uploads to
-LoTW, Club Log and QRZ.com, so each QSO is uploaded by one program only. While the logbook is
-experimental, keep a copy of your log elsewhere too: the cloud backups are a good way.
+LoTW, Club Log and QRZ.com, so each QSO is uploaded by one program only. Keep a copy of your log
+elsewhere too: the cloud backups are a good way.
 
 **The same log on two PCs** (from 1.0.0): two copies of DX Agent, say at the office and at home,
 keep one log. Set it up in Settings → **Log** → **Another copy of DX Agent**, in one of two ways (or

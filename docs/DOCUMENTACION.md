@@ -2918,7 +2918,7 @@ Todo lo de la página de configuración se guarda en `config.toml`, en tu carpet
 |-------------|-----------------------------|---------------------------------------------------|----------|
 | (inicio)    | `data_dir`                  | `data` (por defecto)                              | Dónde se guardan las descargas, el historial de alertas y la contraseña de LoTW guardada |
 | station     | `callsign`                  | (tu indicativo)                                   | Se usa para conectarse al cluster y a la RBN |
-| station     | `log_source`                | `adif`                                            | `adif` = un archivo de tu logger; `lotw` = todos los QSOs que subiste a LoTW (sin archivo ADIF); `new` = un log nuevo que lleva DX Agent, `data/<INDICATIVO>.adi` (para empezar de cero); `logbook` = el logbook de DX Agent, `data/log-<INDICATIVO>.db` (experimental) |
+| station     | `log_source`                | `adif`                                            | `adif` = un archivo de tu logger; `lotw` = todos los QSOs que subiste a LoTW (sin archivo ADIF); `new` = un log nuevo que lleva DX Agent, `data/<INDICATIVO>.adi` (para empezar de cero); `logbook` = el logbook de DX Agent, `data/log-<INDICATIVO>.db` |
 | station     | `adif`                      | `C:/Users/you/AppData/Roaming/Log4OM2/backup/CALL_*_backup.adi` | Ruta o patrón del log. Con un patrón se usa el archivo más nuevo. También acepta una lista de rutas |
 | station     | `grid`                      | vacío (= se toma del log)                         | Tu grid locator, para "cerca tuyo" |
 | station     | `others`                    | `[]`                                              | Tus otros indicativos, cada uno con su log: `[{call = "N1CALL", adif = ["C:/…/N1CALL.SQLite"]}]` (ver Varios indicativos) |
@@ -3157,10 +3157,10 @@ así el log crece solo. Nada más escribe en él, y DX Agent nunca escribe en el
 programa de log. Es un archivo ADIF común: cuando empieces a usar un programa de log,
 importalo ahí y elegí **Archivo ADIF**.
 
-### El logbook de DX Agent (experimental)
+### El logbook de DX Agent
 
 DX Agent puede llevar tu log él mismo: Configuración → Estación → **Tu log** → **Logbook de DX
-Agent (experimental)** (`log_source = "logbook"`). Sus opciones quedan entonces en su propia
+Agent** (`log_source = "logbook"`). Sus opciones quedan entonces en su propia
 pestaña, Configuración → **Log**, que solo aparece con el logbook (como el tab Acciones y la vista Log). Cada uno de tus indicativos tiene su propio
 logbook, `data/log-<INDICATIVO>.db` (SQLite), con todos los campos de cada QSO, incluidos los
 `APP_*` y los tuyos: no se pierde nada de lo que escribió un logger. Los logbooks de cada
@@ -3637,7 +3637,6 @@ Al editar un QSO
 - **QSY desde el indicativo**, como en N1MM: una frecuencia en kHz escrita en el indicativo y **Enter**
   (`14025`, `7012.5`, `3525,2`) sintoniza ahí la radio activa, con el modo que ya tiene, y el campo
   queda vacío; no se guarda ni se manda nada, con ESM o sin él.
-- Mientras el logbook sea experimental, guardá también una copia de tu log en otro lado.
 - **Keyer externo**, el CW / Voice Keyer compañero, un programa aparte. En Configuración → Radio →
   **Quién manda el CW** se elige entre el WinKey de DX Agent, el keyer externo y **Ninguno**. Con el
   externo, la caja del WinKey no se dibuja y sus atajos **F1** a **F10** no mandan nada: el CW lo
@@ -3675,7 +3674,7 @@ Al editar un QSO
 
 Dos PC con DX Agent pueden llevar el mismo log: la de la oficina, que opera la estación de casa a
 distancia, y la notebook de casa. Lo que cargás, editás o borrás en una llega a la otra, y al revés,
-sin duplicar nada. Es parte del logbook de DX Agent (experimental): con un ADIF o con LoTW como log no
+sin duplicar nada. Es parte del logbook de DX Agent: con un ADIF o con LoTW como log no
 hay nada que sincronizar, y la tarjeta lo dice. Se configura en Configuración → Log → **Otra copia de
 DX Agent**, y hay dos caminos, que se pueden usar juntos.
 
@@ -4231,7 +4230,7 @@ hace falta.
 | `dxagent/hunting.py`       | Cumbres, parques, islas... que trabajaste, banda por banda |
 | `dxagent/livelog.py`       | Los QSOs que Log4OM guardó desde su último backup, de su base |
 | `dxagent/udplog.py`        | QSOs que otros programas mandan por UDP al loguearlos (XML de N1MM / DXLog.net, ADIF, WSJT-X), y lo que decodifica WSJT-X |
-| `dxagent/qsolog.py`        | El logbook de DX Agent (experimental): un archivo SQLite por indicativo, importar, backups |
+| `dxagent/qsolog.py`        | El logbook de DX Agent: un archivo SQLite por indicativo, importar, backups |
 | `dxagent/qsoentry.py`      | Un QSO cargado en el formulario de la consola como ADIF, la edición de uno, y lo que un logger agrega a un QSO (DXCC, zonas...) |
 | `dxagent/tqsl.py`          | Subida a LoTW con TQSL: lo encuentra, sus ubicaciones de estación, firma y sube |
 | `dxagent/clublog.py`       | Subida a Club Log (realtime.php, putlogs.php), como mucho un pedido por minuto |
@@ -4257,7 +4256,7 @@ hace falta.
 | `data/livestreams.json`                       | Club Log livestreams | cada 90 segundos |
 | `data/lotw-user-activity.csv`                 | ARRL LoTW            | cada día       |
 | `data/lotw_qsls.adi` + `data/lotw_state.json` | tu cuenta de LoTW    | cada 12 horas  |
-| `data/log-<INDICATIVO>.db`, `data/backups/`   | el logbook de DX Agent (experimental) | al loguear; un backup por día |
+| `data/log-<INDICATIVO>.db`, `data/backups/`   | el logbook de DX Agent | al loguear; un backup por día |
 | `data/lotw.secret`                            | página de configuración | al guardar una contraseña |
 | `data/telegram.secret`                        | página de configuración | al guardar el token del bot |
 | `data/copies-peer.secret`                     | página de configuración | al guardar el token de la otra copia de DX Agent |
