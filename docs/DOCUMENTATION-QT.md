@@ -55,8 +55,19 @@ the space weather and the buttons on the right, and the radio in the middle. The
 The **Radio** and, under it, **On air and sources** (the latest alert and the spot sources) are docks
 like the others: they move, float (to another monitor, say) and close from their title bar, and come
 back from **View** or with any layout. The list's filters are a dock too, **List filters**, in the left
-column and in the same place as the Log's filters: they show with the List and the Map, and hide with
-the other views. Closed, it stays closed until **View** opens it again, after a restart too.
+column and in the same place as the Log's filters: they show with the List and hide with the other
+views. On the Map they start closed, as the map has its own **Filters** button with the same groups;
+opened from **View** with the map in sight, they stay open there. The List and the Map each keep
+their own: closed in one view, they stay closed in it until **View** opens them again, after a
+restart too.
+
+The same goes for every other dock: each view (List, Log, Map, DXpeditions and the rest) remembers
+which ones you opened and closed. Close the QSO form on the List and it stays open on the Log and the
+Map. A view you haven't opened yet starts with the layout's docks. Each view also remembers the height
+and width of its docks: shrink the top on the List and enlarge the form on the Log, and each comes back
+as you left it. If the radio's controls need more room than you left them (say, a radio was
+connected), they grow up to half the column. This is kept with each layout, and **Reset windows**
+brings every view back to how the layout opens.
 
 The window has the panel's **Transceiver** look (#331) and no other: every corner is square, the
 themes are the panel's twelve plus *auto*, and colour is for the data (the band, the mode, the
@@ -577,7 +588,7 @@ unsets them all. They show with the Log view and go with the others: over the li
 expeditions there is nothing for them to filter. If the filters dock is closed, it stays closed until
 it is reopened from **View**, even after restarting the window.
 
-On the **Map**, the **Admin-1** checkbox in the bar shows province, state and regional boundaries
+On the **Map**, the **Admin-1** checkbox in the **Layers** menu shows province, state and regional boundaries
 from 6× zoom. The first time it is turned on, the agent downloads 21 MB; the layer stays in memory
 for the session, and the window remembers whether it was on.
 
@@ -680,8 +691,13 @@ the short way when it is out of sight; if it is already in view it stays put, an
 itself never moves it. In the azimuthal view the view stays centred on your QTH, and the globe keeps facing
 where you left it.
 
-At the end of that bar there are two buttons. **No panels** leaves the map on the whole window, with
-the docks and the header out of the way; the same button, or **Esc**, brings them back as they were:
+The layers drawn over the map (the zones, Admin-1, the references, the DXpeditions and APRS) are in the
+**Layers** key's menu, which says how many are on; the projection stays in the bar. At the end of the
+bar there are four icons, and the pointer over each one says what it does: **Whole world**, **No
+panels**, **Own window** and **Save PDF…**.
+
+**No panels** leaves the map on the whole window, with
+the docks and the header out of the way; the same icon, or **Esc**, brings them back as they were:
 the closed ones stay closed, the floating ones float again and the feeds stay folded if they were.
 **Own window** opens the map in a window of its own, which maximizes and goes to another monitor, and
 keeps its size and place for the next run. It is the same map: it paints what the window already has
@@ -689,7 +705,7 @@ and asks the agent for nothing new, so the layers keep their pace. While it is a
 says where it went and carries the button to bring it back, and closing that window does the same. If
 the program is closed with the map apart, the next run opens it that way.
 
-Next to those two buttons is **Save PDF…**: it saves the map as a PDF the size of the canvas at
+**Save PDF…** saves the map as a PDF the size of the canvas at
 that moment, exactly as it looks on screen (the projection, zoom and framing, the layers and the
 selected station with its path), without the pointer or the grid card. It is drawn with the
 same shapes and words as the window, so it stays sharp when zoomed in. It opens the save dialog
@@ -734,7 +750,7 @@ says the class reached and what is missing for the next one. The count's tooltip
 band. When the layer has nothing worked, or it could not be fetched, a line says so and the map goes on
 working. The shapes are built in the worker thread, from the outlines the map already had.
 
-Next to **Admin-1**, the zones menu shows the lines and numbers of the **CQ** or **ITU** zones with any
+In the **Layers** menu, the zones select shows the lines and numbers of the **CQ** or **ITU** zones with any
 layer, or none. With **WAZ** or **ITU** on, that award's zones are drawn: the menu shows them and can't
 be changed until the award goes off. The lines come with the map's outlines, so turning them on asks
 nothing of the agent.
@@ -770,7 +786,7 @@ its call, country and dates, and a click picks it like any spot. The station pic
 whatever the select says, and an alert of its placed at the country's centre is not drawn twice. The
 list is the one the DXpeditions view uses, asked every minute only with the map in view.
 
-With APRS on in Settings another select appears, **APRS** or **APRS + mobiles**: the stations near you
+With APRS on in Settings another select appears in the **Layers** menu, **APRS** or **APRS + mobiles**: the stations near you
 (iGates, digipeaters and fixed ones, and the mobiles if you ask for them) and the direct RF links of the
 last minutes, each in the colour of its distance. A normal day has short, dim lines; in an opening the
 long ones show, lighter and thicker. The pointer over a station says its call, what it is and its note,

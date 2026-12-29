@@ -57,8 +57,19 @@ fijos. La **Radio** y, debajo, **En aire y fuentes** (la última alerta y las fu
 paneles como los demás: se mueven, se flotan (por ejemplo, a otro monitor) y se cierran desde su
 barra, y vuelven desde **Ver** o con cualquier diseño. Los filtros de la lista también son un panel,
 **Filtros de la lista**, en la columna izquierda y en el mismo lugar que los filtros del Log: aparecen
-con la Lista y el Mapa, y se esconden con las otras vistas. Si lo cerrás, queda cerrado hasta volver a
-abrirlo desde **Ver**, incluso después de reiniciar la ventana.
+con la Lista y se esconden con las otras vistas. En el Mapa arrancan cerrados, porque el mapa tiene su
+propio botón **Filtros** con los mismos grupos; si los abrís desde **Ver** con el mapa a la vista,
+quedan abiertos ahí. La Lista y el Mapa recuerdan cada uno lo suyo: si los cerrás en una vista,
+quedan cerrados en esa hasta volver a abrirlos desde **Ver**, incluso después de reiniciar la ventana.
+
+Lo mismo pasa con el resto de los paneles: cada vista (Lista, Log, Mapa, DXpediciones y las demás)
+recuerda cuáles abriste y cuáles cerraste. Si cerrás el formulario de QSO en la Lista, sigue abierto
+en el Log y en el Mapa. Una vista que todavía no abriste arranca con los paneles del diseño. Cada
+vista recuerda también el alto y el ancho de sus paneles: si en la Lista achicás la parte de arriba y
+en el Log agrandás el formulario, cada una vuelve como la dejaste. Si los controles de la radio
+necesitan más lugar del que les dejaste (por ejemplo, porque conectaste una radio), crecen hasta la
+mitad de la columna. Esto se guarda con cada diseño, y **Restablecer ventanas** deja todas las vistas
+como abre el diseño.
 
 La ventana tiene el aspecto **Transceptor** del panel (#331), y no hay otro: las esquinas son rectas,
 los temas son los doce del panel más *auto*, y el color es para el dato (la banda, el modo, el
@@ -503,7 +514,7 @@ grupos de modo, y el buscador. Lo que está tildado viaja al agente en el mismo 
 panel; sin nada tildado se ve todo, y **Limpiar filtros** los saca todos. El buscador toma un
 indicativo, un país o un grid, como el del panel, y espera una pausa antes de preguntar.
 
-En **Mapa**, la casilla **Admin-1** de la barra muestra los límites de provincias, estados y
+En **Mapa**, la casilla **Admin-1** del menú **Capas** muestra los límites de provincias, estados y
 regiones al acercar desde 6×. La primera vez que se prende, el agente descarga 21 MB; la capa
 queda guardada durante la sesión y la ventana recuerda si estaba prendida.
 
@@ -705,8 +716,13 @@ Cuando la estación se elige fuera del mapa, desde la lista, el bandmap o WSJT-X
 ella por el camino corto si quedó fuera; si ya se ve, no se mueve, y un clic en el mismo mapa nunca
 la mueve. En la azimutal la vista sigue centrada en tu QTH, y el globo sigue mirando a donde lo dejaste.
 
-Al final de esa barra hay dos botones. **Sin paneles** deja el mapa en toda la ventana, sin los
-paneles ni el encabezado; el mismo botón, o **Esc**, los devuelve como estaban: los paneles cerrados
+Las capas que se dibujan sobre el mapa (las zonas, Admin-1, las referencias, las DXpediciones y APRS)
+están en el menú de la tecla **Capas**, que dice cuántas hay prendidas; la proyección queda en la
+barra. Al final de la barra hay cuatro íconos, y el puntero encima de cada uno dice qué hace: **Ver el
+mundo entero**, **Sin paneles**, **Otra ventana** y **Guardar en PDF…**.
+
+**Sin paneles** deja el mapa en toda la ventana, sin los
+paneles ni el encabezado; el mismo ícono, o **Esc**, los devuelve como estaban: los paneles cerrados
 siguen cerrados, los flotantes vuelven a flotar y las fuentes quedan plegadas si lo estaban. **Otra
 ventana** abre el mapa en una ventana propia, que se maximiza y se lleva a otro monitor, y guarda su
 tamaño y su lugar para la próxima vez. Es el mismo mapa: pinta lo que la ventana ya tiene y no le pide
@@ -714,7 +730,7 @@ nada nuevo al agente, así que el ritmo de las capas no cambia. Mientras está a
 mapa dice dónde está y tiene el botón para traerlo; cerrar esa ventana hace lo mismo. Si el programa
 se cierra con el mapa aparte, la próxima vez abre así.
 
-Al lado de esos dos botones está **Guardar en PDF…**: guarda el mapa en un PDF del tamaño que
+**Guardar en PDF…** guarda el mapa en un PDF del tamaño que
 tiene el lienzo en ese momento, tal como se ve en pantalla (la proyección, el zoom y el encuadre,
 las capas y la estación elegida con su camino), sin el puntero ni la tarjeta de la grilla. Se
 dibuja con las mismas formas y letras que la ventana, así que se ve nítido al hacer zoom. Abre
@@ -761,7 +777,7 @@ cuenta tiene el detalle por banda. Si esa capa no tiene nada trabajado, o si no 
 lo dice y el mapa sigue andando. Las formas se arman en el hilo de trabajo, con los contornos que el
 mapa ya tenía.
 
-Al lado de **Admin-1**, el menú de zonas muestra las líneas y los números de las zonas **CQ** o **ITU**
+En el menú **Capas**, el selector de zonas muestra las líneas y los números de las zonas **CQ** o **ITU**
 con cualquier capa, o sin ninguna. Con **WAZ** o **ITU** prendido van las zonas de ese diploma: el menú
 las muestra y no se puede cambiar hasta que apagues el diploma. Las líneas vienen con los contornos del mapa, así que
 prenderlas no le pide nada al agente.
@@ -798,7 +814,7 @@ fechas, y un clic la elige como cualquier spot. La estación elegida tiene su ro
 diga otra cosa, y una alerta suya ubicada en el centro del país no se dibuja dos veces. La lista es la
 misma que usa la vista DXpediciones, y se pide cada minuto solo con el mapa a la vista.
 
-Con APRS prendido en Ajustes aparece otro selector, **APRS** o **APRS + móviles**: las estaciones
+Con APRS prendido en Ajustes aparece en el menú **Capas** otro selector, **APRS** o **APRS + móviles**: las estaciones
 cerca tuyo (iGates, digipeaters y fijas, y los móviles si los pedís) y los enlaces RF directos de los
 últimos minutos, cada uno con el color de su distancia. Un día normal son líneas cortas y apagadas; en
 una apertura aparecen las largas, más claras y más gruesas. El puntero sobre una estación dice su
