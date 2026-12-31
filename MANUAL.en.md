@@ -988,7 +988,8 @@ Click **Map** (next to **List**). The filters work the same as in the list.
   air). **Mountains and pine trees:** summits and parks. **Blue dot:** your QTH.
 - A dot fades 10 minutes after the station's last spot and more after 30: a faded dot is where
   it was, not where it is. Hover it to see how long ago.
-- The shaded area is where it's night (its edge is the grey line).
+- The shaded area is where it's night (its edge is the grey line). **Night (greyline)**, in the
+  **Layers** menu, turns it off.
 - **Save the map as a PDF** (the button beside the map's controls, or Ctrl+P) saves it exactly as
   shown; the desktop window has **Save PDF…** in its map bar.
 - Picking a station draws the path from your QTH, with heading and distance, and the receivers
@@ -1050,9 +1051,14 @@ Click **Map** (next to **List**). The filters work the same as in the list.
 - **The heading box** (the station picked, its beam, the long path and the distance) sits at the
   right of that bar, or under it when the map is too narrow.
 - **Layers** (the button under the zoom): **Admin-1**, the boundaries of provinces, states and
-  regions (Natural Earth, 1:10m), and the **CQ** or **ITU** zone lines, one or the other, over any
-  view. Admin-1 starts off, downloads 21 MB the first time you turn it on and shows from 6× in;
+  regions (Natural Earth, 1:10m), **Time zones**, **Night (greyline)**, and the **CQ** or **ITU**
+  zone lines, one or the other, over any view. Admin-1 starts off, downloads 21 MB the first time you turn it on and shows from 6× in;
   not on the azimuthal map. The browser remembers each layer.
+- **Time zones** draws the zones' lines and, in each region with room for it, the local time now
+  with its offset (UTC−3, UTC+5:30), in grey where it is night. It is standard time, without
+  daylight saving. Under it, **In colour** paints the map like a printed time zone map: the same
+  colour is the same time. Turn it off to keep only the lines. The layer comes with the program:
+  nothing is downloaded. On land the zones are © OpenStreetMap contributors (ODbL).
 - **APRS** (2 m): the APRS network around you, within 400 km: **■ iGates**, **▲ digipeaters** and
   **● fixed stations**, and a thin line from a station to the iGate that heard it directly in the
   last 10 minutes, grey below 150 km and brighter from 150, 300 and 600 km. On a normal day the
@@ -1075,6 +1081,14 @@ rules allow). A UK call with no region letter (G0ABC, M3QRS) counts as England, 
 - **The Marathon tab** (next to DXpeditions) shows the period, your score (countries + zones),
   the 40 CQ zones (green = worked) and the countries: **Worked**, with the QSO that counts (click
   it to open the station), or **Missing**, with a search box. The tab's number is your score.
+- **Filters:** at the top of the tab, **Mode** (all, CW, Phone, Digital or Classic) and **Band**.
+  The score, the countries and the zones follow the one you pick. It only changes what you see, not
+  the alerts or the modes that count in Settings.
+- **Your place on the [public leaderboard](https://entry.dxmarathon.com/leaderboard)**, under the
+  filters, with the day you uploaded your entry. When your log already adds up to more, it tells you
+  to upload it again. With a filter other than your entry's mode, it shows the place you would get
+  there, an estimate marked with ≈. The list is downloaded at most once an hour, only while you look
+  at the tab, and nothing of yours is sent.
 - **MARATHON alert** (purple): a station that adds a country or a zone, even in a country you
   have confirmed for DXCC. Country and zone alerts can be turned off separately. The MARATHON
   filter and the tab only show while you follow the Marathon.
@@ -1097,8 +1111,10 @@ rules allow). A UK call with no region letter (G0ABC, M3QRS) counts as England, 
     Marathon**. When the list also calls it bad, the ✗ wins.
   - **The Station tab** shows the call's **DX Marathon notes**, current ones first. Notes on a whole
     prefix (`GB*`, `TC1*`) are only shown.
-- DX Agent doesn't submit your entry: at the end, upload your ADIF at
-  [entry.dxmarathon.com](https://entry.dxmarathon.com).
+- DX Agent doesn't submit your entry. **Export ADIF for the entry**, on the Marathon tab, writes a
+  file with the QSOs of the year or the Sprint; upload it at
+  [entry.dxmarathon.com](https://entry.dxmarathon.com). QSOs missing the country, CQ zone or region
+  get them filled in by the Marathon's rules.
 
 ## 12. LoTW
 

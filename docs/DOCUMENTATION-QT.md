@@ -259,7 +259,13 @@ for that run.
 The station is not one panel: the **Station** (its call, its country and what you have), the **Grid**
 of bands and modes and **This call** (what that call already has) are three panels, each one to move
 where it suits. When your log has QSOs with that call carrying another country's DXCC, This call says
-so at the bottom, as the panel does. The grid is painted to the width it is given, so a narrow dock still shows every band
+so at the bottom, as the panel does. This call draws what that call already has in the columns of
+every band of its country and marks **NEW** on the cells where a QSO would be a band and mode new for
+the country, as the panel's table does. A call you never worked still gets the three rows (CW, Phone
+and DIGI) with their NEWs, and the legend under it explains them. In a narrow dock, where the three
+letters don't fit, the cell keeps the N instead of NEW. Each cell's tooltip says whether that band
+and mode is confirmed, worked or new for the country, or that you haven't worked it with this call
+yet. The grid is painted to the width it is given, so a narrow dock still shows every band
 instead of cutting the last ones, and a cell's tooltip says which QSOs made it. The slots the station
 was spotted on in the last fifteen minutes get a ring: it takes the colour of VOACAP's chance on that
 band and mode (green from 50 %, yellow from 10 %), and with no figure it is dotted, so it never reads
@@ -592,6 +598,14 @@ On the **Map**, the **Admin-1** checkbox in the **Layers** menu shows province, 
 from 6× zoom. The first time it is turned on, the agent downloads 21 MB; the layer stays in memory
 for the session, and the window remembers whether it was on.
 
+The **Time zones** checkbox, in the same menu, draws the zones' lines and, where there is room, each
+one's local time with its offset under it, as the panel does: grey where it is night, and without
+daylight saving. On land the zones are OpenStreetMap's (ODbL) and at sea Natural Earth's. The layer
+comes with the program, so nothing is downloaded; the times update every minute, and the window
+remembers whether it was on. Under it, **In colour** tints each zone with its clock's colour, as the
+panel does (the same colour is the same clock, stronger on land and softer at sea); it can be
+turned off, and the window remembers the choice.
+
 The window remembers how you left it: closing it keeps the size, where each dock is (moved,
 floated, closed or tabbed) and the design in use, and opening it brings them back. **View → Reset
 windows** puts the layout in use back the way it opens: the Radio between the front's two sides and On air and
@@ -645,7 +659,17 @@ The pointer over a zone or a country shows the QSO that counted, and a click on 
 that station to the card and the form. The list is asked for when the view is opened, and again only
 when the agent says the points, the period or the modes changed; the points in the bar come from the
 state the window already asks for. If you turn the Marathon off with the view open, the view says
-so, and the tab goes once you move to another view.
+so, and the tab goes once you move to another view. The filters come first, in two rows: **Mode** (All modes, CW, Phone,
+Digital and Classic) and **Band** (all eleven, 160 to 6 m; those with no QSOs are dimmed but can still
+be picked), each with its total. Picking one asks the agent for that view and the window remembers it
+across runs. Under them, in large type, your place on the public leaderboard with the day you uploaded
+your entry and, when it differs from your log's points, the claimed score;
+with a filter other than your entry's mode, the place your log's points in that category would get
+(marked with ≈) and your entry's place under it. Then the view's countries, zones and points, and the
+whole view scrolls together. **Export ADIF for the entry**, under the points, saves the period's QSOs
+as an ADIF file to upload at entry.dxmarathon.com; the name it offers says whether it is the year's or
+the Sprint and the year. Beside it, when your log already adds up to more than you claimed, a hint to
+upload it again.
 
 **References** appears in the bar when an **Activity** is picked in the list's filters, as the panel's
 tab does: the parks, summits, islands and castles you worked, split by program (POTA, SOTA, IOTA,
@@ -691,7 +715,7 @@ the short way when it is out of sight; if it is already in view it stays put, an
 itself never moves it. In the azimuthal view the view stays centred on your QTH, and the globe keeps facing
 where you left it.
 
-The layers drawn over the map (the zones, Admin-1, the references, the DXpeditions and APRS) are in the
+The layers drawn over the map (the zones, Admin-1, the time zones, the references, the DXpeditions and APRS) are in the
 **Layers** key's menu, which says how many are on; the projection stays in the bar. At the end of the
 bar there are four icons, and the pointer over each one says what it does: **Whole world**, **No
 panels**, **Own window** and **Save PDF…**.
@@ -815,7 +839,7 @@ somewhere else. It needs your grid square as well.
 The night side and the greyline are painted as the panel paints them, rebuilt every minute. In the
 azimuthal view the night is the circle 90 degrees from the sun, and when it is day at your QTH it
 wraps around the edge of the disc. On the globe you see the part of the night that falls on the visible
-half.
+half. The **Night (greyline)** checkbox in the **Layers** menu turns it off, and the window remembers it.
 
 The map writes the names, as the panel does: every country's prefix, in a faint grey and only
 where the country has room for it (zooming in brings out the small ones), the numbers of the CQ or ITU

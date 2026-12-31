@@ -897,6 +897,29 @@ year or the Sprint (and its dates) and the modes your entry counts. Then:
   (the first one in the period: call, date, band, mode; click it to open the station), or
   **Missing**, the ones still to work. The search box finds a country by name or prefix.
   The tab's number is your score.
+- **Category filter.** At the top of the tab, two rows of filters score by overlay, as the
+  2027 rules do: **Mode** (All modes, CW, Phone, Digital and Classic, a category of CW and SSB
+  only, as its tooltip says) and **Band** (all eleven,
+  160 to 6 m; a band with no QSOs in the period is dimmed but can still be picked). Each filter
+  shows its total ("CW 142"). The countries, zones, points and the worked and missing lists
+  follow the filter, and the panel remembers the one you picked. The filter only changes what is
+  shown: it doesn't touch the modes that count in Settings or the alerts. The entry class
+  (Unlimited, Limited, Formula 100W...) depends on power and antennas, not on the log, so it
+  isn't a filter.
+- **Leaderboard place.** Under the filters, in large type, your place on the
+  [public leaderboard](https://entry.dxmarathon.com/leaderboard): "#264 of 929 in Unlimited",
+  with the day you uploaded it and the claimed score, broken down into countries and zones only
+  when it differs from your log's points shown below. When your log already adds up to more, it
+  says where that would put you and to upload the ADIF again at entry.dxmarathon.com. With a
+  filter other than your entry's mode, it shows the place your log's points in that category
+  would get, marked with ≈ ("≈#18 of 30 in CW only (Unlimited)"), and your entry's place under
+  it. It is an estimate: the leaderboard publishes one score per entry, so the comparison is with
+  those who entered that category in your class (with All modes, the whole class). When nobody
+  else entered it, or no QSOs count there yet, it says so. When you aren't listed it gives the
+  place your points would get in Unlimited; without a network it says it will try again in an
+  hour; and a year with no entries yet says so. DX Agent downloads the public list at most once
+  an hour, in the background and only while you look at the tab, with a generic User-Agent and
+  sending nothing of yours.
 - A station that would add a country or a zone alerts as **MARATHON** (purple), even in a
   country you have confirmed for DXCC, and the "What you need" column says what it adds
   ("Marathon: new country (Sicily), zone 15"). Each kind can be turned off in Settings. They
@@ -938,8 +961,13 @@ What counts, as in the rules:
   Scotland. One with a regional prefix still counts for that region: GD5ABC for the Isle of Man,
   MW3QRS or GW/G0ABC for Wales.
 - The annual Marathon is the current UTC year; until January 5th (the log deadline) it is
-  still last year's. DX Agent doesn't submit your entry: upload your ADIF at
-  [entry.dxmarathon.com](https://entry.dxmarathon.com).
+  still last year's. DX Agent doesn't submit your entry. **Export ADIF for the entry**, on the
+  Marathon tab, writes an ADIF file with every QSO of the period, from the callsigns that count
+  and with all of each QSO's fields (the submission tool keeps the ones that count); upload it
+  at [entry.dxmarathon.com](https://entry.dxmarathon.com). A QSO with no `DXCC`, no CQ zone or
+  no region for a WAE country (Sicily, African Italy, Shetland, European Turkey, Bear Island,
+  4U1VIC) goes out with those fields filled in by the Marathon's rules, so the submission tool
+  doesn't have to guess them from the prefix.
 
 ### World map
 
@@ -968,6 +996,7 @@ world map. The filters apply to both views.
   and your browser remembers it.
 - **Blue dot:** your QTH, from your grid square.
 - **Shaded area:** where it is night right now (the greyline is its edge), updated every minute.
+  The **Night (greyline)** checkbox in the layers menu turns it off, and the browser remembers it.
 - **Selected station:** a dashed great-circle path from your QTH, the **beam heading**
   (and long path) and distance, and small dots for every receiver that heard it in the
   last 15 minutes (green = near you). The dots follow the **band** and **mode** filters:
@@ -992,14 +1021,33 @@ world map. The filters apply to both views.
   Both are downloaded the first time you open the map and kept in
   `data/world-countries-50m.json` and `data/dxcc-shapes.json`.
 - The **layers** button, under the zoom buttons, opens the map's layers: **Admin-1**, Natural
-  Earth's 1:10m admin-1 boundaries (public domain: provinces, states, regions), and the
-  **CQ zones** or **ITU zones** lines, one or the other. The browser remembers each one.
+  Earth's 1:10m admin-1 boundaries (public domain: provinces, states, regions), **Time zones**,
+  **Night (greyline)**, on to begin with, and the **CQ zones** or **ITU zones** lines, one or the other. The browser remembers each one.
 - **Admin-1** starts off and shows from 6× in (60° across): at the whole-world view it would be a
   mesh of hair-thin lines. The first time you turn it on it downloads 21 MB and keeps them in
   `data/admin1-lines-10m.geojson`, with the lines ready to draw in `data/world-admin1.json`. They
   are the boundaries between units: where a unit's border is all coastline, as on an island, it is
   not drawn, because that coast is already there. The source has no South Sudan or Palestine
   either. In the azimuthal view only the countries' borders are drawn.
+- **Time zones** draws the zones' lines and, in each region with room for it, the local time now
+  with its offset under it (UTC−3, UTC+5:30). Where it is night, 22 to 6, the time is grey. It is
+  standard time, without daylight saving; where summer time now stays all year, as in Alberta, it is
+  that one. On land the zones are OpenStreetMap's (timezone-boundary-builder, © OpenStreetMap
+  contributors, ODbL licence) with the offsets of the tz database; at sea they follow Natural Earth's
+  1:10m shapes (public domain): near the coast the sea takes the zone of the nearest land, and further
+  out it stays in its 15° nautical band. All of China is at +8, its legal time, Xinjiang too. As on
+  a time zone map, north of 60° each zone runs straight to the pole, and Antarctica is in 15° bands.
+  The layer comes with the program: nothing is downloaded. The times go on land only, one per region
+  and another on each big land that shares the region across the sea (Western Australia, in China's
+  +8), and a region without room for its time at that zoom gets none. It also shows in the azimuthal
+  view and on the globe. Under it, **In colour** (on unless you turn it off) paints the map like a printed
+  time zone map: the same colour is the same clock. Four colours repeat every 4 hours (green, ochre,
+  salmon and blue), stronger on land and softer at sea, with the zones' lines in brown. The zones off
+  the hour (+3:30, +5:30) take the colour between their two hours', and where two of them touch, as
+  India and Nepal do, they differ. The dark themes use the same hues, darker. The
+  small islands Natural Earth gives a patch of sea of their own (Laccadive, Chagos, Andaman) no
+  longer draw that oval at sea; their time is still on the label. Those across the date line
+  (Kiribati, Samoa) keep their box, as on any time zone map.
 - The **print** button, under the zoom buttons, saves the map as a PDF exactly as it is on
   screen: the same projection, zoom and framing, layers, selected station with its path and the
   legend, without the controls or the tooltip. The page is the size of the map at that moment
@@ -3376,9 +3424,11 @@ stay.
 | PSKReporter live (MQTT) | The same reports as they arrive, for the stations followed (PSKReporter → Live); and for VHF openings, the receivers around you and your own calls on 6 m and 2 m | https://mqtt.pskreporter.info/ |
 | POTA, WWFF spots | Who is activating a park now (every 2 minutes) | https://api.pota.app/spot/activator, https://spots.wwff.co/static/spots.json |
 | Natural Earth (world-atlas) | Coasts and country borders for the map | https://www.naturalearthdata.com/ |
+| timezone-boundary-builder (© OpenStreetMap contributors, ODbL) | The map's time zones on land; it comes built with the program and is not fetched | https://github.com/evansiroky/timezone-boundary-builder |
 | GridTracker DXCC map shapes | DXCC entities, DXCC-only borders and CQ and ITU zones for the map | https://gitlab.com/gridtracker.org/gridtracker2 |
 | NOAA SWPC | The last observed month's sunspot number (VOACAP); the planetary Kp, A, solar flux, sunspot number and the G/R/S storm scales (the propagation pill and the VHF openings) | https://services.swpc.noaa.gov/ |
 | Open-Meteo | The weather forecast for 2 m tropo ducts (free for non-commercial use, CC BY 4.0) | https://open-meteo.com/ |
+| CQ DX Marathon public leaderboard | Your place and claimed score in your class, on request and at most once an hour, only while you look at the tab or view; nothing of yours is sent | https://entry.dxmarathon.com/api/leaderboard |
 
 ### Updates
 

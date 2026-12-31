@@ -260,7 +260,13 @@ clic en ella (o **Abrir el panel en el navegador**, en Archivo) abre el panel.
 La estación no es un solo panel: la **Estación** (el indicativo, el país y lo que tenés), la **Grilla**
 de bandas y modos y **Este indicativo** (lo que ese indicativo ya tiene) son tres paneles, cada uno
 para llevar a donde quieras. Si tu log tiene QSOs con ese indicativo cargados con el DXCC de otro
-país, Este indicativo lo avisa abajo, como el panel. La grilla se dibuja según el ancho que tenga, así que en un panel angosto
+país, Este indicativo lo avisa abajo, como el panel. Este indicativo dibuja lo que ese indicativo ya
+tiene en las columnas de todas las bandas de su país y marca **NEW** en las casillas donde un QSO
+sería una banda y un modo nuevos para el país, como la tabla del panel. Un indicativo que nunca
+trabajaste trae igual las tres filas (CW, Fonía y DIGI) con sus NEW, y la leyenda de abajo lo
+explica. Si el panel queda angosto y las tres letras no entran, la casilla queda con la N en lugar
+de NEW. El globo de cada casilla dice si esa banda y modo está confirmada, trabajada o es nueva para
+el país, o que todavía no la trabajaste con este indicativo. La grilla se dibuja según el ancho que tenga, así que en un panel angosto
 entran todas las bandas en vez de cortarse, y el globo de cada celda dice qué QSOs la hicieron. Las
 celdas que la estación ocupó en los últimos quince minutos llevan un anillo: toma el color de la
 chance de VOACAP en esa banda y ese modo (verde desde el 50 %, amarillo desde el 10 %), y si no hay
@@ -518,6 +524,14 @@ En **Mapa**, la casilla **Admin-1** del menú **Capas** muestra los límites de 
 regiones al acercar desde 6×. La primera vez que se prende, el agente descarga 21 MB; la capa
 queda guardada durante la sesión y la ventana recuerda si estaba prendida.
 
+La casilla **Husos horarios**, en el mismo menú, dibuja las líneas de los husos y, donde hay lugar, la
+hora local de cada uno con su desfase abajo, como en el panel: gris donde es de noche, y sin horario
+de verano. En tierra son los husos de OpenStreetMap (ODbL) y en el mar, los de Natural Earth. La capa
+viene con el programa, así que no se descarga nada; las horas se actualizan solas cada minuto y la
+ventana recuerda si estaba prendida. Debajo, **Con colores** pinta cada huso con el tono de su hora,
+igual que en el panel (el mismo color es la misma hora, más fuerte en tierra y más suave en el mar); se
+puede apagar y la ventana recuerda la elección.
+
 En el medio hay cuatro vistas, como el segmento del panel: **Lista**, **Log**, **Expediciones** y
 **Mapa**. Cada pestaña lleva su ícono y su color, y la elegida se subraya con ese color, como en el
 panel. El log es una sola tabla dibujada, como la línea de tiempo de Expediciones: una fila por
@@ -671,7 +685,16 @@ nombre. El puntero sobre una zona o un país muestra el QSO que cuenta, y un cli
 trabajado lleva esa estación a la ficha y al formulario. La lista se pide al abrir la vista, y de
 nuevo solo cuando el agente avisa que cambiaron los puntos, el período o los modos; los puntos de la
 barra salen del estado que la ventana ya consulta. Si apagás el Marathon con la vista abierta, la
-vista lo avisa, y la pestaña desaparece cuando pasás a otra vista.
+vista lo avisa, y la pestaña desaparece cuando pasás a otra vista. Arriba van los filtros, en dos filas: **Modo** (Todos los modos, CW, Fonía,
+Digital y Classic) y **Banda** (las once, de 160 a 6 m; las que no tienen QSO salen atenuadas, pero se
+pueden elegir), cada uno con su total. Al elegir uno, la ventana le pide esa vista al agente y lo
+recuerda entre arranques. Debajo, en grande, tu puesto en el leaderboard público con el día en que
+cargaste el envío y, si no coincide con los puntos de tu log, el puntaje declarado; con un filtro que no es el modo de tu envío, el puesto que tendrías con los puntos de tu log
+en esa categoría (marcado con ≈) y, abajo, el de tu envío. Después vienen los países, las zonas y los
+puntos de la vista, y toda la vista se desplaza junta. **Bajar
+ADIF para el envío**, debajo de los puntos, guarda en la PC los QSO del período como un archivo ADIF
+para subir en entry.dxmarathon.com: el nombre que propone dice si es el anual o el Sprint y el año. Al
+lado, si tu log ya suma más que lo declarado, el aviso de volver a cargarlo.
 
 **Referencias** aparece en la barra cuando elegís una **Actividad** en los filtros de la lista, como
 la pestaña del panel: los parques, cumbres, islas y castillos que trabajaste, separados por programa
@@ -716,7 +739,7 @@ Cuando la estación se elige fuera del mapa, desde la lista, el bandmap o WSJT-X
 ella por el camino corto si quedó fuera; si ya se ve, no se mueve, y un clic en el mismo mapa nunca
 la mueve. En la azimutal la vista sigue centrada en tu QTH, y el globo sigue mirando a donde lo dejaste.
 
-Las capas que se dibujan sobre el mapa (las zonas, Admin-1, las referencias, las DXpediciones y APRS)
+Las capas que se dibujan sobre el mapa (las zonas, Admin-1, los husos horarios, las referencias, las DXpediciones y APRS)
 están en el menú de la tecla **Capas**, que dice cuántas hay prendidas; la proyección queda en la
 barra. Al final de la barra hay cuatro íconos, y el puntero encima de cada uno dice qué hace: **Ver el
 mundo entero**, **Sin paneles**, **Otra ventana** y **Guardar en PDF…**.
@@ -842,7 +865,8 @@ el globo mire a otro lado. También necesita tu grilla.
 
 La noche y la línea gris se pintan como en el panel: el lado oscuro con su borde, y se rearman cada
 minuto. En la azimutal la noche es el círculo a 90 grados del sol, y cuando tu QTH está de día rodea
-el borde del disco. En el globo se ve la parte de la noche que cae en la mitad visible.
+el borde del disco. En el globo se ve la parte de la noche que cae en la mitad visible. La casilla
+**Noche (línea gris)** del menú **Capas** la apaga, y la ventana lo recuerda.
 
 Sobre el mapa van los nombres, como en el panel: el prefijo de cada país, en gris apagado y solo
 donde el país tiene lugar para escribirlo (al acercarte aparecen los chicos), los números de las zonas

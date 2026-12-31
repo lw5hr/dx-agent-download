@@ -1046,7 +1046,8 @@ Clic en **Mapa** (al lado de **Lista**). Los filtros valen igual que en la lista
   verde = en el aire). **Montañas y pinos:** cumbres y parques. **Punto azul:** tu QTH.
 - Un punto se atenúa a los 10 minutos del último spot de la estación y más a los 30: un punto
   atenuado es donde estuvo, no donde está. Pasando el mouse se ve hace cuánto.
-- La zona sombreada es donde es de noche (su borde es la línea gris).
+- La zona sombreada es donde es de noche (su borde es la línea gris). Se apaga con **Noche (línea
+  gris)**, en el menú **Capas**.
 - **Guardar el mapa en PDF** (el botón al lado de los controles del mapa, o Ctrl+P) lo guarda tal
   como se ve; la ventana de escritorio tiene **Guardar en PDF…** en la barra del mapa.
 - Al elegir una estación se dibuja la ruta desde tu QTH, con rumbo y distancia, y los
@@ -1111,9 +1112,14 @@ Clic en **Mapa** (al lado de **Lista**). Los filtros valen igual que en la lista
 - **El recuadro de rumbo** (la estación elegida, su rumbo, el paso largo y la distancia) va a la
   derecha de esa barra, o debajo cuando el mapa es muy angosto.
 - **Capas** (el botón debajo del zoom): **Admin-1**, los límites de provincias, estados y regiones
-  (Natural Earth, 1:10m), y las líneas de las zonas **CQ** o **ITU**, una u otra, sobre cualquier
-  vista. Admin-1 arranca apagada, la primera vez que la prendés baja 21 MB y se ve desde 6×; en el
+  (Natural Earth, 1:10m), **Husos horarios**, **Noche (línea gris)** y las líneas de las zonas
+  **CQ** o **ITU**, una u otra, sobre cualquier vista. Admin-1 arranca apagada, la primera vez que la prendés baja 21 MB y se ve desde 6×; en el
   mapa azimutal no se dibuja. El navegador recuerda cada capa.
+- **Husos horarios** dibuja las líneas de los husos y, en cada región que tiene lugar, la hora local
+  de ahora con su desfase (UTC−3, UTC+5:30), en gris donde es de noche. Es la hora estándar, sin
+  horario de verano. Debajo, **Con colores** pinta el mapa como uno de husos impreso: el mismo color
+  es la misma hora. Si la apagás, quedan solo las líneas. La capa viene con el programa y no se baja
+  nada. En tierra, los husos son © colaboradores de OpenStreetMap (ODbL).
 - **APRS** (2 m): la red APRS a tu alrededor, hasta 400 km: **■ iGates**, **▲ digipeaters** y
   **● estaciones fijas**, y una línea fina de una estación al iGate que la oyó en forma directa en
   los últimos 10 minutos, gris por debajo de 150 km y en colores más vivos desde 150, 300 y
@@ -1139,6 +1145,14 @@ como Inglaterra, como dicen las reglas 2027.
   zonas), las 40 zonas CQ (en verde, las trabajadas) y los países: **Trabajados**, con el QSO
   que cuenta (con un clic se abre la estación), o **Faltan**, con un buscador. El número de la
   pestaña es tu puntaje.
+- **Filtros:** arriba de la pestaña, **Modo** (todos, CW, Fonía, Digital o Classic) y **Banda**. El
+  puntaje, los países y las zonas siguen al que elijas. Solo cambia lo que ves: no toca las alertas
+  ni los modos que cuentan en Configuración.
+- **Tu puesto en el [leaderboard público](https://entry.dxmarathon.com/leaderboard)**, debajo de los
+  filtros, con el día en que cargaste el envío. Si tu log ya suma más, te avisa que vuelvas a
+  cargarlo. Con un filtro distinto del modo de tu envío, muestra el puesto que tendrías ahí, una
+  estimación marcada con ≈. La lista se baja como mucho una vez por hora, solo mientras mirás la
+  pestaña, y no se manda nada tuyo.
 - **Alerta MARATHON** (violeta): una estación que te suma un país o una zona, aunque ese país ya
   lo tengas confirmado para el DXCC. Las alertas de país y de zona se pueden apagar por
   separado. El filtro MARATHON y la pestaña aparecen solo mientras seguís el Marathon.
@@ -1162,8 +1176,10 @@ como Inglaterra, como dicen las reglas 2027.
     dice **Verificado por el DX Marathon**. Si la lista también lo da por erróneo, gana la ✗.
   - **La pestaña Estación** muestra las **Notas del DX Marathon** del indicativo, las vigentes
     primero. Las notas de un prefijo entero (`GB*`, `TC1*`) solo se muestran.
-- DX Agent no envía tu participación: al final subí tu ADIF en
-  [entry.dxmarathon.com](https://entry.dxmarathon.com).
+- DX Agent no envía tu participación. En la pestaña Marathon, **Bajar ADIF para el envío** arma un
+  archivo con los QSO del año o del Sprint, para que lo subas en
+  [entry.dxmarathon.com](https://entry.dxmarathon.com). A los QSO que no traen el país, la zona CQ o
+  la región se los completa según las reglas del Marathon.
 
 ## 12. LoTW
 

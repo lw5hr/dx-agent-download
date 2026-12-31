@@ -1300,6 +1300,28 @@ el Sprint (y sus fechas) y los modos que cuenta tu participación. Entonces:
   cuenta (el primero del período: indicativo, fecha, banda, modo; un clic abre la estación), o
   **Faltan**, los que te quedan. El buscador encuentra un país por nombre o prefijo. El número de
   la pestaña es tu puntaje.
+- **Filtro por categoría.** Arriba de la pestaña, dos filas de filtros puntúan por overlay,
+  como las reglas 2027: **Modo** (Todos los modos, CW, Fonía, Digital y Classic, que es una
+  categoría de solo CW y SSB, como dice su globo) y **Banda** (las
+  once, de 160 a 6 m; una banda sin QSO en el período sale atenuada, pero se puede elegir). Cada
+  filtro dice su total («CW 142»). Los países, las zonas, los puntos y las listas de trabajados y
+  faltantes siguen al filtro, y el panel recuerda el que elegiste. El filtro es de vista: no
+  cambia los modos que cuentan en Configuración ni las alertas. La clase del envío (Unlimited,
+  Limited, Formula 100W…) depende de potencia y antenas, no del log, así que no se filtra.
+- **Puesto en el leaderboard.** Debajo de los filtros, en grande, tu puesto en el
+  [leaderboard público](https://entry.dxmarathon.com/leaderboard): «264.º de 929 en Unlimited»,
+  con el día en que lo cargaste y el puntaje declarado, desglosado en países y zonas solo cuando
+  no coincide con los puntos de tu log que se ven abajo. Si tu log ya suma más, dice qué puesto
+  tendrías con eso y que vuelvas a cargar el ADIF en entry.dxmarathon.com. Con un filtro distinto
+  del modo de tu envío, muestra el puesto que tendrías con los puntos de tu log en esa categoría,
+  marcado con ≈ («≈18.º de 30 en Solo CW (Unlimited)»), y abajo el de tu envío. Es una
+  estimación: el leaderboard publica un solo puntaje por envío, así que la comparación es con los
+  que se anotaron en esa categoría dentro de tu clase (con Todos los modos, con toda la clase). Si
+  nadie más se anotó en ella, o todavía no tenés QSO que cuenten, lo dice. Si no figurás, da el
+  puesto que tendrías con tus puntos en Unlimited; si no hay red, que se reintenta en una hora; y
+  si el año todavía no tiene envíos, lo dice. DX Agent baja la lista pública como mucho una vez
+  por hora, en segundo plano y solo mientras mirás la pestaña, con un User-Agent genérico y sin
+  mandar nada tuyo.
 - Una estación que te suma un país o una zona avisa como **MARATHON** (violeta), aunque sea de un
   país que tenés confirmado para el DXCC, y la columna «Qué te falta» dice qué suma: «Marathon:
   país nuevo (Sicily), zona 15». Cada tipo se puede apagar en Configuración. No se repiten por
@@ -1347,8 +1369,14 @@ Qué cuenta, según las reglas:
   con prefijo de región sigue contando para esa región: GD5ABC para la Isla de Man, MW3QRS o
   GW/G0ABC para Gales.
 - El Marathon anual es el año UTC en curso; hasta el 5 de enero, el plazo para mandar el log,
-  sigue siendo el del año anterior. DX Agent no envía tu participación: subí tu ADIF en
-  [entry.dxmarathon.com](https://entry.dxmarathon.com).
+  sigue siendo el del año anterior. DX Agent no envía tu participación. En la pestaña Marathon,
+  **Bajar ADIF para el envío** arma un archivo ADIF con todos los QSO del período, de los
+  indicativos que cuentan y con todos los campos de cada uno (la herramienta de envío se queda
+  con los que valen), y lo guarda para que lo subas en
+  [entry.dxmarathon.com](https://entry.dxmarathon.com). Un QSO que no trae el `DXCC`, la zona CQ
+  o la región de un país WAE (Sicilia, Italia africana, Shetland, Turquía europea, Isla del Oso,
+  4U1VIC) sale con esos campos puestos según las reglas del Marathon, así la herramienta de envío
+  no los adivina por el prefijo.
 
 ### Mapa mundial
 
@@ -1380,6 +1408,7 @@ mismas alertas en un mapa del mundo. Los filtros valen para las dos vistas.
   siempre, y el navegador lo recuerda.
 - **Punto azul:** tu QTH, según tu grid locator.
 - **Zona sombreada:** donde es de noche ahora (su borde es la línea gris); se actualiza cada minuto.
+  Se apaga con la casilla **Noche (línea gris)** del menú de capas, y el navegador lo recuerda.
 - **Estación seleccionada.** Ves la ruta de círculo máximo punteada desde tu QTH, el **rumbo
   de antena** (y el paso largo) y la distancia, más un puntito por cada receptor que la escuchó
   en los últimos 15 minutos, en verde si es cerca tuyo. Los puntitos siguen los filtros de
@@ -1407,14 +1436,36 @@ mismas alertas en un mapa del mundo. Los filtros valen para las dos vistas.
   (licencia BSD). Se descargan la primera vez que abrís el mapa y se guardan en
   `data/world-countries-50m.json` y `data/dxcc-shapes.json`.
 - El botón de **capas**, debajo de los del zoom, abre las capas del mapa: **Admin-1**, los límites
-  admin-1 de Natural Earth 1:10m (dominio público): provincias, estados, regiones; y las líneas de
-  **zonas CQ** o **zonas ITU**, una u otra. El navegador recuerda cada una.
+  admin-1 de Natural Earth 1:10m (dominio público): provincias, estados, regiones; **Husos
+  horarios**; **Noche (línea gris)**, prendida de entrada; y las líneas de **zonas CQ** o **zonas
+  ITU**, una u otra. El navegador recuerda cada una.
 - **Admin-1** arranca apagada y se ve desde 6× (60° de ancho): con el mundo entero sería una trama
   de líneas finísimas. La primera vez que la prendés se bajan 21 MB, que quedan en
   `data/admin1-lines-10m.geojson`, y las líneas listas para dibujar en `data/world-admin1.json`.
   Son los límites entre unidades: donde el de una unidad es toda costa, como en una isla, no se
   dibuja, porque esa costa ya está. La fuente tampoco trae Sudán del Sur ni Palestina. En la vista
   azimutal solo se dibujan las fronteras de los países.
+- **Husos horarios** dibuja las líneas de los husos y, en cada región que tiene lugar, la hora local
+  de ahora con su desfase abajo (UTC−3, UTC+5:30). Donde es de noche, de 22 a 6, la hora sale en
+  gris. Es la hora estándar, sin horario de verano; donde la hora de verano quedó fija todo el año,
+  como en Alberta, es esa. En tierra, los husos son los de OpenStreetMap (timezone-boundary-builder,
+  © colaboradores de OpenStreetMap, licencia ODbL) con la hora de la base de husos (tz database); en
+  el mar siguen las formas de Natural Earth 1:10m (dominio público): cerca de la costa el mar toma
+  el huso de la tierra más cercana, y mar adentro queda en su franja náutica de 15°. Toda China va en
+  +8, su hora legal, también Xinjiang. Como en un mapa de husos, al norte de los 60° cada huso sigue
+  derecho hasta el polo y la Antártida va en franjas de 15°. La capa viene con el programa: no se
+  baja nada. Las horas van solo sobre tierra, una por región y otra en cada tierra grande que
+  comparte la región por el mar (Australia Occidental, en el +8 de China), y la de una región que no
+  tiene lugar a ese zoom no se dibuja. También se ve en la vista azimutal y en el globo.
+  Debajo, **Con colores** (prendida salvo que la apagues) pinta el mapa como uno de husos impreso:
+  el mismo color es la misma hora. Son cuatro colores que se repiten cada 4 horas (verde, ocre,
+  salmón y azul), más fuertes en tierra y más suaves en el mar, con las líneas de los husos en marrón.
+  Los que no van en hora entera (+3:30, +5:30) llevan el color intermedio entre sus dos horas, y si
+  dos de ellos se tocan, como la India y Nepal, van en colores distintos. En los temas oscuros los
+  tonos son los mismos, más oscuros. Las islas chicas que Natural Earth rodea con un pedazo de mar
+  propio (Laccadivas, Chagos, Andamán) ya no dibujan ese óvalo en el mar; su hora sigue en la
+  etiqueta. Las del otro lado de la línea de fecha (Kiribati, Samoa) conservan su recuadro, como
+  en cualquier mapa de husos.
 - El botón de **imprimir**, debajo de los del zoom, guarda el mapa en PDF tal como está en
   pantalla: la misma proyección, el zoom y el encuadre, las capas, la estación elegida con su
   camino y la leyenda, sin los controles ni el tooltip. La página mide lo que el mapa en ese
@@ -4081,9 +4132,11 @@ están en pantalla se mantienen.
 | PSKReporter en vivo (MQTT) | Los mismos reportes en el momento, para las estaciones seguidas (PSKReporter → En vivo); y para las aperturas en VHF, los receptores a tu alrededor y tus propios indicativos en 6 m y 2 m | https://mqtt.pskreporter.info/ |
 | Spots de POTA y WWFF | Quién está activando un parque ahora (cada 2 minutos) | https://api.pota.app/spot/activator, https://spots.wwff.co/static/spots.json |
 | Natural Earth (world-atlas) | Costas y fronteras de los países para el mapa | https://www.naturalearthdata.com/ |
+| timezone-boundary-builder (© colaboradores de OpenStreetMap, ODbL) | Los husos horarios del mapa en tierra; viene armado con el programa, no se consulta | https://github.com/evansiroky/timezone-boundary-builder |
 | NOAA SWPC | El número de manchas solares del último mes observado (VOACAP); el Kp planetario, el A, el flujo solar, el número de manchas y las escalas de tormenta G/R/S (la pastilla de propagación y las aperturas en VHF) | https://services.swpc.noaa.gov/ |
 | Open-Meteo | El pronóstico meteorológico para los ductos de tropo en 2 m (gratis para uso no comercial, CC BY 4.0) | https://open-meteo.com/ |
 | Mapas DXCC de GridTracker | Entidades DXCC, fronteras solo DXCC y zonas CQ e ITU para el mapa | https://gitlab.com/gridtracker.org/gridtracker2 |
+| Leaderboard público del CQ DX Marathon | Tu puesto y el puntaje declarado en tu clase, a pedido y como mucho una vez por hora, solo mientras mirás la pestaña o la vista; no se manda nada tuyo | https://entry.dxmarathon.com/api/leaderboard |
 
 ### Actualizaciones
 
